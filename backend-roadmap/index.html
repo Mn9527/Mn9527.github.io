@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="面向 2027 春招的个人后端学习路线与知识库">
+  <title>Backend Roadmap · 2027 Spring</title>
+  <script>try { if (localStorage.getItem('backend-roadmap.theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f5f6fa;
+  --panel: #fff;
+  --inset: #f8f9fd;
+  --text: #191d31;
+  --muted: #626b83;
+  --border: #e4e8f0;
+  --strong-border: #d5dcea;
+  --accent: #4054df;
+  --accent-text: #3449ce;
+  --accent-bg: #edf0ff;
+  --track: #e9edf6;
+  --shadow: 0 2px 6px #20294d07;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --sidebar-width: 232px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10121f;
+  --panel: #191c2d;
+  --inset: #151829;
+  --text: #eef0fc;
+  --muted: #a5aec8;
+  --border: #2c3148;
+  --strong-border: #424b66;
+  --accent: #8392ff;
+  --accent-text: #abb5ff;
+  --accent-bg: #272f58;
+  --track: #303651;
+  --shadow: 0 2px 8px #07091540;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.sidebar {
+  width: var(--sidebar-width);
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  z-index: 2;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 83px;
+  padding: 0 23px;
+  flex: 0 0 auto;
+}
+.logo, .mobile-logo {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+  background: #4959e5;
+  box-shadow: 0 3px 8px #374ad33a;
+  color: #fff;
+  font: 700 22px var(--mono);
+}
+.brand strong { display: block; font-size: 1.16rem; line-height: 1.15; letter-spacing: -.035em; }
+.brand-dot { color: var(--accent); }
+.brand small { display: block; margin-top: 3px; color: var(--muted); font: 600 .73rem var(--mono); letter-spacing: .14em; }
+.navigation { margin: 11px 14px 0; overflow: auto; }
+.side-link {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  min-height: 42px;
+  margin-bottom: 3px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.side-link:hover { background: var(--inset); color: var(--text); }
+.side-link.active { color: var(--accent-text); background: var(--accent-bg); }
+.nav-icon { display: inline-grid; place-items: center; color: var(--accent-text); width: 21px; min-width: 21px; font: 600 19px var(--mono); line-height: 1; }
+.side-label { padding: 0 12px; margin: 26px 0 9px; color: var(--muted); font-size: .81rem; font-weight: 650; }
+.sidebar-foot { margin: auto 17px 0; padding: 17px 3px 19px; display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--border); color: var(--muted); font-size: .76rem; }
+.local-dot { display: inline-block; flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #17a579; }
+
+main { margin-left: var(--sidebar-width); min-width: 0; }
+.topbar {
+  min-height: 65px;
+  padding: 10px clamp(20px, 3.2vw, 46px);
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.breadcrumb { display: flex; align-items: center; gap: 9px; white-space: nowrap; font-size: .875rem; }
+.desktop-crumb { color: var(--muted); }
+.desktop-crumb b { padding-left: 7px; color: var(--muted); font-weight: 400; }
+.mobile-logo { display: none; }
+.utility { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.button:hover { border-color: var(--strong-border); background: var(--inset); }
+.u-icon { font: 600 1.04rem var(--mono); color: var(--accent-text); }
+.theme-button { width: 38px; padding: 3px; font-size: 1.16rem; }
+.workspace { max-width: 1360px; margin: 0 auto; padding: 28px clamp(20px, 3.2vw, 46px) 0; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  border-radius: 16px;
+  border: 1px solid #2d3b7f;
+  background: linear-gradient(105deg, #151c44 12%, #1c2860 57%, #273e92 100%);
+}
+.hero-content { position: relative; z-index: 1; padding: clamp(25px, 3vw, 40px); }
+.eyebrow { display: flex; align-items: center; gap: 8px; font: 600 .735rem/1.5 var(--mono); letter-spacing: .11em; color: #becbff; }
+.eyebrow span { width: 6px; height: 6px; flex: 0 0 6px; background: #9caaff; border-radius: 50%; box-shadow: 0 0 10px #9caaffb0; }
+.hero h1 { margin: 12px 0 3px; font-size: clamp(2.35rem, 4.7vw, 4.2rem); font-weight: 760; line-height: 1.03; letter-spacing: -.06em; }
+.season { margin-top: 9px; color: #d1dbff; font-size: .99rem; font-weight: 550; }
+.season span { padding: 0 5px; color: #8f9fde; }
+.hero-metrics { display: flex; margin-top: 25px; }
+.hero-metrics div { display: flex; flex-direction: column-reverse; gap: 5px; padding: 0 22px; border-left: 1px solid #a3b4ff40; }
+.hero-metrics div:first-child { padding-left: 0; border-left: 0; }
+.hero-metrics dt { font-size: .83rem; color: #bfcaf1; }
+.hero-metrics dd { font: 600 1.56rem/1.1 var(--mono); letter-spacing: -.065em; }
+.blueprint {
+  position: absolute;
+  inset: 0 0 0 47%;
+  background-image: linear-gradient(#a5b9ff18 1px, transparent 1px), linear-gradient(90deg, #a5b9ff18 1px, transparent 1px), radial-gradient(ellipse at 77% 49%, #7086ff47, transparent 65%);
+  background-size: 24px 24px, 24px 24px, auto;
+  mask-image: linear-gradient(90deg, transparent, #000 23%);
+}
+.wireframe { position: absolute; inset: 0; }
+.wireframe i { display: block; position: absolute; left: 60%; top: 54%; width: 286px; aspect-ratio: 1; border: 1px solid #aabaff38; border-radius: 36px; transform: translate(-50%, -50%) rotate(35deg); }
+.wireframe i:nth-child(2) { width: 245px; }
+.wireframe i:nth-child(3) { width: 193px; }
+.wireframe i:nth-child(4) { width: 355px; border-color: #aabaff28; }
+.wireframe i:nth-child(5) { width: 420px; border-color: #aabaff1d; }
+.terminal {
+  position: absolute;
+  top: 50%;
+  right: 15%;
+  width: min(64%, 238px);
+  min-width: 170px;
+  border: 1px solid #a4b7ff57;
+  border-radius: 11px;
+  background: #171f50ed;
+  box-shadow: 0 18px 40px #0c143d80, 0 0 38px #667bff42;
+  transform: translateY(-48%) rotate(-5deg);
+  font: .76rem/1.5 var(--mono);
+  color: #e0e6ff;
+}
+.terminal-top { display: flex; gap: 6px; align-items: center; padding: 8px 11px; background: #b4c1ff12; border-bottom: 1px solid #a4b7ff32; }
+.terminal-top b { width: 5px; height: 5px; border-radius: 50%; background: #a5b3ff; }
+.terminal-top b:nth-child(2) { opacity: .72; }
+.terminal-top b:nth-child(3) { opacity: .48; }
+.terminal-top span { margin-left: auto; color: #bbc7f4; font-size: .68rem; }
+.terminal-body { display: grid; gap: 5px; padding: 11px 13px; }
+.terminal-body b { color: #a2e8d0; font-weight: 600; }
+.terminal-prompt { color: #c1ccff; }
+.terminal-prompt i { background: #abb8ff; width: 7px; height: 12px; display: inline-block; vertical-align: -.13em; }
+
+.section { margin-top: 26px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
+.section-heading h2 { font-size: 1.25rem; letter-spacing: -.025em; font-weight: 730; }
+.live-label { display: inline-flex; align-items: center; gap: 6px; font-size: .81rem; color: var(--muted); }
+.progress-card { display: flex; align-items: center; gap: 21px; padding: 17px 21px; min-height: 109px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: 12px; }
+.progress-ring { --angle: 0deg; position: relative; width: 70px; height: 70px; flex: 0 0 70px; display: grid; place-items: center; background: conic-gradient(var(--accent) var(--angle), var(--track) 0); border-radius: 50%; }
+.progress-ring::before { content: ""; position: absolute; inset: 6px; border-radius: inherit; background: var(--panel); }
+.progress-ring strong { position: relative; font: 650 1.14rem var(--mono); letter-spacing: -.07em; }
+.progress-info { flex: 1; min-width: 0; }
+.progress-topline, .progress-caption { display: flex; justify-content: space-between; align-items: center; gap: 8px 13px; flex-wrap: wrap; }
+.progress-topline h3 { font-size: .95rem; }
+#progress-count { color: var(--accent-text); font-size: .82rem; font-weight: 630; }
+progress { appearance: none; display: block; width: 100%; height: 7px; background: var(--track); border: 0; border-radius: 20px; overflow: hidden; }
+#overall-progress { margin: 9px 0 6px; }
+progress::-webkit-progress-bar { background: var(--track); }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 20px; }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 20px; }
+.progress-caption, .text-button { font-size: .83rem; color: var(--muted); }
+.text-button { padding: 3px 0; border: none; background: none; color: var(--accent-text); font-weight: 620; }
+.text-button:hover { text-decoration: underline; }
+.focus-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+.focus-tile {
+  text-align: left;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  padding: 12px 13px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  box-shadow: var(--shadow);
+}
+.focus-tile:hover, .focus-tile[aria-pressed="true"] { border-color: var(--accent); }
+.focus-tile[aria-pressed="true"] { background: var(--accent-bg); }
+.focus-topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; }
+.focus-name { font-size: .98rem; font-weight: 730; overflow-wrap: anywhere; }
+.focus-caption { color: var(--muted); font-size: .8rem; }
+.category-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 9px; background: var(--accent-bg); color: var(--accent-text); font: 650 19px var(--mono); }
+.category-icon[data-color="violet"] { background: #f1edff; color: #6c45c6; }
+.category-icon[data-color="cyan"] { background: #e5f6f7; color: #066b76; }
+.category-icon[data-color="amber"] { background: #fff1e4; color: #955118; }
+:root[data-theme="dark"] .category-icon[data-color="violet"] { background: #34274f; color: #c3a7ff; }
+:root[data-theme="dark"] .category-icon[data-color="cyan"] { background: #1d3846; color: #80d9e1; }
+:root[data-theme="dark"] .category-icon[data-color="amber"] { background: #3d2e23; color: #f5be85; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  min-height: 22px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: #344bbe;
+  background: #e9edff;
+  font-size: .74rem;
+  font-weight: 650;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.badge[data-priority="P1"] { background: #f0ebff; color: #6844b4; }
+.badge[data-priority="P2"] { background: #eaedf4; color: #505f7c; }
+:root[data-theme="dark"] .badge { background: #2b365f; color: #b2c1ff; }
+:root[data-theme="dark"] .badge[data-priority="P1"] { background: #382d53; color: #d5baff; }
+:root[data-theme="dark"] .badge[data-priority="P2"] { background: #2d3548; color: #bec9e4; }
+
+.library { scroll-margin-top: 18px; }
+.library-heading h2 { display: flex; align-items: center; gap: 8px; }
+.count-badge { display: inline-grid; place-items: center; min-width: 26px; padding: 3px 6px; border-radius: 5px; background: var(--accent-bg); color: var(--accent-text); font: 650 .78rem var(--mono); }
+.filter-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.filters { display: flex; flex-wrap: wrap; gap: 5px; }
+.filter {
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 650;
+}
+.filter:hover { border-color: var(--strong-border); color: var(--text); }
+.filter[aria-pressed="true"] { border-color: var(--accent-bg); background: var(--accent-bg); color: var(--accent-text); }
+.search-box { display: flex; align-items: center; gap: 9px; min-height: 36px; width: min(100%, 265px); padding: 0 9px 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.search-box:focus-within { outline: 2px solid var(--accent); }
+.search-icon { width: 11px; height: 11px; border: 1.5px solid var(--muted); border-radius: 50%; position: relative; flex: 0 0 11px; }
+.search-icon::after { content: ""; width: 5px; height: 1.5px; position: absolute; top: 8px; left: 7px; transform: rotate(45deg); background: var(--muted); }
+.search-box input { width: 100%; min-width: 0; padding: 5px 0; border: 0; outline: none; background: transparent; font-size: .875rem; }
+.search-box input::placeholder { color: var(--muted); opacity: 1; }
+kbd { padding: 1px 5px; border: 1px solid var(--border); border-radius: 4px; background: var(--inset); color: var(--muted); font: .75rem var(--mono); }
+.selection-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 29px; padding: 3px 0; color: var(--muted); font-size: .81rem; }
+.domain { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; box-shadow: var(--shadow); }
+.domain summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto 12px; align-items: center; gap: 13px; list-style: none; cursor: pointer; padding: 10px 14px; border-radius: 10px; }
+.domain summary::-webkit-details-marker { display: none; }
+.domain summary:hover { background: var(--inset); }
+.domain-text { min-width: 0; }
+.domain-text strong { display: block; font-size: .93rem; }
+.domain-text small { display: block; color: var(--muted); font-size: .79rem; overflow-wrap: anywhere; }
+.domain-progress { display: flex; align-items: center; gap: 7px; min-width: 89px; color: var(--muted); font: .78rem var(--mono); }
+.domain-progress progress { width: 52px; height: 5px; }
+.chevron { width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg) translateY(-2px); justify-self: center; }
+.domain[open] .chevron { transform: rotate(225deg) translate(-2px, -2px); }
+.topic-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.topic { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.topic:last-child { border-bottom: 0; }
+.topic h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .9rem; }
+.topic p { margin-top: 3px; color: var(--muted); font-size: .82rem; }
+.topic-actions { display: flex; flex: 0 0 auto; gap: 7px; }
+.topic-actions .button { white-space: nowrap; }
+.note-has-content { border-color: var(--accent-bg); background: var(--accent-bg); color: var(--accent-text); }
+select {
+  appearance: none;
+  min-height: 36px;
+  padding: 4px 29px 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: linear-gradient(45deg, transparent 49%, var(--muted) 50%) right 12px center / 5px 5px no-repeat, linear-gradient(135deg, var(--muted) 49%, transparent 50%) right 7px center / 5px 5px no-repeat, var(--panel);
+  color: var(--text);
+  font-size: .875rem;
+}
+.empty { padding: 26px 12px; text-align: center; border: 1px dashed var(--strong-border); border-radius: 10px; color: var(--muted); }
+.footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; padding: 16px 0; border-top: 1px solid var(--border); font-size: .78rem; color: var(--muted); }
+.footer strong { color: var(--text); }
+
+dialog { width: min(calc(100% - 24px), 550px); max-height: calc(100% - 24px); padding: 21px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); color: var(--text); box-shadow: 0 22px 80px #07102b47; }
+dialog::backdrop { background: #090d22a0; }
+.dialog-top, .dialog-actions { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.dialog-top h2 { font-size: 1.3rem; line-height: 1.3; overflow-wrap: anywhere; }
+.dialog-kicker { margin-bottom: 3px; color: var(--accent-text); font-size: .81rem; font-weight: 650; }
+.close-button { min-width: 34px; min-height: 34px; padding: 0; font-size: 1.28rem; }
+.dialog-description { margin: 10px 0 13px; color: var(--muted); font-size: .9rem; }
+.field-label { display: block; margin: 12px 0 4px; font-size: .9rem; font-weight: 650; }
+textarea { display: block; width: 100%; min-height: 110px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--inset); resize: vertical; font-size: .93rem; }
+.dialog-actions { justify-content: flex-end; margin-top: 13px; }
+.primary { background: var(--accent); color: #fff; border-color: transparent; }
+:root[data-theme="dark"] .primary { color: #101633; }
+.primary:hover { background: var(--accent); border-color: var(--accent); filter: brightness(.92); }
+.level-list { padding-left: 20px; }
+.level-list li { margin: 6px 0; }
+.level-list small { display: block; color: var(--muted); font-size: .87rem; }
+.toast { position: fixed; z-index: 4; bottom: 18px; right: 18px; max-width: calc(100% - 36px); display: none; padding: 11px 14px; background: var(--text); color: var(--panel); border-radius: 9px; font-size: .88rem; box-shadow: var(--shadow); }
+.toast.visible { display: block; }
+.toast:popover-open { position: fixed; inset: auto 18px 18px auto; margin: 0; border: 0; }
+.noscript { margin: 15px; padding: 12px; border: 1px solid var(--border); }
+
+@media (max-width: 1090px) { :root { --sidebar-width: 202px; } }
+@media (max-width: 900px) { .terminal { right: 10%; opacity: .83; } }
+@media (max-width: 800px) {
+  .sidebar { position: static; width: 100%; border-right: 0; border-bottom: 1px solid var(--border); }
+  .brand, .navigation .overview, .side-label, .sidebar-foot { display: none; }
+  .navigation { margin: 0; padding: 7px 12px; }
+  #domain-nav { display: flex; gap: 4px; width: max-content; }
+  .side-link { min-height: 36px; margin-bottom: 0; padding: 4px 8px; }
+  .side-link .nav-icon { font-size: 16px; width: 16px; min-width: 16px; }
+  main { margin-left: 0; }
+  .topbar { min-height: 55px; }
+  .mobile-logo { display: grid; width: 29px; height: 29px; font-size: 16px; border-radius: 7px; }
+  .desktop-crumb { display: none; }
+}
+@media (max-width: 580px) {
+  .workspace { padding: 14px 13px 0; }
+  .topbar { padding: 8px 13px; }
+  .utility { gap: 5px; }
+  .utility-button { gap: 4px; padding-left: 6px; padding-right: 6px; }
+  .terminal { display: none; }
+  .blueprint { inset-inline-start: 20%; }
+  .hero-content { padding: 23px 17px; }
+  .hero h1 { font-size: clamp(1.9rem, 8.8vw, 2.9rem); }
+  .hero-metrics div { padding: 0 14px; }
+  .hero-metrics { margin-top: 19px; }
+  .hero-metrics dd { font-size: 1.35rem; }
+  .progress-card { padding: 13px 12px; gap: 11px; }
+  .progress-ring { width: 57px; height: 57px; flex-basis: 57px; }
+  .progress-ring::before { inset: 5px; }
+  .progress-ring strong { font-size: .94rem; }
+  .focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .filter-bar { flex-wrap: wrap; }
+  .search-box { width: 100%; }
+  .domain summary { gap: 6px; padding: 9px 8px; }
+  .domain-progress { min-width: 0; }
+  .domain-progress progress { display: none; }
+  .domain .category-icon { width: 29px; height: 29px; font-size: 16px; }
+  .topic { flex-wrap: wrap; align-items: flex-start; padding: 9px; gap: 8px; }
+  .topic-actions { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+  <aside class="sidebar" aria-label="知识库导航">
+    <a class="brand" href="#top" data-all>
+      <span class="logo" aria-hidden="true">›_</span>
+      <span><strong>Backend<span class="brand-dot">.</span></strong><small>ROADMAP</small></span>
+    </a>
+    <nav class="navigation">
+      <a class="side-link overview active" href="#top" data-all><span class="nav-icon" aria-hidden="true">▦</span>学习总览</a>
+      <p class="side-label">知识领域</p>
+      <div id="domain-nav"></div>
+    </nav>
+    <div class="sidebar-foot"><span class="local-dot"></span><span>进度与笔记保存在此浏览器</span></div>
+  </aside>
+
+  <main id="top">
+    <header class="topbar">
+      <div class="breadcrumb"><span class="mobile-logo" aria-hidden="true">›_</span><span class="desktop-crumb">学习工作台 <b>/</b></span> <strong>学习总览</strong></div>
+      <div class="utility">
+        <button class="button utility-button" type="button" id="import-button"><span class="u-icon" aria-hidden="true">↥</span><span>导入</span></button>
+        <button class="button utility-button" type="button" id="export-button"><span class="u-icon" aria-hidden="true">↧</span><span>导出</span></button>
+        <button class="button theme-button" type="button" id="theme-button" aria-label="切换到深色主题" title="切换主题"><span aria-hidden="true">☾</span></button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </header>
+    <div class="workspace">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="blueprint" aria-hidden="true">
+          <div class="wireframe"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="terminal"><div class="terminal-top"><b></b><b></b><b></b><span>~/roadmap</span></div>
+            <div class="terminal-body"><span><b>›</b> initialize roadmap</span><span><b>✓</b> backend.core</span><span><b>✓</b> system.design</span><span class="terminal-prompt">› <i></i></span></div>
+          </div>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow"><span></span> PERSONAL ENGINEERING KNOWLEDGE BASE</p>
+          <h1 id="page-title">Backend Roadmap</h1>
+          <p class="season">2027 Spring <span>·</span> 春招学习路线</p>
+          <dl class="hero-metrics">
+            <div><dt>知识领域</dt><dd>08</dd></div>
+            <div><dt>核心优先级</dt><dd>P0</dd></div>
+            <div><dt>求职目标</dt><dd>2027</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="progress-heading">
+        <div class="section-heading"><h2 id="progress-heading">学习进度总览</h2><span class="live-label"><i class="local-dot"></i>持续更新</span></div>
+        <div class="progress-card">
+          <div class="progress-ring" id="progress-ring" aria-hidden="true"><strong id="ring-value">0%</strong></div>
+          <div class="progress-info">
+            <div class="progress-topline"><h3>整体掌握进度</h3><span id="progress-count"></span></div>
+            <progress id="overall-progress" value="0" max="100" aria-label="整体掌握进度">0%</progress>
+            <div class="progress-caption"><span id="progress-detail"></span><button type="button" class="text-button" id="level-help">掌握等级说明</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="focus-heading">
+        <div class="section-heading"><h2 id="focus-heading">学习重点</h2></div>
+        <div class="focus-grid" id="focus-grid"></div>
+      </section>
+
+      <section class="section library" id="library" aria-labelledby="library-heading">
+        <div class="section-heading library-heading"><h2 id="library-heading">知识领域 <span class="count-badge" id="domain-count">08</span></h2><button class="text-button" type="button" id="toggle-domains" aria-expanded="false">全部展开</button></div>
+        <div class="filter-bar">
+          <div id="priority-filters" class="filters" role="group" aria-label="优先级筛选">
+            <button class="filter" type="button" data-priority="" aria-pressed="true">全部</button>
+            <button class="filter" type="button" data-priority="P0" aria-pressed="false">P0 核心</button>
+            <button class="filter" type="button" data-priority="P1" aria-pressed="false">P1 重点</button>
+            <button class="filter" type="button" data-priority="P2" aria-pressed="false">P2 拓展</button>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input type="search" id="search" placeholder="搜索知识点或笔记" aria-label="搜索知识点或笔记">
+            <kbd title="按斜杠定位搜索">/</kbd>
+          </label>
+        </div>
+        <div class="selection-row"><span id="results-summary" role="status"></span><button id="clear-scope" class="text-button" type="button" hidden>清除范围</button></div>
+        <div id="domain-list"></div>
+      </section>
+      <footer class="footer"><strong>Backend Roadmap</strong><span>2027 Spring</span></footer>
+    </div>
+  </main>
+
+  <dialog id="note-dialog" aria-labelledby="note-heading">
+    <form id="note-form">
+      <div class="dialog-top"><div><p class="dialog-kicker" id="note-domain"></p><h2 id="note-heading"></h2></div><button class="button close-button" type="button" data-close aria-label="关闭">×</button></div>
+      <p id="note-description" class="dialog-description"></p>
+      <label class="field-label" for="note-level">掌握状态</label>
+      <select id="note-level"></select>
+      <label class="field-label" for="note-text">学习笔记</label>
+      <textarea id="note-text" rows="10" maxlength="50000" placeholder="记录原理、实验过程、面试问题和自己的理解"></textarea>
+      <div class="dialog-actions"><button class="button" type="button" id="insert-template">插入笔记模板</button><button class="button primary" type="submit">保存笔记</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="help-dialog" aria-labelledby="help-heading">
+    <div class="dialog-top"><h2 id="help-heading">掌握等级说明</h2><button class="button close-button" type="button" data-close aria-label="关闭">×</button></div>
+    <p class="dialog-description">整体及各领域的掌握进度，取所属知识点的掌握度平均值。筛选时仍显示整个领域的进度。</p>
+    <ol id="level-list" class="level-list"></ol>
+  </dialog>
+
+  <dialog id="import-dialog" aria-labelledby="import-heading">
+    <div class="dialog-top"><h2 id="import-heading">恢复 JSON 备份</h2><button class="button close-button" type="button" data-close aria-label="关闭">×</button></div>
+    <p class="dialog-description" id="import-description"></p>
+    <div class="dialog-actions"><button class="button" type="button" data-close>取消</button><button class="button primary" type="button" id="confirm-import">替换本地记录</button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">请启用 JavaScript 以使用学习面板。</p></noscript>
+  <script>
+/* Stable IDs keep local progress and JSON backups compatible when titles change. */
+const roadmap = [
+  { id: 'go', title: '编程语言与基础能力', short: '编程语言与基础', hint: 'Go / 并发 / GC', icon: '‹›', color: 'blue', topics: [
+    ['go-types', 'Go 类型系统与接口', 'P0', '理解值与指针的方法集，以及接口值中动态类型和动态值的关系。'],
+    ['go-collections', 'Slice 与 Map', 'P0', '梳理切片共享底层数组、扩容、Map 遍历顺序与并发访问约束。'],
+    ['go-errors', '错误处理、defer 与 panic', 'P0', '练习错误包装、资源释放和 panic 恢复的位置。'],
+    ['go-channel', 'Goroutine、Channel 与 select', 'P0', '实现可取消的生产者与消费者，区分阻塞、关闭与 nil channel。'],
+    ['go-context', 'Context 与超时传播', 'P0', '沿请求链路传递取消信号，验证协程和连接得到回收。'],
+    ['go-sync', '并发同步与内存模型', 'P0', '比较 Mutex、WaitGroup、Once、atomic，并用 race detector 验证。'],
+    ['go-gmp', 'GMP 调度模型', 'P0', '理解 G、M、P 和本地运行队列、抢占、工作窃取的关系。'],
+    ['go-gc', 'Go GC 与内存分配', 'P0', '理解三色标记、写屏障、逃逸分析及内存分配对延迟的影响。'],
+    ['go-testing', '单元测试与基准测试', 'P0', '编写表驱动测试，使用 benchmark 检查吞吐量和分配成本。'],
+    ['go-algorithms', '常用数据结构与复杂度', 'P0', '练习哈希表、堆、树及常用查找算法，能说明时间与空间复杂度。'],
+    ['go-mod', 'Go Modules 与项目结构', 'P0', '理解模块边界、依赖版本和 go.mod、go.sum 的职责。'],
+    ['go-pprof', 'pprof 与 trace', 'P0', '采集 CPU、堆和阻塞信息，定位性能瓶颈并验证优化。'],
+  ] },
+  { id: 'web', title: 'Web 与网络编程', short: 'Web 与网络', hint: 'HTTP / TCP / RPC', icon: '◎', color: 'cyan', topics: [
+    ['web-tcp', 'TCP 建连、断连与可靠传输', 'P0', '掌握握手、重传、流量控制、拥塞控制及 TIME_WAIT。'],
+    ['web-udp', 'UDP 与应用层协议', 'P0', '比较 UDP 和 TCP 的传输语义，理解何时需要应用自行处理可靠性。'],
+    ['web-dns', 'DNS 解析与缓存', 'P0', '追踪一次域名解析，理解 DNS TTL、递归与迭代查询。'],
+    ['web-http', 'HTTP 方法、状态码与缓存', 'P0', '理解安全性、幂等性、Cache-Control 与条件请求。'],
+    ['web-http2', 'HTTP/1.1、HTTP/2 与 HTTP/3', 'P0', '比较持久连接、多路复用、队头阻塞与 QUIC 的作用。'],
+    ['web-tls', 'HTTPS 与 TLS 握手', 'P0', '理解证书校验、密钥协商与加密连接建立过程。'],
+    ['web-rest', 'REST API 设计', 'P0', '设计资源、分页、版本、错误响应和一致的状态码。'],
+    ['web-go-http', 'Go net/http 与中间件', 'P0', '搭建 Go API，设置读写超时并实现请求日志与优雅退出。'],
+    ['web-pools', '连接池与 HTTP 超时', 'P0', '区分拨号、响应头和全请求超时，理解连接复用的条件。'],
+    ['web-rpc', 'RPC、gRPC 与 Protobuf', 'P0', '理解服务契约、序列化、RPC 状态码和流式调用。'],
+    ['web-browser', 'Cookie、Session 与 CORS', 'P0', '理解会话管理、跨域预检与凭证相关配置。'],
+    ['web-streaming', 'WebSocket 与 SSE', 'P0', '比较双向通信和服务端单向推送，处理断线与连接生命周期。'],
+  ] },
+  { id: 'storage', title: '数据存储', short: '数据存储', hint: 'MySQL / Redis', icon: '▤', color: 'violet', topics: [
+    ['mysql-index', 'MySQL 索引与 B+ 树', 'P0', '理解聚簇索引、二级索引、覆盖索引、回表与最左前缀。'],
+    ['mysql-explain', 'MySQL EXPLAIN 与慢查询', 'P0', '阅读执行计划，核对实际扫描行数及复合索引的效果。'],
+    ['mysql-mvcc', 'MySQL 事务隔离与 MVCC', 'P0', '区分快照读和当前读，理解 Read View 与 Undo Log。'],
+    ['mysql-nextkey', 'MySQL Next-Key Lock', 'P0', '用两个事务复现实验，区分记录锁、间隙锁及临键锁，并对比隔离级别和索引选择的影响。'],
+    ['mysql-logs', 'MySQL Redo、Undo 与 Binlog', 'P0', '梳理三类日志各自的职责和崩溃恢复、复制的关系。'],
+    ['mysql-schema', 'MySQL 表设计与迁移', 'P0', '在业务约束下选择字段、主键与索引，考虑变更兼容性。'],
+    ['mysql-deadlock', 'MySQL 死锁与复制延迟', 'P0', '阅读死锁信息，了解长事务、锁顺序和主从读一致性。'],
+    ['redis-types', 'Redis 数据结构', 'P1', '比较 String、Hash、List、Set、ZSet 与适用的数据访问模式。'],
+    ['redis-persistence', 'Redis 持久化与高可用', 'P1', '比较 RDB、AOF、主从复制、Sentinel 和 Cluster 的职责。'],
+    ['redis-cache', 'Redis 缓存模式与一致性', 'P1', '理解 Cache Aside，考虑更新顺序、失效和并发下的行为。'],
+    ['redis-expiry', 'Redis 过期、淘汰与缓存异常', 'P1', '区分 TTL 过期与内存淘汰，分析穿透、击穿、雪崩。'],
+    ['redis-ops', 'Redis 热键、大键与批量操作', 'P1', '识别热点与大键，比较 Pipeline、SCAN 和批量操作。'],
+  ] },
+  { id: 'messaging', title: '消息通信', short: '消息通信', hint: 'Redis Stream / RabbitMQ / Kafka', icon: '⇄', color: 'amber', topics: [
+    ['mq-patterns', '消息队列的使用模式', 'P1', '区分异步解耦、削峰、发布订阅及工作队列。'],
+    ['mq-stream', 'Redis Stream 与消费者组', 'P1', '了解 XREADGROUP、XACK、待确认列表和消息认领。'],
+    ['mq-amqp', 'RabbitMQ Exchange 与路由', 'P1', '比较 direct、topic、fanout 和绑定键的用途。'],
+    ['mq-rabbit-reliability', 'RabbitMQ 确认、重试与死信', 'P1', '区分发布确认与消费确认，设计有界重试和死信队列。'],
+    ['mq-kafka', 'Kafka 分区、副本与消费者组', 'P1', '理解分区顺序、消费并行度、副本与重平衡。'],
+    ['mq-offset', 'Kafka Offset 与提交策略', 'P1', '比较先处理再提交和先提交再处理的故障表现。'],
+    ['mq-delivery', '投递语义与消费幂等', 'P1', '比较至多一次、至少一次和业务侧去重的协议边界。'],
+    ['mq-order', '顺序消息与并发消费', 'P1', '按业务键设计局部保序，避免重试破坏处理顺序。'],
+    ['mq-outbox', 'Outbox 与事务消息', 'P1', '分析业务数据落库和消息发布之间的一致性及补偿。'],
+    ['mq-monitor', '积压监控与流量控制', 'P1', '跟踪消费延迟、积压量和错误率，评估扩容与限速。'],
+    ['mq-schema', '事件契约与 Schema 演进', 'P1', '验收事件边界、兼容性、路由键和版本升级。'],
+    ['mq-lab', '消息队列故障演练', 'P1', '验证重复、丢失、延迟消息的处理和重放路径。'],
+  ] },
+  { id: 'architecture', title: '架构设计', short: '架构设计', hint: '设计模式 / 微服务', icon: '◇', color: 'blue', topics: [
+    ['arch-patterns', '常用设计模式', 'P1', '在 Go 中用小型实例理解策略、适配器、工厂和装饰器。'],
+    ['arch-layering', '分层架构与依赖反转', 'P1', '明确接口、业务和持久化的边界，用替身测试业务逻辑。'],
+    ['arch-model', '领域模型与服务边界', 'P1', '从业务不变量出发识别聚合与限界上下文。'],
+    ['arch-micro', '微服务拆分与演进', 'P1', '评估团队、流量与数据归属，识别拆分后的故障模式。'],
+    ['arch-discovery', '服务注册、发现与负载均衡', 'P1', '比较客户端与服务端发现、健康检查与流量分配。'],
+    ['arch-config', '配置中心与动态配置', 'P1', '设计配置校验、灰度生效、版本回退和默认值。'],
+    ['arch-gateway', 'API 网关与反向代理', 'P1', '设计路由、认证、限流和观测的职责边界。'],
+    ['arch-auth', '认证、授权与权限模型', 'P1', '比较 Session、Token、OAuth 2.0 的职责以及 RBAC 建模。'],
+    ['arch-event', '事件驱动与 CQRS', 'P1', '理解读写模型分离的收益、成本和最终一致的界面表现。'],
+    ['arch-api-version', '接口演进与兼容性', 'P1', '为 API、消息和数据结构变更设计向后兼容与迁移步骤。'],
+    ['arch-design', '系统设计与容量估算', 'P1', '从请求量、读写比和数据生命周期推导接口、存储和容量。'],
+    ['arch-case', '项目架构复盘', 'P1', '画出关键链路并说明技术选型、取舍、瓶颈和演进方向。'],
+  ] },
+  { id: 'distributed', title: '分布式系统', short: '分布式系统', hint: '事务 / 一致性 / 分布式锁', icon: '⊞', color: 'violet', topics: [
+    ['dist-cap', 'CAP 与一致性模型', 'P1', '理解分区发生时的可用性取舍，以及线性一致与最终一致。'],
+    ['dist-raft', 'Raft 与共识', 'P1', '区分领导者选举、日志复制和日志提交的约束。'],
+    ['dist-2pc', '两阶段提交与 TCC', 'P1', '比较协调、预留、确认和取消过程中的故障影响。'],
+    ['dist-saga', 'Saga 与补偿事务', 'P1', '设计可重试、可观测的补偿步骤，处理部分失败。'],
+    ['dist-lock', '分布式锁与 Fencing Token', 'P1', '识别锁过期、续租和旧持有者写入问题，验证资源端保护。'],
+    ['dist-id', '分布式 ID 与时钟', 'P1', '比较 UUID、时间有序 ID 及其时钟回拨与排序行为。'],
+    ['dist-hash', '一致性哈希与数据分片', 'P1', '理解虚拟节点、扩容迁移和热点分片问题。'],
+    ['dist-replication', '复制、Quorum 与故障切换', 'P1', '分析读写副本、复制延迟、数据缺失与恢复。'],
+    ['dist-idempotency', '幂等接口与去重', 'P1', '用请求键和数据库唯一约束保护重复业务操作。'],
+    ['dist-reconcile', '对账与数据修复', 'P1', '定义真值来源和补数据流程，处理重复补偿与长期不一致。'],
+    ['dist-leases', '租约、选主与心跳', 'P1', '理解时钟和网络延迟对故障判断的影响。'],
+    ['dist-case', '分布式订单流程演练', 'P1', '画出订单、库存和支付的状态转换，验证重试与补偿路径。'],
+  ] },
+  { id: 'reliability', title: '稳定性与性能', short: '稳定性与性能', hint: '限流 / 熔断 / 降级', icon: 'ϟ', color: 'amber', topics: [
+    ['rel-limit', '限流算法', 'P1', '比较固定窗口、滑动窗口、漏桶与令牌桶。'],
+    ['rel-circuit', '熔断器与半开状态', 'P1', '理解失败阈值、恢复探测、熔断范围和误判。'],
+    ['rel-fallback', '服务降级与隔离', 'P1', '为依赖故障设计适合的降级响应和资源隔离。'],
+    ['rel-retries', '超时、重试与退避', 'P1', '按链路分配超时预算，用抖动和重试上限控制放大。'],
+    ['rel-metrics', '指标、日志与链路追踪', 'P1', '关联请求标识，建立错误率、流量和延迟的可观测视图。'],
+    ['rel-slo', 'SLI、SLO 与错误预算', 'P1', '选择用户可感知指标，设计告警与复盘依据。'],
+    ['rel-loadtest', '压测与容量验证', 'P1', '评估吞吐、分位延迟和错误率，识别系统饱和点。'],
+    ['rel-profiling', '延迟定位与性能剖析', 'P1', '从慢请求下钻到数据库、锁竞争和下游时延。'],
+    ['rel-backpressure', '背压与过载保护', 'P1', '为服务入口和内部队列设计有界并发，处理过载。'],
+    ['rel-rollout', '灰度发布与回滚', 'P1', '定义灰度指标、发布阶段和可验证的回滚条件。'],
+    ['rel-incident', '故障排查与复盘', 'P1', '从告警追溯时间线，验证止损、恢复和改进措施。'],
+    ['rel-pools', '线程池、协程池与连接池', 'P1', '理解池大小、排队行为及资源耗尽对延迟的影响。'],
+  ] },
+  { id: 'delivery', title: '工程化与部署', short: '工程化与部署', hint: 'Linux / Docker / CI/CD', icon: '⬡', color: 'cyan', topics: [
+    ['ops-linux', 'Linux 进程、文件与权限', 'P2', '练习查看进程、文件描述符、端口、权限和信号。'],
+    ['ops-linux-net', 'Linux 网络与系统排查', 'P2', '使用 ss、curl、dig 和系统指标定位常见环境故障。'],
+    ['ops-shell', 'Shell 与运维脚本', 'P2', '编写可重复运行的运维脚本，处理错误和退出码。'],
+    ['ops-git', 'Git 分支与协作', 'P2', '练习分支、冲突处理、revert 和代码审查流程。'],
+    ['ops-docker', 'Docker 镜像与多阶段构建', 'P2', '为 Go 服务构建镜像，理解分层、构建缓存和容器用户。'],
+    ['ops-compose', 'Docker Compose 与本地环境', 'P2', '组合 API、MySQL 和 Redis，验证网络、卷和健康检查。'],
+    ['ops-k8s-workload', 'Kubernetes 工作负载', 'P2', '理解 Pod、Deployment、ReplicaSet 和 Job 的职责。'],
+    ['ops-k8s-network', 'Kubernetes Service 与 Ingress', 'P2', '厘清集群内部请求、入口路由和服务发现的路径。'],
+    ['ops-k8s-health', 'Kubernetes 探针与资源设置', 'P2', '区分启动、就绪和存活探针，理解 requests 与 limits。'],
+    ['ops-ci', 'CI/CD 与 GitHub Actions', 'P2', '串联代码检查、测试、构建、交付和失败回滚。'],
+    ['ops-config', '应用配置与密钥管理', 'P2', '按环境管理配置和凭证，避免密钥进入镜像与日志。'],
+    ['ops-lab', '端到端部署演练', 'P2', '验证服务启动、依赖就绪、日志、监控和版本回退。'],
+  ] },
+];
+
+const levels = [
+  ['未开始', '还未系统学习该知识点。'],
+  ['已了解', '能说明用途和基本概念。'],
+  ['能复述', '能独立解释原理与常见问题。'],
+  ['会实践', '能实现或复现，并排查常见问题。'],
+  ['已掌握', '能说明取舍，在新场景中运用。'],
+];
+
+const focusAreas = [
+  { id: 'core', name: 'Go & MySQL', priority: 'P0', text: '深度学习', color: 'blue', icon: '‹›', matches: (domain, topic) => domain.id === 'go' || topic[0].startsWith('mysql-') },
+  { id: 'queues', name: 'Redis & MQ', priority: 'P1', text: '工程实践', color: 'violet', icon: '⇄', matches: (domain, topic) => domain.id === 'messaging' || topic[0].startsWith('redis-') },
+  { id: 'systems', name: '微服务 & 分布式', priority: 'P1', text: '系统设计', color: 'cyan', icon: '⊞', matches: domain => ['architecture', 'distributed'].includes(domain.id) },
+  { id: 'containers', name: 'Docker & K8s', priority: 'P2', text: '工程化', color: 'amber', icon: '⬡', matches: (domain, topic) => ['ops-docker', 'ops-compose'].includes(topic[0]) || topic[0].startsWith('ops-k8s-') },
+];
+</script>
+  <script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+const dataKey = 'backend-roadmap.learning.v1';
+const themeKey = 'backend-roadmap.theme';
+const backupFormat = 'backend-roadmap';
+const maxNoteLength = 50000;
+const topicIndex = new Map(roadmap.flatMap(domain => domain.topics.map(topic => [topic[0], { domain, topic }])));
+const emptyRecord = Object.freeze({ level: 0, note: '' });
+const model = {
+  priority: '',
+  query: '',
+  domain: '',
+  focus: '',
+  expanded: new Set(),
+};
+let records = {};
+let pendingImport;
+let editingId;
+let toastTimer;
+let renderedDomains = [];
+
+function html(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[character]);
+}
+
+function validateBackup(value) {
+  if (value?.format !== backupFormat || value.version !== 1 ||
+      !value.records || typeof value.records !== 'object' || Array.isArray(value.records)) {
+    throw new Error('请选择此面板导出的有效 JSON 备份。');
+  }
+  const result = {};
+  for (const [id, item] of Object.entries(value.records)) {
+    if (!topicIndex.has(id)) throw new Error('备份包含当前版本无法识别的知识点。');
+    if (!Number.isInteger(item?.level) || !levels[item.level] ||
+        typeof item.note !== 'string' || item.note.length > maxNoteLength) {
+      throw new Error('备份中的掌握状态或笔记格式无效。');
+    }
+    if (item.level || item.note) result[id] = { level: item.level, note: item.note };
+  }
+  return result;
+}
+
+function backup(next) {
+  return { format: backupFormat, version: 1, records: next };
+}
+
+function readRecords() {
+  const saved = localStorage.getItem(dataKey);
+  return saved ? validateBackup(JSON.parse(saved)) : {};
+}
+
+function persist(next) {
+  records = next;
+  try {
+    localStorage.setItem(dataKey, JSON.stringify(backup(next)));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function record(id) {
+  return records[id] ?? emptyRecord;
+}
+
+function updateRecord(id, change) {
+  let current = records;
+  try {
+    const stored = readRecords();
+    if (!hasUnstoredChanges) current = stored;
+  } catch {
+    // Keep the current session usable when the browser rejects storage.
+  }
+  const next = { ...current };
+  const updated = { ...(next[id] ?? emptyRecord), ...change };
+  if (updated.level || updated.note) next[id] = updated;
+  else delete next[id];
+  return saveRecords(next);
+}
+
+let hasUnstoredChanges = false;
+function saveRecords(next) {
+  hasUnstoredChanges = !persist(next);
+  return !hasUnstoredChanges;
+}
+
+function toast(message) {
+  const element = $('toast');
+  clearTimeout(toastTimer);
+  element.textContent = message;
+  element.classList.add('visible');
+  if (typeof element.showPopover === 'function' && !element.matches(':popover-open')) {
+    element.setAttribute('popover', 'manual');
+    element.showPopover();
+  }
+  toastTimer = setTimeout(() => {
+    if (element.hasAttribute('popover')) element.hidePopover();
+    element.classList.remove('visible');
+  }, 3800);
+}
+
+function metrics(topics) {
+  const tally = { percent: 0, started: 0, mastered: 0 };
+  let total = 0;
+  for (const [id] of topics) {
+    const { level } = record(id);
+    total += level;
+    if (level > 0) tally.started++;
+    if (level === levels.length - 1) tally.mastered++;
+  }
+  tally.percent = topics.length ? Math.round(total * 100 / (topics.length * (levels.length - 1))) : 0;
+  return tally;
+}
+
+function updateProgress() {
+  const overall = metrics(roadmap.flatMap(domain => domain.topics));
+  $('progress-ring').style.setProperty('--angle', overall.percent * 3.6 + 'deg');
+  $('ring-value').textContent = overall.percent + '%';
+  $('overall-progress').value = overall.percent;
+  $('progress-count').textContent = '已掌握 ' + overall.mastered + ' / ' + topicIndex.size + ' 项';
+  $('progress-detail').textContent = '已开始 ' + overall.started + ' 项 · 共 ' + topicIndex.size + ' 个知识点';
+  for (const { domain } of renderedDomains) {
+    const percent = metrics(domain.topics).percent;
+    const row = $('domain-' + domain.id);
+    row.querySelector('progress').value = percent;
+    row.querySelector('.domain-percent').textContent = percent + '%';
+  }
+}
+
+const priorityNames = { P0: '核心', P1: '重点', P2: '拓展' };
+
+function badge(priority, withName = false) {
+  const label = withName ? priority + ' ' + priorityNames[priority] : priority;
+  return '<span class="badge" data-priority="' + priority.split('/')[0] + '">' + label + '</span>';
+}
+
+function icon(data) {
+  return '<span class="category-icon" data-color="' + data.color + '" aria-hidden="true">' + html(data.icon) + '</span>';
+}
+
+function levelOptions(index) {
+  return levels.map(([name], level) => '<option value="' + level + '"' +
+    (index === level ? ' selected' : '') + '>' + name + '</option>').join('');
+}
+
+function visibleDomains() {
+  const focus = focusAreas.find(item => item.id === model.focus);
+  const words = model.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return roadmap.filter(domain => !model.domain || domain.id === model.domain).map(domain => {
+    const topics = domain.topics.filter(topic => {
+      const [id, title, priority, description] = topic;
+      if (model.priority && priority !== model.priority) return false;
+      if (focus && !focus.matches(domain, topic)) return false;
+      const searchText = [title, description, domain.title, domain.hint, record(id).note].join(' ').toLowerCase();
+      return words.every(word => searchText.includes(word));
+    });
+    return { domain, topics };
+  }).filter(group => group.topics.length);
+}
+
+function topicMarkup([id, title, priority, description]) {
+  const entry = record(id);
+  return '<li class="topic" data-topic="' + id + '">' +
+    '<div><h3>' + html(title) + badge(priority) + '</h3><p>' + html(description) + '</p></div>' +
+    '<div class="topic-actions"><select data-level="' + id + '" aria-label="' + html(title) + ' 的掌握状态">' +
+    levelOptions(entry.level) + '</select><button class="button' + (entry.note.trim() ? ' note-has-content' : '') +
+    '" data-note="' + id + '" type="button" aria-label="打开 ' + html(title) + ' 的学习笔记">' +
+    (entry.note.trim() ? '查看笔记' : '笔记') + '</button></div></li>';
+}
+
+function domainMarkup({ domain, topics }) {
+  const priorities = [...new Set(domain.topics.map(topic => topic[2]))].join('/');
+  return '<details class="domain" id="domain-' + domain.id + '"' + (model.expanded.has(domain.id) ? ' open' : '') + '>' +
+    '<summary>' + icon(domain) + '<span class="domain-text"><strong>' + html(domain.title) + '</strong><small>' +
+    html(domain.hint) + ' · ' + topics.length + ' 项</small></span>' + badge(priorities) +
+    '<span class="domain-progress"><progress max="100" value="0" aria-label="' + html(domain.title) +
+    '掌握进度"></progress><span class="domain-percent"></span></span><span class="chevron" aria-hidden="true"></span></summary>' +
+    '<ul class="topic-list">' + topics.map(topicMarkup).join('') + '</ul></details>';
+}
+
+function renderDomains() {
+  renderedDomains = visibleDomains();
+  $('domain-count').textContent = String(renderedDomains.length).padStart(2, '0');
+  const count = renderedDomains.reduce((sum, group) => sum + group.topics.length, 0);
+  const scope = focusAreas.find(item => item.id === model.focus)?.name ?? roadmap.find(item => item.id === model.domain)?.title;
+  $('results-summary').textContent = (scope ? scope + ' · ' : '') + count + ' 个知识点';
+  $('clear-scope').hidden = !scope;
+  $('domain-list').innerHTML = renderedDomains.length ? renderedDomains.map(domainMarkup).join('') :
+    '<p class="empty">没有匹配的知识点。可调整关键词或切换筛选条件。</p>';
+  for (const button of document.querySelectorAll('#priority-filters button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.priority === model.priority));
+  }
+  for (const button of document.querySelectorAll('[data-focus]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.focus === model.focus));
+  }
+  for (const link of document.querySelectorAll('.side-link')) {
+    const active = link.dataset.domain === model.domain || (link.hasAttribute('data-all') && !scope);
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  updateProgress();
+  syncExpandButton();
+}
+
+function syncExpandButton() {
+  const allOpen = renderedDomains.length > 0 && renderedDomains.every(({ domain }) => model.expanded.has(domain.id));
+  const button = $('toggle-domains');
+  button.disabled = !renderedDomains.length;
+  button.textContent = allOpen ? '全部折叠' : '全部展开';
+  button.setAttribute('aria-expanded', String(allOpen));
+}
+
+function openMatches() {
+  model.expanded = new Set(visibleDomains().map(({ domain }) => domain.id));
+}
+
+function filterByScope(domain, focus) {
+  model.domain = domain;
+  model.focus = focus;
+  model.priority = '';
+  model.query = '';
+  $('search').value = '';
+  if (domain || focus) openMatches();
+  else model.expanded.clear();
+  renderDomains();
+}
+
+$('domain-nav').innerHTML = roadmap.map(domain =>
+  '<a class="side-link" href="#library" data-domain="' + domain.id +
+  '"><span class="nav-icon" aria-hidden="true">' + html(domain.icon) + '</span>' + html(domain.short) + '</a>',
+).join('');
+
+$('focus-grid').innerHTML = focusAreas.map(area =>
+  '<button class="focus-tile" type="button" data-focus="' + area.id + '" aria-pressed="false">' +
+  '<span class="focus-topline">' + icon(area) + badge(area.priority, true) + '</span>' +
+  '<strong class="focus-name">' + html(area.name) + '</strong><span class="focus-caption">' + html(area.text) + '</span></button>',
+).join('');
+
+$('level-list').innerHTML = levels.map(([name, description], index) =>
+  '<li><strong>' + html(name) + ' · ' + index * 25 + '%</strong><small>' + html(description) + '</small></li>',
+).join('');
+
+document.addEventListener('click', event => {
+  const scopeLink = event.target.closest('[data-domain], [data-all]');
+  if (scopeLink) {
+    filterByScope(scopeLink.dataset.domain ?? '', '');
+  }
+  const focusButton = event.target.closest('[data-focus]');
+  if (focusButton) {
+    const scope = model.focus === focusButton.dataset.focus ? '' : focusButton.dataset.focus;
+    filterByScope('', scope);
+    $('library').scrollIntoView();
+  }
+  const closeButton = event.target.closest('[data-close]');
+  if (closeButton) closeButton.closest('dialog').close();
+});
+
+$('clear-scope').addEventListener('click', () => {
+  model.domain = '';
+  model.focus = '';
+  if (model.query || model.priority) openMatches();
+  renderDomains();
+});
+
+$('priority-filters').addEventListener('click', event => {
+  const filter = event.target.closest('button[data-priority]');
+  if (!filter) return;
+  model.priority = filter.dataset.priority;
+  if (model.priority || model.query || model.domain || model.focus) openMatches();
+  else model.expanded.clear();
+  renderDomains();
+});
+
+$('search').addEventListener('input', event => {
+  model.query = event.target.value.trim();
+  if (model.query || model.priority || model.domain || model.focus) openMatches();
+  else model.expanded.clear();
+  renderDomains();
+});
+
+document.addEventListener('keydown', event => {
+  const editingField = event.target.closest('input, textarea, select, [contenteditable]');
+  if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey ||
+      editingField || document.querySelector('dialog[open]')) return;
+  event.preventDefault();
+  $('search').focus();
+});
+
+$('toggle-domains').addEventListener('click', () => {
+  const open = $('toggle-domains').getAttribute('aria-expanded') === 'false';
+  model.expanded = new Set(open ? renderedDomains.map(({ domain }) => domain.id) : []);
+  for (const details of $('domain-list').querySelectorAll('.domain')) details.open = open;
+  syncExpandButton();
+});
+
+$('domain-list').addEventListener('toggle', event => {
+  const details = event.target;
+  if (!details.isConnected || !details.matches('.domain')) return;
+  const id = details.id.slice('domain-'.length);
+  if (details.open) model.expanded.add(id);
+  else model.expanded.delete(id);
+  syncExpandButton();
+}, true);
+
+$('domain-list').addEventListener('change', event => {
+  const id = event.target.dataset.level;
+  if (!id) return;
+  const saved = updateRecord(id, { level: Number(event.target.value) });
+  updateProgress();
+  if (!saved) toast('掌握状态已更新。浏览器存储不可用，请导出备份。');
+});
+
+$('domain-list').addEventListener('click', event => {
+  const button = event.target.closest('[data-note]');
+  if (!button) return;
+  editingId = button.dataset.note;
+  const { topic, domain } = topicIndex.get(editingId);
+  const entry = record(editingId);
+  $('note-domain').textContent = domain.title + ' · ' + topic[2];
+  $('note-heading').textContent = topic[1];
+  $('note-description').textContent = topic[3];
+  $('note-level').innerHTML = levelOptions(entry.level);
+  $('note-text').value = entry.note;
+  $('note-dialog').showModal();
+});
+
+$('insert-template').addEventListener('click', () => {
+  const input = $('note-text');
+  const template = '## 原理\n\n## 实验与结果\n\n## 面试问题\n\n## 我的理解\n';
+  const insertion = (input.value && !input.value.endsWith('\n\n') ? '\n\n' : '') + template;
+  if (input.value.length + insertion.length > maxNoteLength) {
+    toast('笔记已接近长度上限，无法插入模板。');
+    return;
+  }
+  input.value += insertion;
+  input.focus();
+  const afterHeading = input.value.length - template.length + '## 原理\n'.length;
+  input.setSelectionRange(afterHeading, afterHeading);
+});
+
+$('note-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const saved = updateRecord(editingId, {
+    level: Number($('note-level').value),
+    note: $('note-text').value,
+  });
+  $('note-dialog').close();
+  renderDomains();
+  const target = document.querySelector('[data-note="' + editingId + '"]');
+  (target ?? $('search')).focus({ preventScroll: true });
+  toast(saved ? '学习笔记已保存' : '笔记已更新。浏览器存储不可用，请导出备份。');
+});
+
+$('level-help').addEventListener('click', () => $('help-dialog').showModal());
+
+function syncTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const button = $('theme-button');
+  button.querySelector('span').textContent = dark ? '☀' : '☾';
+  button.setAttribute('aria-label', dark ? '切换到浅色主题' : '切换到深色主题');
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#10121f' : '#f5f6fa';
+}
+
+$('theme-button').addEventListener('click', () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try {
+    localStorage.setItem(themeKey, root.dataset.theme);
+  } catch {
+    toast('主题已切换。浏览器存储不可用。');
+  }
+  syncTheme();
+});
+
+$('export-button').addEventListener('click', () => {
+  const snapshot = { ...backup(records), exportedAt: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(snapshot, null, 2) + '\n'], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'backend-roadmap-' + snapshot.exportedAt.slice(0, 10) + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  toast('已生成 JSON 备份');
+});
+
+$('import-button').addEventListener('click', () => $('import-file').click());
+$('import-file').addEventListener('change', async event => {
+  const input = event.target;
+  const file = input.files[0];
+  input.value = '';
+  if (!file) return;
+
+  try {
+    if (file.size > topicIndex.size * maxNoteLength * 6 + 50000) throw new Error('文件超出备份大小上限。');
+    const value = JSON.parse(await file.text());
+    pendingImport = validateBackup(value);
+    $('import-description').textContent = '备份含 ' + Object.keys(pendingImport).length +
+      ' 条学习记录。恢复会替换此浏览器现有的全部掌握状态和笔记。';
+    $('import-dialog').showModal();
+  } catch (error) {
+    toast(error instanceof SyntaxError ? '文件不是有效的 JSON。' : error.message || '无法读取此文件。');
+  }
+});
+
+$('import-dialog').addEventListener('close', () => { pendingImport = undefined; });
+$('confirm-import').addEventListener('click', () => {
+  if (!pendingImport) return;
+  const saved = saveRecords(pendingImport);
+  $('import-dialog').close();
+  renderDomains();
+  toast(saved ? '已从 JSON 恢复学习记录' : '记录已恢复。浏览器存储不可用，请保留备份。');
+});
+
+window.addEventListener('storage', event => {
+  if ((event.key === dataKey || event.key === null) && !hasUnstoredChanges) {
+    try {
+      records = readRecords();
+      renderDomains();
+    } catch {
+      toast('另一个页面的学习记录无法读取。');
+    }
+  }
+  if (event.key === themeKey || event.key === null) {
+    document.documentElement.dataset.theme = event.newValue === 'dark' ? 'dark' : 'light';
+    syncTheme();
+  }
+});
+
+try {
+  records = readRecords();
+} catch {
+  toast('无法读取本地学习记录。可使用 JSON 备份恢复。');
+}
+syncTheme();
+renderDomains();
+</script>
+</body>
+</html>
