@@ -3,1011 +3,1829 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7fb">
-  <meta name="description" content="面向 2027 春招的个人后端学习路线与知识库">
+  <meta name="theme-color" content="#f3f5f1">
+  <meta name="description" content="按前置关系学习、按真实场景验收的 Go 后端知识树">
   <title>Backend Roadmap · 2027 Spring</title>
-  <script>try { if (localStorage.getItem('backend-roadmap.theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <script>try { if(localStorage.getItem('backend-roadmap.theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <style>
 :root {
   color-scheme: light;
-  --bg: #f5f6fa;
+  --canvas: #f3f5f1;
   --panel: #fff;
-  --inset: #f8f9fd;
-  --text: #191d31;
-  --muted: #626b83;
-  --border: #e4e8f0;
-  --strong-border: #d5dcea;
-  --accent: #4054df;
-  --accent-text: #3449ce;
-  --accent-bg: #edf0ff;
-  --track: #e9edf6;
-  --shadow: 0 2px 6px #20294d07;
+  --quiet: #f6f8f4;
+  --text: #1d2c25;
+  --muted: #54675c;
+  --border: #dce5db;
+  --edge: #c6d3c8;
+  --accent: #22654b;
+  --accent-text: #246045;
+  --tint: #e7f3e9;
+  --hero: #173a2e;
+  --hero-text: #eef9f0;
+  --warn: #915024;
+  --warn-bg: #fbefe3;
+  --error: #953d31;
+  --error-bg: #fdf0eb;
   --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
-  --sidebar-width: 232px;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #10121f;
-  --panel: #191c2d;
-  --inset: #151829;
-  --text: #eef0fc;
-  --muted: #a5aec8;
-  --border: #2c3148;
-  --strong-border: #424b66;
-  --accent: #8392ff;
-  --accent-text: #abb5ff;
-  --accent-bg: #272f58;
-  --track: #303651;
-  --shadow: 0 2px 8px #07091540;
+  --canvas: #171e1b;
+  --panel: #202a25;
+  --quiet: #26332b;
+  --text: #ecf0eb;
+  --muted: #abbab0;
+  --border: #39493f;
+  --edge: #506355;
+  --accent: #a3dfb9;
+  --accent-text: #b1ebc2;
+  --tint: #284436;
+  --hero: #1e3c31;
+  --hero-text: #ecf9f0;
+  --warn: #f4b78d;
+  --warn-bg: #463626;
+  --error: #ffbbae;
+  --error-bg: #422f28;
 }
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.55;
-}
-button, input, select, textarea { font: inherit; color: inherit; }
-button, select { cursor: pointer; }
-a { color: inherit; text-decoration: none; }
-h1, h2, h3, p, dl, dd { margin: 0; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+body { margin: 0; font-family: var(--sans); font-size: 1rem; line-height: 1.55; color: var(--text); background: var(--canvas); }
+h1, h2, h3, p, ol, ul { margin: 0; }
+a { color: inherit; }
+a, button { -webkit-tap-highlight-color: transparent; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
 [hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.sidebar {
-  width: var(--sidebar-width);
-  position: fixed;
-  inset: 0 auto 0 0;
-  display: flex;
-  flex-direction: column;
-  background: var(--panel);
-  border-right: 1px solid var(--border);
-  z-index: 2;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  height: 83px;
-  padding: 0 23px;
-  flex: 0 0 auto;
-}
-.logo, .mobile-logo {
-  display: grid;
-  place-items: center;
-  width: 39px;
-  height: 39px;
-  border-radius: 11px;
-  background: #4959e5;
-  box-shadow: 0 3px 8px #374ad33a;
-  color: #fff;
-  font: 700 22px var(--mono);
-}
-.brand strong { display: block; font-size: 1.16rem; line-height: 1.15; letter-spacing: -.035em; }
-.brand-dot { color: var(--accent); }
-.brand small { display: block; margin-top: 3px; color: var(--muted); font: 600 .73rem var(--mono); letter-spacing: .14em; }
-.navigation { margin: 11px 14px 0; overflow: auto; }
-.side-link {
-  display: flex;
-  gap: 11px;
-  align-items: center;
-  min-height: 42px;
-  margin-bottom: 3px;
-  padding: 7px 12px;
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: .9rem;
-  font-weight: 600;
-}
-.side-link:hover { background: var(--inset); color: var(--text); }
-.side-link.active { color: var(--accent-text); background: var(--accent-bg); }
-.nav-icon { display: inline-grid; place-items: center; color: var(--accent-text); width: 21px; min-width: 21px; font: 600 19px var(--mono); line-height: 1; }
-.side-label { padding: 0 12px; margin: 26px 0 9px; color: var(--muted); font-size: .81rem; font-weight: 650; }
-.sidebar-foot { margin: auto 17px 0; padding: 17px 3px 19px; display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--border); color: var(--muted); font-size: .76rem; }
-.local-dot { display: inline-block; flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #17a579; }
-
-main { margin-left: var(--sidebar-width); min-width: 0; }
-.topbar {
-  min-height: 65px;
-  padding: 10px clamp(20px, 3.2vw, 46px);
-  border-bottom: 1px solid var(--border);
-  background: var(--panel);
+.top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-}
-.breadcrumb { display: flex; align-items: center; gap: 9px; white-space: nowrap; font-size: .875rem; }
-.desktop-crumb { color: var(--muted); }
-.desktop-crumb b { padding-left: 7px; color: var(--muted); font-weight: 400; }
-.mobile-logo { display: none; }
-.utility { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 36px;
-  padding: 6px 11px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  gap: 18px;
+  min-height: 68px;
+  padding: 9px max(26px, calc((100vw - 1280px) / 2 + 26px));
+  color: var(--text);
   background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.identity { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+.identity strong, .identity small { display: block; white-space: nowrap; }
+.identity strong { font-size: 1rem; font-weight: 750; line-height: 1.25; letter-spacing: -.025em; }
+.identity small { margin-top: 3px; font: 650 .73rem var(--mono); color: var(--muted); letter-spacing: .11em; }
+.brand-icon { width: 38px; height: 38px; display: grid; grid-template-columns: repeat(2, 7px); grid-template-rows: repeat(2, 7px); justify-content: center; align-content: center; gap: 6px; position: relative; border-radius: 10px; background: #1e684b; flex: 0 0 38px; }
+.brand-icon::before, .brand-icon::after { content: ""; position: absolute; top: 44%; left: 40%; width: 4px; height: 12px; background: #b6ddb5; transform: translate(-50%, -50%); }
+.brand-icon::after { width: 12px; height: 3px; left: 51%; }
+.brand-icon i { z-index: 1; background: #dbf1d3; border-radius: 2px; }
+.brand-icon i:nth-child(2) { grid-column: 1; grid-row: 2; }
+.brand-icon i:nth-child(3) { grid-column: 2; grid-row: 2; background: #b4e899; }
+.toolbar, .views { display: flex; align-items: center; gap: 7px; }
+.view, .button, .pills button {
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+  background: var(--panel);
+  border-radius: 8px;
+  font-weight: 620;
   font-size: .875rem;
-  font-weight: 600;
+  min-height: 36px;
   line-height: 1.25;
 }
-.button:hover { border-color: var(--strong-border); background: var(--inset); }
-.u-icon { font: 600 1.04rem var(--mono); color: var(--accent-text); }
-.theme-button { width: 38px; padding: 3px; font-size: 1.16rem; }
-.workspace { max-width: 1360px; margin: 0 auto; padding: 28px clamp(20px, 3.2vw, 46px) 0; }
+.view { border-color: transparent; background: transparent; }
+.view:hover, .button:hover, .pills button:hover { border-color: var(--edge); background: var(--quiet); }
+.view.active, .pills button[aria-pressed="true"] { color: var(--accent-text); background: var(--tint); border-color: transparent; }
+#review-badge { margin-left: 4px; padding: 1px 5px; border-radius: 4px; color: var(--warn); background: var(--warn-bg); font-size: .75rem; }
+.icon-button { padding: 4px; min-width: 37px; font-size: 1.25rem; display: inline-grid; place-items: center; }
+.accent { background: var(--accent); color: var(--canvas); border-color: var(--accent); }
+.accent:hover { background: var(--accent); border-color: var(--accent); filter: brightness(.9); }
+.subtle { color: var(--muted); }
+
+main { max-width: 1280px; margin: 0 auto; padding: 24px 26px 0; }
 .hero {
+  color: var(--hero-text);
+  background: var(--hero);
+  border: 1px solid #295343;
+  border-radius: 16px;
+  min-height: 212px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: #fff;
-  border-radius: 16px;
-  border: 1px solid #2d3b7f;
-  background: linear-gradient(105deg, #151c44 12%, #1c2860 57%, #273e92 100%);
-}
-.hero-content { position: relative; z-index: 1; padding: clamp(25px, 3vw, 40px); }
-.eyebrow { display: flex; align-items: center; gap: 8px; font: 600 .735rem/1.5 var(--mono); letter-spacing: .11em; color: #becbff; }
-.eyebrow span { width: 6px; height: 6px; flex: 0 0 6px; background: #9caaff; border-radius: 50%; box-shadow: 0 0 10px #9caaffb0; }
-.hero h1 { margin: 12px 0 3px; font-size: clamp(2.35rem, 4.7vw, 4.2rem); font-weight: 760; line-height: 1.03; letter-spacing: -.06em; }
-.season { margin-top: 9px; color: #d1dbff; font-size: .99rem; font-weight: 550; }
-.season span { padding: 0 5px; color: #8f9fde; }
-.hero-metrics { display: flex; margin-top: 25px; }
-.hero-metrics div { display: flex; flex-direction: column-reverse; gap: 5px; padding: 0 22px; border-left: 1px solid #a3b4ff40; }
-.hero-metrics div:first-child { padding-left: 0; border-left: 0; }
-.hero-metrics dt { font-size: .83rem; color: #bfcaf1; }
-.hero-metrics dd { font: 600 1.56rem/1.1 var(--mono); letter-spacing: -.065em; }
-.blueprint {
-  position: absolute;
-  inset: 0 0 0 47%;
-  background-image: linear-gradient(#a5b9ff18 1px, transparent 1px), linear-gradient(90deg, #a5b9ff18 1px, transparent 1px), radial-gradient(ellipse at 77% 49%, #7086ff47, transparent 65%);
-  background-size: 24px 24px, 24px 24px, auto;
-  mask-image: linear-gradient(90deg, transparent, #000 23%);
-}
-.wireframe { position: absolute; inset: 0; }
-.wireframe i { display: block; position: absolute; left: 60%; top: 54%; width: 286px; aspect-ratio: 1; border: 1px solid #aabaff38; border-radius: 36px; transform: translate(-50%, -50%) rotate(35deg); }
-.wireframe i:nth-child(2) { width: 245px; }
-.wireframe i:nth-child(3) { width: 193px; }
-.wireframe i:nth-child(4) { width: 355px; border-color: #aabaff28; }
-.wireframe i:nth-child(5) { width: 420px; border-color: #aabaff1d; }
-.terminal {
-  position: absolute;
-  top: 50%;
-  right: 15%;
-  width: min(64%, 238px);
-  min-width: 170px;
-  border: 1px solid #a4b7ff57;
-  border-radius: 11px;
-  background: #171f50ed;
-  box-shadow: 0 18px 40px #0c143d80, 0 0 38px #667bff42;
-  transform: translateY(-48%) rotate(-5deg);
-  font: .76rem/1.5 var(--mono);
-  color: #e0e6ff;
-}
-.terminal-top { display: flex; gap: 6px; align-items: center; padding: 8px 11px; background: #b4c1ff12; border-bottom: 1px solid #a4b7ff32; }
-.terminal-top b { width: 5px; height: 5px; border-radius: 50%; background: #a5b3ff; }
-.terminal-top b:nth-child(2) { opacity: .72; }
-.terminal-top b:nth-child(3) { opacity: .48; }
-.terminal-top span { margin-left: auto; color: #bbc7f4; font-size: .68rem; }
-.terminal-body { display: grid; gap: 5px; padding: 11px 13px; }
-.terminal-body b { color: #a2e8d0; font-weight: 600; }
-.terminal-prompt { color: #c1ccff; }
-.terminal-prompt i { background: #abb8ff; width: 7px; height: 12px; display: inline-block; vertical-align: -.13em; }
-
-.section { margin-top: 26px; }
-.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
-.section-heading h2 { font-size: 1.25rem; letter-spacing: -.025em; font-weight: 730; }
-.live-label { display: inline-flex; align-items: center; gap: 6px; font-size: .81rem; color: var(--muted); }
-.progress-card { display: flex; align-items: center; gap: 21px; padding: 17px 21px; min-height: 109px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: 12px; }
-.progress-ring { --angle: 0deg; position: relative; width: 70px; height: 70px; flex: 0 0 70px; display: grid; place-items: center; background: conic-gradient(var(--accent) var(--angle), var(--track) 0); border-radius: 50%; }
-.progress-ring::before { content: ""; position: absolute; inset: 6px; border-radius: inherit; background: var(--panel); }
-.progress-ring strong { position: relative; font: 650 1.14rem var(--mono); letter-spacing: -.07em; }
-.progress-info { flex: 1; min-width: 0; }
-.progress-topline, .progress-caption { display: flex; justify-content: space-between; align-items: center; gap: 8px 13px; flex-wrap: wrap; }
-.progress-topline h3 { font-size: .95rem; }
-#progress-count { color: var(--accent-text); font-size: .82rem; font-weight: 630; }
-progress { appearance: none; display: block; width: 100%; height: 7px; background: var(--track); border: 0; border-radius: 20px; overflow: hidden; }
-#overall-progress { margin: 9px 0 6px; }
-progress::-webkit-progress-bar { background: var(--track); }
-progress::-webkit-progress-value { background: var(--accent); border-radius: 20px; }
-progress::-moz-progress-bar { background: var(--accent); border-radius: 20px; }
-.progress-caption, .text-button { font-size: .83rem; color: var(--muted); }
-.text-button { padding: 3px 0; border: none; background: none; color: var(--accent-text); font-weight: 620; }
-.text-button:hover { text-decoration: underline; }
-.focus-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
-.focus-tile {
-  text-align: left;
-  min-width: 0;
-  display: grid;
-  gap: 5px;
-  padding: 12px 13px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  box-shadow: var(--shadow);
-}
-.focus-tile:hover, .focus-tile[aria-pressed="true"] { border-color: var(--accent); }
-.focus-tile[aria-pressed="true"] { background: var(--accent-bg); }
-.focus-topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; }
-.focus-name { font-size: .98rem; font-weight: 730; overflow-wrap: anywhere; }
-.focus-caption { color: var(--muted); font-size: .8rem; }
-.category-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 9px; background: var(--accent-bg); color: var(--accent-text); font: 650 19px var(--mono); }
-.category-icon[data-color="violet"] { background: #f1edff; color: #6c45c6; }
-.category-icon[data-color="cyan"] { background: #e5f6f7; color: #066b76; }
-.category-icon[data-color="amber"] { background: #fff1e4; color: #955118; }
-:root[data-theme="dark"] .category-icon[data-color="violet"] { background: #34274f; color: #c3a7ff; }
-:root[data-theme="dark"] .category-icon[data-color="cyan"] { background: #1d3846; color: #80d9e1; }
-:root[data-theme="dark"] .category-icon[data-color="amber"] { background: #3d2e23; color: #f5be85; }
-.badge {
-  display: inline-flex;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  width: max-content;
-  max-width: 100%;
-  min-height: 22px;
-  padding: 2px 6px;
-  border-radius: 5px;
-  color: #344bbe;
-  background: #e9edff;
-  font-size: .74rem;
-  font-weight: 650;
-  line-height: 1.15;
-  white-space: nowrap;
+  gap: 28px;
+  padding: 28px clamp(22px,4vw,50px);
 }
-.badge[data-priority="P1"] { background: #f0ebff; color: #6844b4; }
-.badge[data-priority="P2"] { background: #eaedf4; color: #505f7c; }
-:root[data-theme="dark"] .badge { background: #2b365f; color: #b2c1ff; }
-:root[data-theme="dark"] .badge[data-priority="P1"] { background: #382d53; color: #d5baff; }
-:root[data-theme="dark"] .badge[data-priority="P2"] { background: #2d3548; color: #bec9e4; }
+.hero-art { position: absolute; inset: 0 0 0 36%; z-index: -1; opacity: .72; background: linear-gradient(#9ace9920 1px,transparent 1px),linear-gradient(90deg,#9ace9920 1px,transparent 1px),radial-gradient(ellipse at 66% 35%,#60976d60 0%,transparent 60%); background-size: 24px 24px,24px 24px,auto; mask-image: linear-gradient(90deg,transparent,#000 40%); }
+.hero-art i { position: absolute; display: block; border: 1px solid #9cce9ba0; border-bottom: 0; border-radius: 38px 38px 0 0; width: 50%; height: 200px; right: 21%; top: 36%; transform: rotate(-19deg); }
+.hero-art i::after { content: ""; position: absolute; top: -4px; left: 30%; height: 7px; width: 7px; background: #b5f7a5; border-radius: 50%; }
+.hero-art i:nth-child(2) { top: 53%; right: 34%; }
+.hero-art i:nth-child(3) { top: 21%; right: 7%; opacity: .62; }
+.hero-art i:nth-child(4) { top: 75%; right: 42%; opacity: .54; }
+.hero-art i:nth-child(5) { top: 10%; right: 2%; opacity: .32; }
+.hero-main { min-width: 0; }
+.kicker, .section-kicker { color: var(--accent-text); font: 650 .78rem/1.5 var(--mono); letter-spacing: .08em; }
+.kicker { color: #c0edc2; }
+.hero h1 { margin: 8px 0 8px; font-size: clamp(2.5rem,5.2vw,4.25rem); letter-spacing: -.06em; line-height: 1.08; font-weight: 750; }
+.hero-description { color: #d2e8d6; font-size: .98rem; }
+.hero-progress { min-width: min(100%,258px); width: 28%; padding: 16px 18px; background: #132e25d9; border: 1px solid #9ad39d66; border-radius: 13px; }
+.hero-stat, .hero-foot { display: flex; align-items: baseline; gap: 8px; }
+.hero-stat strong { color: #d8f7ce; font: 650 2rem/1 var(--mono); }
+.hero-stat span { color: #dbf0de; font-size: .86rem; }
+.hero-foot { justify-content: space-between; font-size: .8rem; color: #d3ebd7; }
+progress { appearance: none; display: block; width: 100%; height: 6px; border: 0; border-radius: 10px; overflow: hidden; color: var(--accent); background: var(--border); }
+progress::-webkit-progress-bar { background: var(--border); }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 10px; }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 10px; }
+.hero-progress progress { margin: 12px 0 7px; background: #426052; }
+.hero-progress progress::-webkit-progress-bar { background: #426052; }
+.hero-progress progress::-webkit-progress-value { background: #bef1ab; }
+.hero-progress progress::-moz-progress-bar { background: #bef1ab; }
 
-.library { scroll-margin-top: 18px; }
-.library-heading h2 { display: flex; align-items: center; gap: 8px; }
-.count-badge { display: inline-grid; place-items: center; min-width: 26px; padding: 3px 6px; border-radius: 5px; background: var(--accent-bg); color: var(--accent-text); font: 650 .78rem var(--mono); }
-.filter-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.filters { display: flex; flex-wrap: wrap; gap: 5px; }
-.filter {
-  min-height: 34px;
-  padding: 4px 10px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--panel);
-  color: var(--muted);
-  font-size: .82rem;
-  font-weight: 650;
-}
-.filter:hover { border-color: var(--strong-border); color: var(--text); }
-.filter[aria-pressed="true"] { border-color: var(--accent-bg); background: var(--accent-bg); color: var(--accent-text); }
-.search-box { display: flex; align-items: center; gap: 9px; min-height: 36px; width: min(100%, 265px); padding: 0 9px 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
-.search-box:focus-within { outline: 2px solid var(--accent); }
-.search-icon { width: 11px; height: 11px; border: 1.5px solid var(--muted); border-radius: 50%; position: relative; flex: 0 0 11px; }
-.search-icon::after { content: ""; width: 5px; height: 1.5px; position: absolute; top: 8px; left: 7px; transform: rotate(45deg); background: var(--muted); }
-.search-box input { width: 100%; min-width: 0; padding: 5px 0; border: 0; outline: none; background: transparent; font-size: .875rem; }
-.search-box input::placeholder { color: var(--muted); opacity: 1; }
-kbd { padding: 1px 5px; border: 1px solid var(--border); border-radius: 4px; background: var(--inset); color: var(--muted); font: .75rem var(--mono); }
-.selection-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 29px; padding: 3px 0; color: var(--muted); font-size: .81rem; }
-.domain { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; box-shadow: var(--shadow); }
-.domain summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto 12px; align-items: center; gap: 13px; list-style: none; cursor: pointer; padding: 10px 14px; border-radius: 10px; }
-.domain summary::-webkit-details-marker { display: none; }
-.domain summary:hover { background: var(--inset); }
-.domain-text { min-width: 0; }
-.domain-text strong { display: block; font-size: .93rem; }
-.domain-text small { display: block; color: var(--muted); font-size: .79rem; overflow-wrap: anywhere; }
-.domain-progress { display: flex; align-items: center; gap: 7px; min-width: 89px; color: var(--muted); font: .78rem var(--mono); }
-.domain-progress progress { width: 52px; height: 5px; }
-.chevron { width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg) translateY(-2px); justify-self: center; }
-.domain[open] .chevron { transform: rotate(225deg) translate(-2px, -2px); }
-.topic-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
-.topic { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--border); }
-.topic:last-child { border-bottom: 0; }
-.topic h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .9rem; }
-.topic p { margin-top: 3px; color: var(--muted); font-size: .82rem; }
-.topic-actions { display: flex; flex: 0 0 auto; gap: 7px; }
-.topic-actions .button { white-space: nowrap; }
-.note-has-content { border-color: var(--accent-bg); background: var(--accent-bg); color: var(--accent-text); }
-select {
-  appearance: none;
-  min-height: 36px;
-  padding: 4px 29px 4px 9px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: linear-gradient(45deg, transparent 49%, var(--muted) 50%) right 12px center / 5px 5px no-repeat, linear-gradient(135deg, var(--muted) 49%, transparent 50%) right 7px center / 5px 5px no-repeat, var(--panel);
-  color: var(--text);
-  font-size: .875rem;
-}
-.empty { padding: 26px 12px; text-align: center; border: 1px dashed var(--strong-border); border-radius: 10px; color: var(--muted); }
-.footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; padding: 16px 0; border-top: 1px solid var(--border); font-size: .78rem; color: var(--muted); }
-.footer strong { color: var(--text); }
+.desk { display: grid; grid-template-columns: minmax(185px,245px) minmax(0,1fr); gap: 25px; margin-top: 25px; align-items: start; }
+.rail { display: grid; gap: 13px; }
+.next-card { padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--tint); }
+.next-card h2 { margin-top: 4px; font-size: 1.125rem; }
+.next-card p:not(.section-kicker) { color: var(--muted); font-size: .875rem; margin: 5px 0 12px; }
+.branch-nav { padding: 5px; background: var(--panel); border-radius: 12px; border: 1px solid var(--border); }
+.branch-nav button { width: 100%; min-height: 43px; display: flex; align-items: center; text-align: left; gap: 8px; border: 0; background: transparent; border-radius: 7px; padding: 6px 9px; font-weight: 590; font-size: .9rem; }
+.branch-nav button:hover { background: var(--tint); color: var(--accent-text); }
+.branch-nav button span:first-child { color: var(--accent-text); min-width: 21px; font: 700 1rem var(--mono); text-align: center; }
+.tree-area { min-width: 0; }
+.heading-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.heading-row h2 { font-size: 1.42rem; letter-spacing: -.04em; line-height: 1.3; }
+.heading-row p, .muted { color: var(--muted); font-size: .9rem; }
+.heading-row p { margin-top: 4px; }
+.filters, .pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.filters { justify-content: space-between; }
+.pills button { padding: 6px 10px; }
+.search { display: flex; align-items: center; gap: 10px; min-height: 37px; padding: 0 10px; width: min(100%,280px); border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.search:focus-within { outline: 2px solid var(--accent); }
+.search span { position: relative; flex: 0 0 10px; width: 10px; height: 10px; border: 1.5px solid var(--muted); border-radius: 50%; }
+.search span::after { content: ""; position: absolute; height: 1.5px; width: 5px; background: var(--muted); top: 7px; left: 6px; transform: rotate(45deg); }
+.search input { width: 100%; min-width: 0; background: transparent; outline: none; border: 0; padding: 5px 0; font-size: .9rem; }
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.result-count { font-size: .83rem; color: var(--muted); margin: 8px 0; }
 
-dialog { width: min(calc(100% - 24px), 550px); max-height: calc(100% - 24px); padding: 21px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); color: var(--text); box-shadow: 0 22px 80px #07102b47; }
-dialog::backdrop { background: #090d22a0; }
-.dialog-top, .dialog-actions { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.dialog-top h2 { font-size: 1.3rem; line-height: 1.3; overflow-wrap: anywhere; }
-.dialog-kicker { margin-bottom: 3px; color: var(--accent-text); font-size: .81rem; font-weight: 650; }
-.close-button { min-width: 34px; min-height: 34px; padding: 0; font-size: 1.28rem; }
-.dialog-description { margin: 10px 0 13px; color: var(--muted); font-size: .9rem; }
-.field-label { display: block; margin: 12px 0 4px; font-size: .9rem; font-weight: 650; }
-textarea { display: block; width: 100%; min-height: 110px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--inset); resize: vertical; font-size: .93rem; }
-.dialog-actions { justify-content: flex-end; margin-top: 13px; }
-.primary { background: var(--accent); color: #fff; border-color: transparent; }
-:root[data-theme="dark"] .primary { color: #101633; }
-.primary:hover { background: var(--accent); border-color: var(--accent); filter: brightness(.92); }
-.level-list { padding-left: 20px; }
-.level-list li { margin: 6px 0; }
-.level-list small { display: block; color: var(--muted); font-size: .87rem; }
-.toast { position: fixed; z-index: 4; bottom: 18px; right: 18px; max-width: calc(100% - 36px); display: none; padding: 11px 14px; background: var(--text); color: var(--panel); border-radius: 9px; font-size: .88rem; box-shadow: var(--shadow); }
-.toast.visible { display: block; }
-.toast:popover-open { position: fixed; inset: auto 18px 18px auto; margin: 0; border: 0; }
-.noscript { margin: 15px; padding: 12px; border: 1px solid var(--border); }
+.branch { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 9px; scroll-margin: 12px; }
+.branch summary { list-style: none; display: grid; grid-template-columns: auto minmax(0,1fr) auto 11px; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; cursor: pointer; }
+.branch summary::-webkit-details-marker { display: none; }
+.branch summary:hover { background: var(--quiet); }
+.branch-icon { display: grid; place-items: center; width: 40px; aspect-ratio: 1; border-radius: 10px; background: var(--tint); color: var(--accent-text); font: 700 1.22rem var(--mono); }
+.branch-copy strong, .branch-copy small { display: block; }
+.branch-copy strong { font-size: .99rem; }
+.branch-copy small { font-size: .82rem; color: var(--muted); }
+.branch-progress { min-width: 65px; font: 600 .87rem var(--mono); color: var(--accent-text); }
+.branch-progress strong span { color: var(--muted); }
+.branch-progress progress { margin-top: 4px; height: 4px; }
+.chevron { justify-self: center; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translate(-1px,-1px); }
+.branch[open] .chevron { transform: rotate(225deg) translate(-1px,-1px); }
+.branch-body { border-top: 1px solid var(--border); padding: 11px 14px 13px 26px; }
+.unit + .unit { margin-top: 13px; }
+.unit h3 { font-size: .88rem; color: var(--accent-text); margin: 0 0 4px; }
+.unit ol { list-style: none; padding: 0 0 0 16px; position: relative; }
+.unit ol::before { content: ""; position: absolute; inset: 0 auto 20px 3px; width: 1px; background: var(--edge); }
+.unit li { position: relative; margin-top: 5px; }
+.unit li::before { position: absolute; left: -13px; top: 21px; width: 15px; height: 1px; background: var(--edge); content: ""; }
+.node, .review-item { position: relative; display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--quiet); }
+.node:hover, .review-item:hover { border-color: var(--accent); }
+.node-main, .review-item > span:first-child { flex: 1 1 auto; min-width: 0; }
+.node-main strong, .node-main small, .review-item strong, .review-item small { display: block; }
+.node-main strong, .review-item strong { font-size: .9rem; overflow-wrap: anywhere; }
+.node-main small, .review-item small { color: var(--muted); font-size: .79rem; }
+.node-mark { width: 18px; height: 18px; display: grid; place-items: center; flex: 0 0 18px; border: 1.5px solid var(--edge); border-radius: 50%; color: var(--accent-text); font-size: .68rem; }
+.node.lit .node-mark, .node.due .node-mark { border-color: var(--accent-text); background: var(--tint); }
+.node.fail .node-mark { background: var(--error-bg); border-color: var(--error); }
+.priority, .status { display: inline-flex; align-items: center; gap: 4px; width: max-content; flex-shrink: 0; font-size: .77rem; line-height: 1.4; }
+.priority { padding: 2px 6px; border-radius: 4px; color: var(--accent-text); background: var(--tint); font-family: var(--mono); font-weight: 710; }
+.priority.p1 { color: #575585; background: #edebf9; }
+.priority.p2 { color: var(--muted); background: var(--panel); border: 1px solid var(--border); }
+:root[data-theme="dark"] .priority.p1 { color: #d2cafa; background: #3b3552; }
+.status { color: var(--muted); white-space: nowrap; }
+.status i { width: 6px; height: 6px; border-radius: 50%; background: var(--edge); }
+.status.lit { color: var(--accent-text); }
+.status.lit i { background: var(--accent-text); }
+.status.fail { color: var(--error); }
+.status.fail i { background: var(--error); }
+.status.due { color: var(--warn); }
+.status.due i { background: var(--warn); }
+.blank { text-align: center; border: 1px dashed var(--edge); border-radius: 10px; padding: 26px 12px; color: var(--muted); }
+.review-panel { margin-top: 24px; }
+.review-group { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 10px; }
+.review-group h3 { font-size: 1rem; margin-bottom: 5px; }
+.review-group h3 span { margin-left: 4px; font: 700 .8rem var(--mono); color: var(--accent-text); }
+.review-group ul { padding: 0; list-style: none; display: grid; gap: 6px; margin-top: 9px; }
+footer { display: flex; justify-content: space-between; gap: 12px; padding: 15px 0; margin-top: 19px; border-top: 1px solid var(--border); font-size: .78rem; color: var(--muted); }
+footer strong { color: var(--text); }
 
-@media (max-width: 1090px) { :root { --sidebar-width: 202px; } }
-@media (max-width: 900px) { .terminal { right: 10%; opacity: .83; } }
-@media (max-width: 800px) {
-  .sidebar { position: static; width: 100%; border-right: 0; border-bottom: 1px solid var(--border); }
-  .brand, .navigation .overview, .side-label, .sidebar-foot { display: none; }
-  .navigation { margin: 0; padding: 7px 12px; }
-  #domain-nav { display: flex; gap: 4px; width: max-content; }
-  .side-link { min-height: 36px; margin-bottom: 0; padding: 4px 8px; }
-  .side-link .nav-icon { font-size: 16px; width: 16px; min-width: 16px; }
-  main { margin-left: 0; }
-  .topbar { min-height: 55px; }
-  .mobile-logo { display: grid; width: 29px; height: 29px; font-size: 16px; border-radius: 7px; }
-  .desktop-crumb { display: none; }
+dialog { max-height: calc(100% - 30px); width: min(720px, calc(100% - 28px)); padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 15px; background: var(--panel); color: var(--text); box-shadow: 0 24px 74px #13271f58; }
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: #14251d9c; }
+.dialog-head { display: flex; gap: 15px; justify-content: space-between; align-items: flex-start; padding: 16px 19px; border-bottom: 1px solid var(--border); }
+.dialog-head h2 { font-size: 1.5rem; line-height: 1.25; overflow-wrap: anywhere; }
+.dialog-head .section-kicker { margin-bottom: 4px; letter-spacing: 0; }
+.dialog-content { padding: 16px 19px 19px; overflow: auto; }
+.lesson-scenario { padding: 12px; background: var(--tint); border-radius: 9px; }
+.lesson-scenario div { display: flex; gap: 8px; align-items: center; font-weight: 680; font-size: .87rem; color: var(--accent-text); }
+.lesson-scenario p { margin-top: 5px; }
+.lesson-relations, .lesson-section, .assessment, .feedback, .lesson-details, .legacy { margin-top: 13px; }
+.dialog-content h3 { font-size: 1rem; margin-bottom: 6px; }
+.prerequisites, .actions, .previous { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+.prerequisites .button { white-space: normal; text-align: start; }
+.prerequisites .button span[aria-hidden] { color: var(--accent-text); }
+.actions:not(.modes) { margin-top: 8px; }
+.previous { margin: 5px 0; color: var(--muted); font-size: .81rem; }
+.assessment fieldset { min-width: 0; padding: 9px 10px; margin: 11px 0 0; border: 1px solid var(--border); border-radius: 8px; }
+.assessment legend { padding: 0 4px; font-size: .94rem; font-weight: 710; }
+.option { display: flex; gap: 9px; align-items: start; cursor: pointer; margin: 4px 0; border-radius: 6px; padding: 6px; font-size: .92rem; }
+.option:hover { background: var(--quiet); }
+.option input { accent-color: var(--accent-text); margin: .33rem 0 0; }
+.field { display: block; margin: 6px 0 4px; font-weight: 650; font-size: .9rem; }
+textarea { width: 100%; min-height: 95px; resize: vertical; padding: 8px; color: var(--text); background: var(--quiet); border: 1px solid var(--border); border-radius: 7px; }
+.rubric, .lesson-details, .legacy { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; }
+.rubric summary, .lesson-details summary, .legacy summary { cursor: pointer; font-size: .9rem; font-weight: 650; }
+.lesson-details p, .lesson-details textarea, .legacy details, .rubric .option:first-of-type { margin-top: 7px; }
+.lesson-details ul { margin-top: 6px; padding-left: 20px; color: var(--muted); font-size: .87rem; }
+.lesson-details a { display: inline-block; margin-top: 5px; color: var(--accent-text); font-size: .88rem; }
+.archived-note { margin-top: 5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.feedback { padding: 11px 13px; border: 1px solid var(--border); border-radius: 9px; background: var(--quiet); font-size: .92rem; }
+.feedback ul { padding-left: 20px; }
+.feedback ul + p { margin-top: 6px; }
+.feedback.success { background: var(--tint); color: var(--accent-text); }
+.feedback.error { background: var(--error-bg); color: var(--error); }
+.toast { position: fixed; z-index: 5; inset: auto 16px 16px auto; padding: 9px 12px; margin: 0; max-width: calc(100% - 32px); border: 0; border-radius: 8px; color: var(--panel); background: var(--text); font-size: .875rem; }
+
+@media (max-width: 840px) {
+  main { padding-inline: 16px; }
+  .top { padding-inline: 16px; }
+  .desk { grid-template-columns: minmax(150px,185px) minmax(0,1fr); gap: 15px; }
 }
-@media (max-width: 580px) {
-  .workspace { padding: 14px 13px 0; }
-  .topbar { padding: 8px 13px; }
-  .utility { gap: 5px; }
-  .utility-button { gap: 4px; padding-left: 6px; padding-right: 6px; }
-  .terminal { display: none; }
-  .blueprint { inset-inline-start: 20%; }
-  .hero-content { padding: 23px 17px; }
-  .hero h1 { font-size: clamp(1.9rem, 8.8vw, 2.9rem); }
-  .hero-metrics div { padding: 0 14px; }
-  .hero-metrics { margin-top: 19px; }
-  .hero-metrics dd { font-size: 1.35rem; }
-  .progress-card { padding: 13px 12px; gap: 11px; }
-  .progress-ring { width: 57px; height: 57px; flex-basis: 57px; }
-  .progress-ring::before { inset: 5px; }
-  .progress-ring strong { font-size: .94rem; }
-  .focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .filter-bar { flex-wrap: wrap; }
-  .search-box { width: 100%; }
-  .domain summary { gap: 6px; padding: 9px 8px; }
-  .domain-progress { min-width: 0; }
-  .domain-progress progress { display: none; }
-  .domain .category-icon { width: 29px; height: 29px; font-size: 16px; }
-  .topic { flex-wrap: wrap; align-items: flex-start; padding: 9px; gap: 8px; }
-  .topic-actions { margin-left: auto; }
+@media (max-width: 660px) {
+  .top { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .identity { grid-column: 1; grid-row: 1; }
+  .toolbar { grid-column: 2; grid-row: 1; }
+  .views { grid-column: 1 / -1; grid-row: 2; }
+  main { padding-top: 13px; }
+  .hero { min-height: 0; padding: 18px; flex-wrap: wrap; gap: 12px; }
+  .hero h1 { font-size: clamp(2.25rem,10vw,3.5rem); }
+  .hero-description { font-size: .87rem; }
+  .hero-progress { min-width: 0; width: min(100%,300px); padding: 11px 13px; }
+  .desk { grid-template-columns: minmax(0,1fr); gap: 15px; margin-top: 15px; }
+  .rail { gap: 8px; }
+  .next-card { padding: 12px; }
+  .branch-nav { display: flex; overflow-x: auto; white-space: nowrap; }
+  .branch-nav button { width: auto; flex: 0 0 auto; min-height: 35px; white-space: nowrap; }
+  .heading-row { margin-bottom: 9px; }
+  .heading-row h2 { font-size: 1.25rem; }
+  .heading-row p, .branch-copy small { font-size: .81rem; }
+  .search { width: 100%; }
+  .branch summary { padding: 9px 8px; gap: 7px; }
+  .branch-icon { width: 32px; font-size: 1rem; }
+  .branch-progress { min-width: 42px; font-size: .77rem; }
+  .branch-body { padding-inline: 12px; }
+  .node, .review-item { gap: 5px; }
+  .node .status i { display: none; }
+  .dialog-head, .dialog-content { padding-inline: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-  <aside class="sidebar" aria-label="知识库导航">
-    <a class="brand" href="#top" data-all>
-      <span class="logo" aria-hidden="true">›_</span>
-      <span><strong>Backend<span class="brand-dot">.</span></strong><small>ROADMAP</small></span>
-    </a>
-    <nav class="navigation">
-      <a class="side-link overview active" href="#top" data-all><span class="nav-icon" aria-hidden="true">▦</span>学习总览</a>
-      <p class="side-label">知识领域</p>
-      <div id="domain-nav"></div>
+  <header class="top">
+    <a class="identity" href="#main" id="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>Backend Roadmap</strong><small>2027 SPRING</small></span></a>
+    <nav class="views" aria-label="视图">
+      <button type="button" class="view active" id="tree-tab" aria-pressed="true">知识树</button>
+      <button type="button" class="view" id="review-tab" aria-pressed="false">复习 <span id="review-badge" hidden></span></button>
     </nav>
-    <div class="sidebar-foot"><span class="local-dot"></span><span>进度与笔记保存在此浏览器</span></div>
-  </aside>
-
-  <main id="top">
-    <header class="topbar">
-      <div class="breadcrumb"><span class="mobile-logo" aria-hidden="true">›_</span><span class="desktop-crumb">学习工作台 <b>/</b></span> <strong>学习总览</strong></div>
-      <div class="utility">
-        <button class="button utility-button" type="button" id="import-button"><span class="u-icon" aria-hidden="true">↥</span><span>导入</span></button>
-        <button class="button utility-button" type="button" id="export-button"><span class="u-icon" aria-hidden="true">↧</span><span>导出</span></button>
-        <button class="button theme-button" type="button" id="theme-button" aria-label="切换到深色主题" title="切换主题"><span aria-hidden="true">☾</span></button>
-        <input id="import-file" type="file" accept=".json,application/json" hidden>
-      </div>
-    </header>
-    <div class="workspace">
-      <section class="hero" aria-labelledby="page-title">
-        <div class="blueprint" aria-hidden="true">
-          <div class="wireframe"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="terminal"><div class="terminal-top"><b></b><b></b><b></b><span>~/roadmap</span></div>
-            <div class="terminal-body"><span><b>›</b> initialize roadmap</span><span><b>✓</b> backend.core</span><span><b>✓</b> system.design</span><span class="terminal-prompt">› <i></i></span></div>
-          </div>
-        </div>
-        <div class="hero-content">
-          <p class="eyebrow"><span></span> PERSONAL ENGINEERING KNOWLEDGE BASE</p>
-          <h1 id="page-title">Backend Roadmap</h1>
-          <p class="season">2027 Spring <span>·</span> 春招学习路线</p>
-          <dl class="hero-metrics">
-            <div><dt>知识领域</dt><dd>08</dd></div>
-            <div><dt>核心优先级</dt><dd>P0</dd></div>
-            <div><dt>求职目标</dt><dd>2027</dd></div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="progress-heading">
-        <div class="section-heading"><h2 id="progress-heading">学习进度总览</h2><span class="live-label"><i class="local-dot"></i>持续更新</span></div>
-        <div class="progress-card">
-          <div class="progress-ring" id="progress-ring" aria-hidden="true"><strong id="ring-value">0%</strong></div>
-          <div class="progress-info">
-            <div class="progress-topline"><h3>整体掌握进度</h3><span id="progress-count"></span></div>
-            <progress id="overall-progress" value="0" max="100" aria-label="整体掌握进度">0%</progress>
-            <div class="progress-caption"><span id="progress-detail"></span><button type="button" class="text-button" id="level-help">掌握等级说明</button></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="focus-heading">
-        <div class="section-heading"><h2 id="focus-heading">学习重点</h2></div>
-        <div class="focus-grid" id="focus-grid"></div>
-      </section>
-
-      <section class="section library" id="library" aria-labelledby="library-heading">
-        <div class="section-heading library-heading"><h2 id="library-heading">知识领域 <span class="count-badge" id="domain-count">08</span></h2><button class="text-button" type="button" id="toggle-domains" aria-expanded="false">全部展开</button></div>
-        <div class="filter-bar">
-          <div id="priority-filters" class="filters" role="group" aria-label="优先级筛选">
-            <button class="filter" type="button" data-priority="" aria-pressed="true">全部</button>
-            <button class="filter" type="button" data-priority="P0" aria-pressed="false">P0 核心</button>
-            <button class="filter" type="button" data-priority="P1" aria-pressed="false">P1 重点</button>
-            <button class="filter" type="button" data-priority="P2" aria-pressed="false">P2 拓展</button>
-          </div>
-          <label class="search-box">
-            <span class="search-icon" aria-hidden="true"></span>
-            <input type="search" id="search" placeholder="搜索知识点或笔记" aria-label="搜索知识点或笔记">
-            <kbd title="按斜杠定位搜索">/</kbd>
-          </label>
-        </div>
-        <div class="selection-row"><span id="results-summary" role="status"></span><button id="clear-scope" class="text-button" type="button" hidden>清除范围</button></div>
-        <div id="domain-list"></div>
-      </section>
-      <footer class="footer"><strong>Backend Roadmap</strong><span>2027 Spring</span></footer>
+    <div class="toolbar">
+      <button type="button" id="data-button" class="button">学习数据</button>
+      <button type="button" id="theme-button" class="button icon-button" aria-label="切换到深色主题" title="切换主题">☾</button>
     </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-main">
+        <p class="kicker">GO BACKEND · 2027 春招</p>
+        <h1 id="page-title">后端知识树</h1>
+        <p class="hero-description">按前置关系学习，用场景题验收，把错题带进下一轮复习。</p>
+      </div>
+      <div class="hero-progress">
+        <div class="hero-stat"><strong id="hero-lit">0</strong><span id="hero-total"></span></div>
+        <progress id="total-progress" aria-label="知识树点亮进度" value="0" max="100"></progress>
+        <div class="hero-foot"><span id="core-progress"></span><span id="hero-percent">0%</span></div>
+      </div>
+    </section>
+
+    <div class="desk" id="tree-view">
+      <aside class="rail" aria-label="知识分支">
+        <section class="next-card" id="next-card" aria-labelledby="next-label">
+          <p class="section-kicker" id="next-label">下一步</p>
+          <h2 id="next-title"></h2>
+          <p id="next-copy"></p>
+          <button type="button" class="button accent" id="next-button">打开节点</button>
+        </section>
+        <nav class="branch-nav" aria-label="快速定位分支" id="branch-nav"></nav>
+      </aside>
+
+      <section class="tree-area" aria-labelledby="tree-heading">
+        <div class="heading-row"><div><h2 id="tree-heading">学习路径</h2><p>沿分支逐步练习。每个节点列出建议先掌握的知识。</p></div><button type="button" class="button subtle" id="toggle-branches" aria-expanded="false">展开全部</button></div>
+        <div class="filters">
+          <div class="pills" id="priority-filter" role="group" aria-label="优先级">
+            <button type="button" data-priority="" aria-pressed="true">全部</button>
+            <button type="button" data-priority="P0" aria-pressed="false">P0 核心</button>
+            <button type="button" data-priority="P1" aria-pressed="false">P1 进阶</button>
+            <button type="button" data-priority="P2" aria-pressed="false">P2 专题</button>
+          </div>
+          <label class="search"><span aria-hidden="true"></span><input type="search" id="search" placeholder="搜索节点、场景或笔记" aria-label="搜索节点、场景或笔记"></label>
+        </div>
+        <p class="result-count" id="tree-count" role="status"></p>
+        <div id="tree"></div>
+      </section>
+    </div>
+
+    <section class="review-panel" id="review-view" aria-labelledby="review-heading" hidden>
+      <div class="heading-row"><div><h2 id="review-heading">春招复习</h2><p>优先补失败节点，再重测到期的已点亮节点。</p></div></div>
+      <div id="review-list"></div>
+    </section>
+
+    <footer><strong>Backend Roadmap</strong><span>学习数据保存在当前浏览器</span></footer>
   </main>
 
-  <dialog id="note-dialog" aria-labelledby="note-heading">
-    <form id="note-form">
-      <div class="dialog-top"><div><p class="dialog-kicker" id="note-domain"></p><h2 id="note-heading"></h2></div><button class="button close-button" type="button" data-close aria-label="关闭">×</button></div>
-      <p id="note-description" class="dialog-description"></p>
-      <label class="field-label" for="note-level">掌握状态</label>
-      <select id="note-level"></select>
-      <label class="field-label" for="note-text">学习笔记</label>
-      <textarea id="note-text" rows="10" maxlength="50000" placeholder="记录原理、实验过程、面试问题和自己的理解"></textarea>
-      <div class="dialog-actions"><button class="button" type="button" id="insert-template">插入笔记模板</button><button class="button primary" type="submit">保存笔记</button></div>
-    </form>
+  <dialog id="lesson-dialog" aria-labelledby="lesson-title">
+    <div class="dialog-head">
+      <div><p class="section-kicker" id="lesson-path"></p><h2 id="lesson-title"></h2></div>
+      <button type="button" class="button icon-button" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="dialog-content" id="lesson-content"></div>
   </dialog>
 
-  <dialog id="help-dialog" aria-labelledby="help-heading">
-    <div class="dialog-top"><h2 id="help-heading">掌握等级说明</h2><button class="button close-button" type="button" data-close aria-label="关闭">×</button></div>
-    <p class="dialog-description">整体及各领域的掌握进度，取所属知识点的掌握度平均值。筛选时仍显示整个领域的进度。</p>
-    <ol id="level-list" class="level-list"></ol>
+  <dialog id="data-dialog" aria-labelledby="data-title">
+    <div class="dialog-head"><div><h2 id="data-title">学习数据</h2></div><button type="button" class="button icon-button" data-close aria-label="关闭">×</button></div>
+    <div class="dialog-content">
+      <p class="muted">用 JSON 备份点亮进度、复习记录和笔记，或把它们迁移到另一个浏览器。</p>
+      <div class="actions">
+        <button type="button" id="import-button" class="button">导入 JSON</button>
+        <button type="button" id="export-button" class="button accent">导出备份</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+      <div id="import-preview" class="feedback" hidden>
+        <p id="import-summary"></p>
+        <div class="actions"><button type="button" id="cancel-import" class="button">取消</button><button type="button" id="confirm-import" class="button accent">确认导入</button></div>
+      </div>
+      <details id="legacy-panel" class="legacy" hidden>
+        <summary>查看旧版记录 <span id="legacy-count"></span></summary>
+        <div id="legacy-list"></div>
+      </details>
+    </div>
   </dialog>
 
-  <dialog id="import-dialog" aria-labelledby="import-heading">
-    <div class="dialog-top"><h2 id="import-heading">恢复 JSON 备份</h2><button class="button close-button" type="button" data-close aria-label="关闭">×</button></div>
-    <p class="dialog-description" id="import-description"></p>
-    <div class="dialog-actions"><button class="button" type="button" data-close>取消</button><button class="button primary" type="button" id="confirm-import">替换本地记录</button></div>
-  </dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <noscript><p class="noscript">请启用 JavaScript 以使用学习面板。</p></noscript>
-  <script>
-/* Stable IDs keep local progress and JSON backups compatible when titles change. */
-const roadmap = [
-  { id: 'go', title: '编程语言与基础能力', short: '编程语言与基础', hint: 'Go / 并发 / GC', icon: '‹›', color: 'blue', topics: [
-    ['go-types', 'Go 类型系统与接口', 'P0', '理解值与指针的方法集，以及接口值中动态类型和动态值的关系。'],
-    ['go-collections', 'Slice 与 Map', 'P0', '梳理切片共享底层数组、扩容、Map 遍历顺序与并发访问约束。'],
-    ['go-errors', '错误处理、defer 与 panic', 'P0', '练习错误包装、资源释放和 panic 恢复的位置。'],
-    ['go-channel', 'Goroutine、Channel 与 select', 'P0', '实现可取消的生产者与消费者，区分阻塞、关闭与 nil channel。'],
-    ['go-context', 'Context 与超时传播', 'P0', '沿请求链路传递取消信号，验证协程和连接得到回收。'],
-    ['go-sync', '并发同步与内存模型', 'P0', '比较 Mutex、WaitGroup、Once、atomic，并用 race detector 验证。'],
-    ['go-gmp', 'GMP 调度模型', 'P0', '理解 G、M、P 和本地运行队列、抢占、工作窃取的关系。'],
-    ['go-gc', 'Go GC 与内存分配', 'P0', '理解三色标记、写屏障、逃逸分析及内存分配对延迟的影响。'],
-    ['go-testing', '单元测试与基准测试', 'P0', '编写表驱动测试，使用 benchmark 检查吞吐量和分配成本。'],
-    ['go-algorithms', '常用数据结构与复杂度', 'P0', '练习哈希表、堆、树及常用查找算法，能说明时间与空间复杂度。'],
-    ['go-mod', 'Go Modules 与项目结构', 'P0', '理解模块边界、依赖版本和 go.mod、go.sum 的职责。'],
-    ['go-pprof', 'pprof 与 trace', 'P0', '采集 CPU、堆和阻塞信息，定位性能瓶颈并验证优化。'],
-  ] },
-  { id: 'web', title: 'Web 与网络编程', short: 'Web 与网络', hint: 'HTTP / TCP / RPC', icon: '◎', color: 'cyan', topics: [
-    ['web-tcp', 'TCP 建连、断连与可靠传输', 'P0', '掌握握手、重传、流量控制、拥塞控制及 TIME_WAIT。'],
-    ['web-udp', 'UDP 与应用层协议', 'P0', '比较 UDP 和 TCP 的传输语义，理解何时需要应用自行处理可靠性。'],
-    ['web-dns', 'DNS 解析与缓存', 'P0', '追踪一次域名解析，理解 DNS TTL、递归与迭代查询。'],
-    ['web-http', 'HTTP 方法、状态码与缓存', 'P0', '理解安全性、幂等性、Cache-Control 与条件请求。'],
-    ['web-http2', 'HTTP/1.1、HTTP/2 与 HTTP/3', 'P0', '比较持久连接、多路复用、队头阻塞与 QUIC 的作用。'],
-    ['web-tls', 'HTTPS 与 TLS 握手', 'P0', '理解证书校验、密钥协商与加密连接建立过程。'],
-    ['web-rest', 'REST API 设计', 'P0', '设计资源、分页、版本、错误响应和一致的状态码。'],
-    ['web-go-http', 'Go net/http 与中间件', 'P0', '搭建 Go API，设置读写超时并实现请求日志与优雅退出。'],
-    ['web-pools', '连接池与 HTTP 超时', 'P0', '区分拨号、响应头和全请求超时，理解连接复用的条件。'],
-    ['web-rpc', 'RPC、gRPC 与 Protobuf', 'P0', '理解服务契约、序列化、RPC 状态码和流式调用。'],
-    ['web-browser', 'Cookie、Session 与 CORS', 'P0', '理解会话管理、跨域预检与凭证相关配置。'],
-    ['web-streaming', 'WebSocket 与 SSE', 'P0', '比较双向通信和服务端单向推送，处理断线与连接生命周期。'],
-  ] },
-  { id: 'storage', title: '数据存储', short: '数据存储', hint: 'MySQL / Redis', icon: '▤', color: 'violet', topics: [
-    ['mysql-index', 'MySQL 索引与 B+ 树', 'P0', '理解聚簇索引、二级索引、覆盖索引、回表与最左前缀。'],
-    ['mysql-explain', 'MySQL EXPLAIN 与慢查询', 'P0', '阅读执行计划，核对实际扫描行数及复合索引的效果。'],
-    ['mysql-mvcc', 'MySQL 事务隔离与 MVCC', 'P0', '区分快照读和当前读，理解 Read View 与 Undo Log。'],
-    ['mysql-nextkey', 'MySQL Next-Key Lock', 'P0', '用两个事务复现实验，区分记录锁、间隙锁及临键锁，并对比隔离级别和索引选择的影响。'],
-    ['mysql-logs', 'MySQL Redo、Undo 与 Binlog', 'P0', '梳理三类日志各自的职责和崩溃恢复、复制的关系。'],
-    ['mysql-schema', 'MySQL 表设计与迁移', 'P0', '在业务约束下选择字段、主键与索引，考虑变更兼容性。'],
-    ['mysql-deadlock', 'MySQL 死锁与复制延迟', 'P0', '阅读死锁信息，了解长事务、锁顺序和主从读一致性。'],
-    ['redis-types', 'Redis 数据结构', 'P1', '比较 String、Hash、List、Set、ZSet 与适用的数据访问模式。'],
-    ['redis-persistence', 'Redis 持久化与高可用', 'P1', '比较 RDB、AOF、主从复制、Sentinel 和 Cluster 的职责。'],
-    ['redis-cache', 'Redis 缓存模式与一致性', 'P1', '理解 Cache Aside，考虑更新顺序、失效和并发下的行为。'],
-    ['redis-expiry', 'Redis 过期、淘汰与缓存异常', 'P1', '区分 TTL 过期与内存淘汰，分析穿透、击穿、雪崩。'],
-    ['redis-ops', 'Redis 热键、大键与批量操作', 'P1', '识别热点与大键，比较 Pipeline、SCAN 和批量操作。'],
-  ] },
-  { id: 'messaging', title: '消息通信', short: '消息通信', hint: 'Redis Stream / RabbitMQ / Kafka', icon: '⇄', color: 'amber', topics: [
-    ['mq-patterns', '消息队列的使用模式', 'P1', '区分异步解耦、削峰、发布订阅及工作队列。'],
-    ['mq-stream', 'Redis Stream 与消费者组', 'P1', '了解 XREADGROUP、XACK、待确认列表和消息认领。'],
-    ['mq-amqp', 'RabbitMQ Exchange 与路由', 'P1', '比较 direct、topic、fanout 和绑定键的用途。'],
-    ['mq-rabbit-reliability', 'RabbitMQ 确认、重试与死信', 'P1', '区分发布确认与消费确认，设计有界重试和死信队列。'],
-    ['mq-kafka', 'Kafka 分区、副本与消费者组', 'P1', '理解分区顺序、消费并行度、副本与重平衡。'],
-    ['mq-offset', 'Kafka Offset 与提交策略', 'P1', '比较先处理再提交和先提交再处理的故障表现。'],
-    ['mq-delivery', '投递语义与消费幂等', 'P1', '比较至多一次、至少一次和业务侧去重的协议边界。'],
-    ['mq-order', '顺序消息与并发消费', 'P1', '按业务键设计局部保序，避免重试破坏处理顺序。'],
-    ['mq-outbox', 'Outbox 与事务消息', 'P1', '分析业务数据落库和消息发布之间的一致性及补偿。'],
-    ['mq-monitor', '积压监控与流量控制', 'P1', '跟踪消费延迟、积压量和错误率，评估扩容与限速。'],
-    ['mq-schema', '事件契约与 Schema 演进', 'P1', '验收事件边界、兼容性、路由键和版本升级。'],
-    ['mq-lab', '消息队列故障演练', 'P1', '验证重复、丢失、延迟消息的处理和重放路径。'],
-  ] },
-  { id: 'architecture', title: '架构设计', short: '架构设计', hint: '设计模式 / 微服务', icon: '◇', color: 'blue', topics: [
-    ['arch-patterns', '常用设计模式', 'P1', '在 Go 中用小型实例理解策略、适配器、工厂和装饰器。'],
-    ['arch-layering', '分层架构与依赖反转', 'P1', '明确接口、业务和持久化的边界，用替身测试业务逻辑。'],
-    ['arch-model', '领域模型与服务边界', 'P1', '从业务不变量出发识别聚合与限界上下文。'],
-    ['arch-micro', '微服务拆分与演进', 'P1', '评估团队、流量与数据归属，识别拆分后的故障模式。'],
-    ['arch-discovery', '服务注册、发现与负载均衡', 'P1', '比较客户端与服务端发现、健康检查与流量分配。'],
-    ['arch-config', '配置中心与动态配置', 'P1', '设计配置校验、灰度生效、版本回退和默认值。'],
-    ['arch-gateway', 'API 网关与反向代理', 'P1', '设计路由、认证、限流和观测的职责边界。'],
-    ['arch-auth', '认证、授权与权限模型', 'P1', '比较 Session、Token、OAuth 2.0 的职责以及 RBAC 建模。'],
-    ['arch-event', '事件驱动与 CQRS', 'P1', '理解读写模型分离的收益、成本和最终一致的界面表现。'],
-    ['arch-api-version', '接口演进与兼容性', 'P1', '为 API、消息和数据结构变更设计向后兼容与迁移步骤。'],
-    ['arch-design', '系统设计与容量估算', 'P1', '从请求量、读写比和数据生命周期推导接口、存储和容量。'],
-    ['arch-case', '项目架构复盘', 'P1', '画出关键链路并说明技术选型、取舍、瓶颈和演进方向。'],
-  ] },
-  { id: 'distributed', title: '分布式系统', short: '分布式系统', hint: '事务 / 一致性 / 分布式锁', icon: '⊞', color: 'violet', topics: [
-    ['dist-cap', 'CAP 与一致性模型', 'P1', '理解分区发生时的可用性取舍，以及线性一致与最终一致。'],
-    ['dist-raft', 'Raft 与共识', 'P1', '区分领导者选举、日志复制和日志提交的约束。'],
-    ['dist-2pc', '两阶段提交与 TCC', 'P1', '比较协调、预留、确认和取消过程中的故障影响。'],
-    ['dist-saga', 'Saga 与补偿事务', 'P1', '设计可重试、可观测的补偿步骤，处理部分失败。'],
-    ['dist-lock', '分布式锁与 Fencing Token', 'P1', '识别锁过期、续租和旧持有者写入问题，验证资源端保护。'],
-    ['dist-id', '分布式 ID 与时钟', 'P1', '比较 UUID、时间有序 ID 及其时钟回拨与排序行为。'],
-    ['dist-hash', '一致性哈希与数据分片', 'P1', '理解虚拟节点、扩容迁移和热点分片问题。'],
-    ['dist-replication', '复制、Quorum 与故障切换', 'P1', '分析读写副本、复制延迟、数据缺失与恢复。'],
-    ['dist-idempotency', '幂等接口与去重', 'P1', '用请求键和数据库唯一约束保护重复业务操作。'],
-    ['dist-reconcile', '对账与数据修复', 'P1', '定义真值来源和补数据流程，处理重复补偿与长期不一致。'],
-    ['dist-leases', '租约、选主与心跳', 'P1', '理解时钟和网络延迟对故障判断的影响。'],
-    ['dist-case', '分布式订单流程演练', 'P1', '画出订单、库存和支付的状态转换，验证重试与补偿路径。'],
-  ] },
-  { id: 'reliability', title: '稳定性与性能', short: '稳定性与性能', hint: '限流 / 熔断 / 降级', icon: 'ϟ', color: 'amber', topics: [
-    ['rel-limit', '限流算法', 'P1', '比较固定窗口、滑动窗口、漏桶与令牌桶。'],
-    ['rel-circuit', '熔断器与半开状态', 'P1', '理解失败阈值、恢复探测、熔断范围和误判。'],
-    ['rel-fallback', '服务降级与隔离', 'P1', '为依赖故障设计适合的降级响应和资源隔离。'],
-    ['rel-retries', '超时、重试与退避', 'P1', '按链路分配超时预算，用抖动和重试上限控制放大。'],
-    ['rel-metrics', '指标、日志与链路追踪', 'P1', '关联请求标识，建立错误率、流量和延迟的可观测视图。'],
-    ['rel-slo', 'SLI、SLO 与错误预算', 'P1', '选择用户可感知指标，设计告警与复盘依据。'],
-    ['rel-loadtest', '压测与容量验证', 'P1', '评估吞吐、分位延迟和错误率，识别系统饱和点。'],
-    ['rel-profiling', '延迟定位与性能剖析', 'P1', '从慢请求下钻到数据库、锁竞争和下游时延。'],
-    ['rel-backpressure', '背压与过载保护', 'P1', '为服务入口和内部队列设计有界并发，处理过载。'],
-    ['rel-rollout', '灰度发布与回滚', 'P1', '定义灰度指标、发布阶段和可验证的回滚条件。'],
-    ['rel-incident', '故障排查与复盘', 'P1', '从告警追溯时间线，验证止损、恢复和改进措施。'],
-    ['rel-pools', '线程池、协程池与连接池', 'P1', '理解池大小、排队行为及资源耗尽对延迟的影响。'],
-  ] },
-  { id: 'delivery', title: '工程化与部署', short: '工程化与部署', hint: 'Linux / Docker / CI/CD', icon: '⬡', color: 'cyan', topics: [
-    ['ops-linux', 'Linux 进程、文件与权限', 'P2', '练习查看进程、文件描述符、端口、权限和信号。'],
-    ['ops-linux-net', 'Linux 网络与系统排查', 'P2', '使用 ss、curl、dig 和系统指标定位常见环境故障。'],
-    ['ops-shell', 'Shell 与运维脚本', 'P2', '编写可重复运行的运维脚本，处理错误和退出码。'],
-    ['ops-git', 'Git 分支与协作', 'P2', '练习分支、冲突处理、revert 和代码审查流程。'],
-    ['ops-docker', 'Docker 镜像与多阶段构建', 'P2', '为 Go 服务构建镜像，理解分层、构建缓存和容器用户。'],
-    ['ops-compose', 'Docker Compose 与本地环境', 'P2', '组合 API、MySQL 和 Redis，验证网络、卷和健康检查。'],
-    ['ops-k8s-workload', 'Kubernetes 工作负载', 'P2', '理解 Pod、Deployment、ReplicaSet 和 Job 的职责。'],
-    ['ops-k8s-network', 'Kubernetes Service 与 Ingress', 'P2', '厘清集群内部请求、入口路由和服务发现的路径。'],
-    ['ops-k8s-health', 'Kubernetes 探针与资源设置', 'P2', '区分启动、就绪和存活探针，理解 requests 与 limits。'],
-    ['ops-ci', 'CI/CD 与 GitHub Actions', 'P2', '串联代码检查、测试、构建、交付和失败回滚。'],
-    ['ops-config', '应用配置与密钥管理', 'P2', '按环境管理配置和凭证，避免密钥进入镜像与日志。'],
-    ['ops-lab', '端到端部署演练', 'P2', '验证服务启动、依赖就绪、日志、监控和版本回退。'],
-  ] },
-];
-
-const levels = [
-  ['未开始', '还未系统学习该知识点。'],
-  ['已了解', '能说明用途和基本概念。'],
-  ['能复述', '能独立解释原理与常见问题。'],
-  ['会实践', '能实现或复现，并排查常见问题。'],
-  ['已掌握', '能说明取舍，在新场景中运用。'],
-];
-
-const focusAreas = [
-  { id: 'core', name: 'Go & MySQL', priority: 'P0', text: '深度学习', color: 'blue', icon: '‹›', matches: (domain, topic) => domain.id === 'go' || topic[0].startsWith('mysql-') },
-  { id: 'queues', name: 'Redis & MQ', priority: 'P1', text: '工程实践', color: 'violet', icon: '⇄', matches: (domain, topic) => domain.id === 'messaging' || topic[0].startsWith('redis-') },
-  { id: 'systems', name: '微服务 & 分布式', priority: 'P1', text: '系统设计', color: 'cyan', icon: '⊞', matches: domain => ['architecture', 'distributed'].includes(domain.id) },
-  { id: 'containers', name: 'Docker & K8s', priority: 'P2', text: '工程化', color: 'amber', icon: '⬡', matches: (domain, topic) => ['ops-docker', 'ops-compose'].includes(topic[0]) || topic[0].startsWith('ops-k8s-') },
-];
-</script>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>启用 JavaScript 后即可使用知识树和场景验收。</noscript>
   <script>
 'use strict';
 
-const $ = id => document.getElementById(id);
-const dataKey = 'backend-roadmap.learning.v1';
-const themeKey = 'backend-roadmap.theme';
-const backupFormat = 'backend-roadmap';
-const maxNoteLength = 50000;
-const topicIndex = new Map(roadmap.flatMap(domain => domain.topics.map(topic => [topic[0], { domain, topic }])));
-const emptyRecord = Object.freeze({ level: 0, note: '' });
-const model = {
-  priority: '',
-  query: '',
-  domain: '',
-  focus: '',
-  expanded: new Set(),
-};
-let records = {};
-let pendingImport;
-let editingId;
-let toastTimer;
-let renderedDomains = [];
-
-function html(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  })[character]);
+function question(prompt, checks, correct, ...distractors) {
+  return {
+    prompt,
+    checks,
+    options: [
+      { text: correct, correct: true },
+      ...distractors.map(([text, feedback]) => ({ text, feedback })),
+    ],
+  };
 }
 
-function validateBackup(value) {
-  if (value?.format !== backupFormat || value.version !== 1 ||
-      !value.records || typeof value.records !== 'object' || Array.isArray(value.records)) {
-    throw new Error('请选择此面板导出的有效 JSON 备份。');
-  }
+function lesson(id, title, priority, requires, scenario, practice, ...questions) {
+  return { id, title, priority, requires, scenario, practice, questions };
+}
+
+const curriculum = [
+  {
+    id: 'go', title: 'Go 编程与并发', label: '01', icon: '‹›',
+    goal: '从读懂代码，到写出可以取消、验证的并发任务。',
+    units: [
+      { title: '读懂 Go 代码', nodes: [
+        lesson('go-types', '类型、接口与 nil', 'P0', [],
+          '接口参数偶尔通过了 nil 检查，实际调用时却访问了空指针。',
+          '写一个返回 error 的小函数，分别返回 nil 和装着 nil 指针的 error。打印比较结果并解释差别。',
+          question('var p *MyError = nil；var e error = p。假设 *MyError 实现了 error，e == nil 的结果是什么？',
+            '能区分接口值的动态类型和动态值。',
+            'false：接口有动态类型，即使动态值是 nil 指针。',
+            ['true：接口只看内部指针。', '把接口值当成了裸指针。接口还携带动态类型。'],
+            ['无法比较，编译失败。', '接口可以与 nil 比较。这里要判断接口自身是否为空。']),
+          question('只有 *T 的方法集包含一个接口要求的方法，哪个赋值可以成立？',
+            '能根据方法集判断接口实现。',
+            '把 *T 值赋给该接口。',
+            ['把 T 值赋给接口，编译器会自动取地址。', '方法调用的自动取地址规则不会替代接口赋值时的方法集检查。'],
+            ['T 和 *T 都能赋给接口，因为类型名相同。', '值类型和指针类型的方法集有区别。'])),
+        lesson('go-collections', 'Slice 共享与 Map 访问', 'P0', ['go-types'],
+          '接口返回的结果被另一个函数意外修改，并发读写缓存偶发报错。',
+          '写一段切片共享实验，再用 go test -race 验证对同一 Map 的并发读写。',
+          question('b := a[:2] 后，直接执行 b[0] = 42。a[0] 会怎样？',
+            '能判断不同切片是否共享底层数组。',
+            'a[0] 也会变成 42，因为两者共享底层数组。',
+            ['不会改变，因为切片赋值会拷贝元素。', '切片头会复制，底层元素没有自动复制。'],
+            ['取决于 Map 的遍历顺序。', '这个问题只涉及两个切片指向的底层存储。']),
+          question('普通 Map 有一个 goroutine 写，另有 goroutine 同时读。应该如何设计？',
+            '能避免普通 Map 的无同步并发读写。',
+            '用锁保护共享 Map，或由单一 goroutine 管理访问。',
+            ['只保护写，读操作不用参与同步。', '读也必须与写建立同步关系。'],
+            ['先给 Map 预分配足够容量就能安全读写。', '容量调整和并发同步是两件事。'])),
+        lesson('go-errors', '错误、defer 与资源释放', 'P0', ['go-types'],
+          '函数打开文件后提前返回，长期运行时文件描述符不断增加。',
+          '写一个会提前返回的函数，测试错误分支也会关闭已成功取得的资源。',
+          question('用 os.Open 打开文件后，什么时候登记 Close？',
+            '能保证只在成功获取资源后登记清理。',
+            '确认 err == nil 后立即 defer Close。',
+            ['先 defer Close，再检查错误。', '打开失败时没有有效资源可关。'],
+            ['只在成功返回前 Close。', '中途错误会绕过函数末尾的释放。']),
+          question('调用方要识别经过多层包装的同一个哨兵错误，该怎么做？',
+            '能保留并识别包装错误的原因。',
+            '用 %w 包装，在调用方用 errors.Is 判断。',
+            ['把错误转成字符串后比较全文。', '文本变化会破坏判断，错误链也丢失了。'],
+            ['遇到普通业务错误就 panic，再交给上层捕获。', '可以预期的业务失败适合返回 error。'])),
+      ] },
+      { title: '管理并发任务', nodes: [
+        lesson('go-channel', 'Goroutine、Channel 与退出', 'P0', ['go-collections'],
+          '生产者不断发送任务，消费者遇错提前退出，留下阻塞的发送方。',
+          '写两个 worker。让消费者提前结束，验证所有 goroutine 都能退出，再测试空任务列表。',
+          question('消费者提前返回后，生产者在无缓冲通道上发送会怎样？',
+            '能识别通道阻塞造成的 goroutine 泄漏。',
+            '如果没有接收方也没有取消路径，发送可能一直阻塞。',
+            ['发送返回 false，生产者自然退出。', '普通通道发送不会以布尔值报告没有接收方。'],
+            ['运行时自动删除阻塞的 goroutine。', '需要给生产者明确的取消和退出路径。']),
+          question('多个 worker 向结果通道发送，由谁关闭结果通道最稳妥？',
+            '能设计结果通道的关闭时机。',
+            '由协调方等全部发送者结束后关闭。',
+            ['每个 worker 退出时都关闭同一个通道。', '其他 worker 仍可能发送，也可能重复关闭。'],
+            ['消费者收到第一条结果就关闭，通知生产者退出。', '关闭结果通道可能让仍在发送的 worker panic。'])),
+        lesson('go-sync', '共享状态、Mutex 与 WaitGroup', 'P0', ['go-channel'],
+          '并发更新统计计数时，请求数偶尔少于测试发出的总数。',
+          '实现一版有竞争的计数，再用 Mutex 修复。用 go test -race 和总数断言一起验证。',
+          question('多个 goroutine 都执行 count++，主协程最后 Wait。这个计数会安全吗？',
+            '能区分等待完成与保护共享写入。',
+            '还会有竞争。WaitGroup 等待完成，计数自身仍需同步。',
+            ['安全，因为 WaitGroup 会把更新串行化。', 'WaitGroup 管理完成时间，不互斥更新。'],
+            ['安全，因为 count 是整数。', '自增包含读、计算和写回。']),
+          question('如果库存判断和扣减必须作为一个复合操作，锁应该覆盖什么？',
+            '能用同一临界区保护检查和修改。',
+            '覆盖读库存、判断和更新的整个过程。',
+            ['只给最终扣减加锁。', '多个执行者可能在同一旧值上完成判断。'],
+            ['只在读库存时加锁，释放后再扣。', '释放后状态仍可能在判断和更新之间变化。'])),
+        lesson('go-context', 'Context、超时与取消', 'P0', ['go-channel', 'go-errors'],
+          '客户端断开之后，数据库和后台 goroutine 仍然占着资源。',
+          '创建带 100ms 超时的 Context，让一个模拟慢依赖和 worker 都能按时退出。记录退出时发生了什么。',
+          question('HTTP 请求里创建一个派生 Context，应该用哪一个作为父级？',
+            '能让请求取消信号传播到下游。',
+            '用请求的 Context，带着它调用支持取消的下游 API。',
+            ['每一层都从 Background 重新创建。', '新根节点切断了原请求的取消链路。'],
+            ['把 Context 存成全局变量供所有请求共用。', '请求生命周期隔离，跨请求复用容易误取消。']),
+          question('调用 cancel() 后，普通紧密循环里的 worker 会被强制停止吗？',
+            '能让自己的代码主动响应取消。',
+            '不会。循环应检查 ctx.Done()，或调用支持 Context 的阻塞操作。',
+            ['会，cancel 相当于强制终止线程。', '取消是一种协作信号。'],
+            ['不会，所以 Context 只适用于打印日志。', '可以把取消传给数据库、HTTP 请求和自己的 worker。'])),
+        lesson('go-gmp', 'Go 调度、内存分配与 GC', 'P1', ['go-channel', 'os-process'],
+          '接口延迟变高，代码里启动了很多 goroutine，同时产生了大量短命对象。',
+          '先区分 goroutine 堆积和内存分配压力。对两个小版本运行 benchmark -benchmem，解释差异。',
+          question('G、M、P 中，哪个代表执行 Go 代码所需的调度资源？',
+            '能用自己的话区分运行任务、系统线程和执行资源。',
+            'P。G 是 goroutine，M 是系统线程。',
+            ['G，因为每个 goroutine 自带一个固定的 CPU 核。', '大量 G 会在有限执行资源上调度。'],
+            ['M，因为创建一个 goroutine 就等于创建一个系统线程。', '运行时会在系统线程之间调度大量 goroutine。']),
+          question('每个请求的分配量显著增加，先怎么判断是否带来 GC 压力？',
+            '能把分配、GC 和测量连接起来。',
+            '用基准和运行指标看分配速率及 GC 开销，再验证优化。',
+            ['先把 GOGC 调大，单次测试变快就说明问题解决。', '调参数可能把代价转移到内存占用，先量化瓶颈。'],
+            ['看到局部变量就断定放在栈上。', '分配位置要结合逃逸分析和测量。'])),
+      ] },
+    ],
+  },
+  {
+    id: 'coding', title: '算法与现场编码', label: '02', icon: '∑',
+    goal: '限时写出可运行的代码，解释选型和复杂度。',
+    units: [{ title: '把数据结构用到问题里', nodes: [
+      lesson('go-algorithms', '复杂度、遍历与边界测试', 'P0', [],
+        '接口接收任意长度的列表，需要用数据规模判断方案能否跑得动。',
+        '写一个判断列表中是否存在重复值的函数。分别用双层循环和哈希实现，覆盖空输入和重复值。',
+        question('扫一遍 n 个元素，用哈希表保存已见元素。在常规哈希假设下，时间和额外空间是多少？',
+          '能把循环与数据结构操作换算成复杂度。',
+          '平均时间 O(n)，额外空间 O(n)。',
+          ['时间和空间都是 O(1)，因为哈希查找是 O(1)。', '每次查找接近常数，仍须做 n 次，也要保存最多 n 个键。'],
+          ['时间 O(n²)，因为查找必定扫整个 Map。', '常规哈希查找不需要逐个扫描全部元素。']),
+        question('一个求最大值的函数用 0 初始化答案，哪组测试最能找出错误？',
+          '能挑选能区分实现正确性的边界输入。',
+          '只包含负数的输入，并明确空集合的返回约定。',
+          ['只测递增的正数数组。', '这组数据无法覆盖错误初值。'],
+          ['只测元素非常多的正数数组。', '规模测到了，符号与空输入的边界仍没覆盖。'])),
+      lesson('algo-search', '二分与滑动窗口', 'P0', ['go-algorithms'],
+        '需要找有序序列里的第一个满足条件的位置，再解决连续子数组的问题。',
+        '用半开区间实现 lower_bound，再实现正数数组的最短达标窗口。测试无结果、单元素和重复值。',
+        question('二分找第一个 >= target 的下标，mid 满足条件时怎么缩小半开区间 [left, right)？',
+          '能说明二分的不变量和边界更新。',
+          '令 right = mid，继续找更靠左的满足位置。',
+          ['令 left = mid + 1。', '这会排除当前可行答案及更左的位置。'],
+          ['立即返回 mid。', 'mid 可行，但更左边可能还有可行位置。']),
+        question('用正数数组的滑窗求最短达标区间，输入允许负数后最先复核什么？',
+          '能识别滑窗依赖的单调性。',
+          '扩大或缩小窗口时总和的单调性是否仍成立。',
+          ['保持算法不变，滑窗对任何数组都成立。', '负数会改变加入或移出元素时的变化方向。'],
+          ['把负数先取绝对值，再套原算法。', '改变输入会改变原问题的结果。'])),
+      lesson('algo-tree-heap', '队列、树遍历与 Top K', 'P0', ['go-algorithms'],
+        '要逐层处理树上的节点，还要从持续到来的频次里选出前 K 名。',
+        '用队列实现层序遍历。再用大小为 K 的小根堆维护 Top K，并拿排序结果对拍。',
+        question('二叉树层序遍历，用哪种结构最直接保留访问顺序？',
+          '能把先进先出的行为映射到广度优先遍历。',
+          '队列。先出队当前节点，再把它的子节点入队。',
+          ['栈。最后访问的子节点先处理。', '后进先出自然得到深度方向，无法直接保留层序。'],
+          ['只按节点值排序。', '值的大小与节点所在层无关。']),
+        question('维护最大的 K 个值，堆满后应该让哪一个值处在堆顶？',
+          '能解释为什么 Top K 可以只保留 K 个候选。',
+          '当前 K 个候选中的最小值，便于与新值比较并替换。',
+          ['当前最大值，每来一个元素先扔掉最大值。', '要淘汰的是当前候选里最小的那个。'],
+          ['任意值。堆顶不影响淘汰。', '堆顶决定能否快速找到需要淘汰的边界元素。'])),
+    ] }],
+  },
+  {
+    id: 'systems', title: '操作系统与网络', label: '03', icon: '◎',
+    goal: '讲清一条请求经过什么，定位连接和资源故障。',
+    units: [
+      { title: '理解服务所在的机器', nodes: [
+        lesson('os-process', '进程、线程、虚拟内存与系统调用', 'P0', [],
+          '同一服务的线程共享数据，两个进程却可以看到相同的虚拟地址。',
+          '用系统工具观察一个程序的 PID、线程和内存。画出读文件时从用户态到内核态的路径。',
+          question('两个进程都打印出同一个指针数值。这说明什么？',
+            '能区分进程自己的虚拟地址空间和物理地址。',
+            '两个虚拟地址数值可以相同，实际映射由各自地址空间决定。',
+            ['必定映射到同一处物理内存。', '虚拟地址数值相同并不能推断物理映射。'],
+            ['同一个地址不能出现在两个进程里。', '每个进程有自己的虚拟地址空间。']),
+          question('同一个进程的两个普通线程，通常共享哪类资源？',
+            '能区分线程的私有执行状态和进程级共享资源。',
+            '共享进程地址空间和文件描述符表，线程各自维护栈和执行状态。',
+            ['共享寄存器和栈，每个线程有独立的进程地址空间。', '共享与私有的归属弄反了。'],
+            ['任何资源都不共享，所以不需要同步。', '共享内存的数据读写需要按并发场景同步。'])),
+        lesson('ops-linux', 'Linux 进程、文件与资源排查', 'P0', ['os-process'],
+          '服务部署后连不上，需要迅速判断进程、监听端口、资源占用和文件权限。',
+          '启动本地程序，占用已知端口。分别用 ps、ss、日志和 curl 验证进程、监听与响应。',
+          question('进程存在，但 curl 本机服务端口提示连接被拒绝。先核对什么？',
+            '能区分进程存在与应用实际监听。',
+            '核对监听端口与绑定地址，并查看启动日志。',
+            ['先增加数据库索引。', '连接还没到应用层，先确认监听。'],
+            ['进程存在就证明服务已经对外监听。', '进程存在和目标接口可连接是两回事。']),
+          question('打开文件失败，日志显示 permission denied。该怎么定位？',
+            '能按服务实际身份排查权限。',
+            '核对运行用户，以及文件和上级目录的访问权限。',
+            ['直接给所有文件目录递归开所有权限。', '这掩盖根因并扩大权限，应先按实际访问路径确认。'],
+            ['只看文件名有没有写错。', '权限错误需要检查身份和访问路径。'])),
+      ] },
+      { title: '沿着请求链路排查', nodes: [
+        lesson('web-dns', 'DNS 解析与缓存', 'P0', ['ops-linux'],
+          '域名迁移后，一部分请求还到了旧 IP。',
+          '用 dig 比较一次普通查询与不同解析器的结果，记录 TTL 与 A／CNAME 的区别。',
+          question('权威记录已更新，但部分客户端仍拿到旧 IP。先验证哪个解释？',
+            '能用 TTL 和解析层级解释短期结果差异。',
+            '递归解析器或客户端仍缓存旧记录，检查响应和剩余 TTL。',
+            ['DNS 更新会立即同步到所有客户端。', '缓存可能在 TTL 到期前继续使用旧记录。'],
+            ['旧 IP 一定来自 HTTP 状态码缓存。', '先区分解析结果与应用响应缓存。']),
+          question('CNAME 在解析链中记录的是什么？',
+            '能区分别名记录和地址记录。',
+            '一个名称指向另一个域名。',
+            ['一个名称对应的 IPv4 地址。', '直接指向 IPv4 的是 A 记录。'],
+            ['服务器的 HTTPS 证书内容。', '证书校验和 DNS 记录是不同的步骤。'])),
+        lesson('web-tcp', 'TCP、UDP 与连接生命周期', 'P0', ['os-process'],
+          '两个服务端口都能访问，但一个连接出现重传并偶发超时。',
+          '画出 SYN、应用读写和断开三个阶段。为连接被拒绝、连接超时、应用响应慢分别写下排查方向。',
+          question('TCP 发送方一段时间没收到确认，哪些机制与可靠传输直接有关？',
+            '能解释序号、确认和重传各自的作用。',
+            '序号、确认和按条件重传共同处理丢包与排序。',
+            ['三次握手一完成，后面的包就不会丢。', '握手建立连接，传输中仍会丢包。'],
+            ['UDP 默认替应用自动重传和排序。', 'UDP 不提供 TCP 式的可靠有序传输。']),
+          question('主动关闭侧较多连接处于 TIME_WAIT。先怎样解读？',
+            '能判断 TIME_WAIT 何时是正常状态。',
+            '它是 TCP 关闭流程的一部分，需结合连接数量、复用和端口资源判断是否有问题。',
+            ['看到 TIME_WAIT 就一定是连接泄漏。', '正常的主动关闭也会出现该状态。'],
+            ['表示服务器应用层仍在处理该请求。', '它描述 TCP 连接状态，不能直接推断业务处理状态。'])),
+        lesson('web-http', 'HTTP 方法、状态码与连接复用', 'P0', ['web-tcp'],
+          '客户端超时后准备重试，必须先理解原请求语义和服务有没有副作用。',
+          '写一个请求日志，记录方法、状态码与耗时。给查询、创建和更新三个接口设计成功和错误响应。',
+          question('同一次 POST 创建订单超时，客户端没收到响应。仅据此能下什么结论？',
+            '能区分未收到响应与服务端是否已执行。',
+            '结果未知。先查订单状态或使用幂等键安全重试。',
+            ['一定没创建，可以用新订单编号随便重试。', '请求可能已执行，只是响应没回来。'],
+            ['HTTP 会自动替所有 POST 去重。', '幂等需要由业务和接口契约保障。']),
+          question('HTTP/1.1 连接复用主要节省了什么开销？',
+            '能解释请求和底层连接的关系。',
+            '多个 HTTP 请求可以共用连接，减少反复建连。',
+            ['每个请求绕过应用路由，直达数据库。', '复用发生在传输连接，应用仍处理请求。'],
+            ['请求的身份校验只需做一次，后续可以省略。', '连接复用不会改变应用的授权要求。'])),
+        lesson('web-tls', 'HTTPS 与证书校验', 'P0', ['web-http', 'web-dns'],
+          '接口换了域名后，用 curl 连接时收到证书名称不匹配。',
+          '在 HTTPS 的 DNS、TCP、TLS、HTTP 四个步骤上标记哪一步报错。核对请求域名和证书覆盖的名称。',
+          question('服务返回的证书有效期正常，但名称不覆盖客户端访问的域名。客户端该怎么处理？',
+            '能解释加密和验证服务端身份的区别。',
+            '拒绝连接，检查请求域名与服务器证书配置。',
+            ['忽略名称，证书在有效期内就说明身份可信。', '有效期和域名匹配是独立的校验。'],
+            ['先重试 SQL 查询。', '请求还没通过 TLS 身份校验。']),
+          question('HTTPS 建立连接时，为什么检查信任链和请求域名？',
+            '能解释证书校验要确认的服务端身份。',
+            '确认可信签发链和服务身份，防止连接被冒充。',
+            ['为了证明后端 SQL 语句正确。', 'TLS 负责传输安全和身份验证，不验证业务逻辑。'],
+            ['只是记录服务器性能，失败了也可照常发送请求。', '身份验证失败时继续传输会失去预期保护。'])),
+        lesson('os-io', '阻塞 I/O 与多路复用', 'P1', ['os-process', 'web-tcp'],
+          '服务有很多空闲连接，不能为每个暂时没数据的连接一直占用一个系统线程。',
+          '画出单次阻塞 read 和等待多个文件描述符就绪的差别，并说明就绪后还要做什么。',
+          question('epoll 报告某个 socket 可读意味着什么？',
+            '能区分就绪通知与完整业务数据。',
+            '现在值得尝试读取，应用仍需处理部分读取和协议帧边界。',
+            ['一个完整 HTTP 请求已经自动拼好。', '就绪是 I/O 信息，不理解业务协议边界。'],
+            ['内核已经替应用执行了业务处理。', '应用仍需要读数据并解析。']),
+          question('为什么服务会用多路复用？',
+            '能解释一个等待流程管理多个连接的好处。',
+            '集中等待许多文件描述符上的就绪事件，再处理有进展的连接。',
+            ['每个连接都必须有一个独立系统线程。', '多路复用的价值就是减少这种等待占用。'],
+            ['能让网络不再发生延迟。', '它改善资源使用，不消除外部延迟。'])),
+      ] },
+    ],
+  },
+  {
+    id: 'service', title: 'Go 服务开发', label: '04', icon: '⌘',
+    goal: '交付可测试、生命周期明确的业务接口。',
+    units: [{ title: '完成一个订单接口', nodes: [
+      lesson('web-go-http', 'HTTP API、路由与中间件', 'P0', ['web-http', 'go-errors'],
+        '创建订单、查看订单和健康检查需要不同职责的处理函数。',
+        '实现 POST /orders 和 GET /orders/{id}。用中间件加入 request ID 并统一记录访问日志。',
+        question('查询资源的 handler 收到一个不存在的订单 ID，合理的响应是什么？',
+          '能让 API 用状态码表达业务结果。',
+          '返回 404 和稳定的错误结构。',
+          ['返回 200 和随机文本，让调用方猜。', '稳定的状态码和错误结构让调用方可以可靠处理。'],
+          ['返回 500，因为数据库没有查到行。', '资源不存在通常不是服务器故障。']),
+        question('哪些逻辑适合放进所有请求共用的中间件？',
+          '能区分横切逻辑和具体业务。',
+          'request ID、公共日志等横切处理。',
+          ['订单金额计算和库存扣减。', '这些属于具体订单用例。'],
+          ['把所有数据库操作都放到中间件。', '数据库访问通常应靠近实际操作和事务边界。'])),
+      lesson('api-validation', '输入校验与错误边界', 'P0', ['web-go-http'],
+        '请求传入 0 件商品，错误响应还把内部异常原样返回给了客户端。',
+        '实现无效数量、资源不足、依赖失败三种响应。测试对外错误稳定，服务内部日志能追查。',
+        question('请求 JSON 合法，但 quantity 为 0。最合适的下一步是什么？',
+          '能在服务边界阻止无效业务输入。',
+          '先返回明确的客户端错误，不进入扣库存事务。',
+          ['默认改成 1，不告诉调用方。', '静默修改会让调用方误解业务结果。'],
+          ['让数据库报错，再把原始异常直接透给调用方。', '应提前校验并控制对外错误内容。']),
+        question('数据库暂时不可用，客户端需要知道什么？',
+          '能把对外错误与内部诊断信息分开。',
+          '稳定的服务错误和请求标识。细节写进内部日志。',
+          ['错误里附上连接串和内部堆栈。', '内部诊断信息应留在受控日志中。'],
+          ['一律返回参数错误，避免 5xx。', '依赖故障与客户参数错误需要区分。'])),
+      lesson('go-sql', 'database/sql、连接池与事务', 'P0', ['web-go-http', 'sql-writing', 'go-context', 'mysql-mvcc'],
+        '订单和库存更新应在一个事务内完成，请求取消后查询要能及时释放资源。',
+        '用 BeginTx 实现创建订单。人为让第二条 SQL 失败，确认事务回滚，再给查询加超时。',
+        question('BeginTx 之后，其中一条业务 SQL 用 db.ExecContext 执行。该语句在这个事务里吗？',
+          '能在 Go 中保持所有业务写入的事务边界。',
+          '不能保证。事务内的语句应该通过同一个 sql.Tx 执行。',
+          ['会自动加入最近开始的事务。', '直接从连接池执行会离开当前事务的连接和边界。'],
+          ['只有 SELECT 会自动加入，UPDATE 不会。', '关键在调用的对象，不在 SQL 动词。']),
+        question('每个 HTTP 请求要查询数据库，怎样使用连接池？',
+          '能正确理解 sql.DB 的生命周期。',
+          '共享长期使用的 sql.DB，通过 Context 传递请求超时。',
+          ['每个请求 Open 一个新的池并立即丢弃。', 'sql.DB 管理一组连接，通常应复用。'],
+          ['所有请求共用同一个永久不提交的事务。', '事务有业务边界，不应跨无关请求长期持有。'])),
+      lesson('go-testing', '接口测试与失败用例', 'P0', ['api-validation'],
+        '订单 API 的正常路径能跑，但偶发重复调用和非法参数会悄悄破坏数据库状态。',
+        '用 httptest 写表驱动测试，覆盖正常、无效输入、资源不存在和下游失败。检查响应及副作用。',
+        question('测试无效数量时，除了状态码还应该断言什么？',
+          '能验证失败路径没有执行副作用。',
+          '断言订单和库存均没有被修改。',
+          ['重复断言两次相同的状态码。', '响应正确也可能已经产生错误副作用。'],
+          ['只看打印日志有没有错误单词。', '应验证对外结果和业务状态。']),
+        question('对依赖超时的处理做测试，怎样减少不稳定性？',
+          '能构造可重复的错误与超时测试。',
+          '使用可控的替身或同步点，让依赖明确返回超时。',
+          ['依赖真实外部服务恰好变慢。', '依赖外部时序会让测试不稳定。'],
+          ['只在本机等固定时间，什么结果都算过。', '仍需验证取消传播和响应。'])),
+    ] }],
+  },
+];
+</script>
+  <script>
+curriculum.push(
+  {
+    id: 'data', title: 'MySQL 与 Redis', label: '05', icon: '▤',
+    goal: '写对查询与事务，再用索引和缓存解决性能问题。',
+    units: [
+      { title: '从正确查询到可解释的索引', nodes: [
+        lesson('sql-writing', 'SQL 查询、连接与聚合', 'P0', [],
+          '按用户统计完成订单，保留零订单的用户，并按完成数排序。',
+          '建三张小表并造边界数据。写 LEFT JOIN、GROUP BY、HAVING 查询，核对 NULL 和重复行。',
+          question('要保留没有完成订单的用户，LEFT JOIN orders 时，订单状态过滤通常放在哪里？',
+            '能预测连接条件和 WHERE 过滤对空匹配的影响。',
+            '放在 ON 条件，再用右表非空主键做 COUNT。',
+            ['放在 WHERE orders.status = completed，再用 COUNT(*)。', 'WHERE 会筛掉右表为 NULL 的行，零订单用户被过滤。'],
+            ['改 INNER JOIN，然后用 COUNT(order_id)。', 'INNER JOIN 会先丢弃没有匹配订单的用户。']),
+          question('只想保留完成订单数大于 3 的用户。在哪一阶段筛？',
+            '能区分过滤输入行和过滤分组结果。',
+            '按用户 GROUP BY 后，在 HAVING 里限制 COUNT。',
+            ['在 WHERE 中直接写 COUNT > 3。', 'WHERE 过滤分组前的输入，聚合值尚不存在。'],
+            ['先 LIMIT 3，再按用户聚合。', '提前限制原始行会改变统计结果。'])),
+        lesson('mysql-schema', '表设计与业务唯一性', 'P0', ['sql-writing'],
+          '并发请求创建订单时，应用层先查后写仍偶发重复数据。',
+          '给外部订单号建唯一约束，用两个并发请求验证最多一条记录。区分主键和业务唯一键。',
+          question('两个请求同时查某订单号都不存在。怎样保证只落一条？',
+            '能把业务唯一性落到数据库约束。',
+            '给订单号建恰当的唯一约束，处理唯一冲突。',
+            ['查不到就直接写，事务用任意隔离级别。', '先查后写在并发下有判断竞争。'],
+            ['提高一次请求的超时，给第一个请求更多时间。', '超时不维护唯一性。']),
+          question('想允许每个租户内部订单号唯一，但跨租户可重复。哪种约束最贴合？',
+            '能从业务范围推导约束字段。',
+            '对 (tenant_id, order_no) 建联合唯一约束。',
+            ['仅对 order_no 做全局唯一。', '这样会误拒绝不同租户下的相同编号。'],
+            ['分别对 tenant_id 和 order_no 单列唯一。', '还会限制同一个租户最多拥有一份订单。'])),
+        lesson('mysql-index', '索引、联合索引与回表', 'P0', ['mysql-schema'],
+          '订单表按用户和时间查历史，数据增长后越来越慢。',
+          '针对一个查询设计联合索引，并比较只读取索引所含字段与需要回表时的执行计划。',
+          question('列表总是用 user_id 等值过滤，再按 created_at 取最近订单。先验证哪个联合索引？',
+            '能用访问模式选择联合索引顺序。',
+            '先验证 (user_id, created_at)，让同一用户的时间范围相邻。',
+            ['只用 created_at，因为它用于排序。', '可能扫描多个用户的数据，再过滤目标用户。'],
+            ['分别给每个返回字段建索引。', '索引要从过滤和排序模式出发。']),
+          question('二级索引已经有查询要用的列，不访问聚簇索引便能返回。叫做什么？',
+            '能解释覆盖索引为什么减少访问。',
+            '覆盖索引，可以避免为了取这些列去回表。',
+            ['只能叫索引失效，因为主键没被访问。', '能满足查询的覆盖扫描常常正是期望的路径。'],
+            ['只能叫哈希索引。', '是否覆盖由所需列决定，与哈希无直接关系。'])),
+        lesson('mysql-explain', 'EXPLAIN 与慢查询定位', 'P0', ['mysql-index'],
+          '新建了索引，查询仍慢，不能从「建过索引」推断它走了期望路径。',
+          '比较同一条 SQL 的两份执行计划，记录访问路径、扫描行数和排序，并验证耗时变化。',
+          question('加索引后查询仍慢，第一步应该核对什么？',
+            '能用执行计划检查访问路径和过滤成本。',
+            '看 EXPLAIN 和实际耗时，确认用的索引与扫描量。',
+            ['看到 possible_keys 有索引名就证明用了。', '可能使用和实际选用是不同字段。'],
+            ['直接把所有字段都建单列索引。', '更多索引会增加写成本，也未必改善访问路径。']),
+          question('为什么不能只凭一次压测结果判断优化成功？',
+            '能区分真实改善和缓存、样本偶然差异。',
+            '需要在相同数据和负载下多次对比，并看扫描量和延迟分布。',
+            ['一次最快结果已经足够代表所有请求。', '尾延迟和波动可能被最快样本掩盖。'],
+            ['优化只要 SQL 更短就一定更快。', '性能取决于执行路径和数据访问。'])),
+      ] },
+      { title: '并发写入与读一致性', nodes: [
+        lesson('mysql-mvcc', '事务、隔离级别与 MVCC', 'P0', ['mysql-schema'],
+          '两个会话在对同一订单读写，出现两次普通查询结果相同、锁定读行为却不同的情况。',
+          '在两个 MySQL 会话里演示一次 RR 下的快照读。改变隔离级别或读法，记录结果与等待。',
+          question('订单写入和扣减库存要么一起成功、要么一起回滚，需要什么？',
+            '能描述事务的业务原子性。',
+            '把两次写入放到同一数据库事务，检查错误后统一提交。',
+            ['分别提交，失败时给客户端再发一次成功响应。', '响应改不了已经部分落库的状态。'],
+            ['开普通查询，从同一快照里读两次。', '一致读无法让两次写入获得原子性。']),
+          question('InnoDB 的普通一致读在 RR 下，默认怎样看已经建立的快照？',
+            '能解释快照读与锁定读的区别。',
+            '同一事务的普通一致读沿用已建立的快照，锁定读是另一类操作。',
+            ['普通一致读每次总是看到别人最新提交的值。', '这是把 RR 的快照语义和其他读法混淆了。'],
+            ['只要是 SELECT，所有写入都会被阻塞。', '普通一致读与显式锁定读有不同的行为。'])),
+        lesson('mysql-nextkey', '行锁、间隙锁与并发扣库存', 'P0', ['mysql-index', 'mysql-mvcc'],
+          '库存只剩 1 件，两个请求几乎同时扣减。另一个查询还有范围锁带来的等待。',
+          '用两个会话对比普通 SELECT 和范围 SELECT ... FOR UPDATE。再用条件 UPDATE 验证库存不会变成负值。',
+          question('库存只剩 1，两个请求都想扣 1。哪种方案最直接避免负库存？',
+            '能把库存条件和更新放到同一个原子语句。',
+            '执行带 stock > 0 条件的 UPDATE，检查受影响行数。',
+            ['先普通 SELECT，再由应用无条件 UPDATE。', '并发请求可能都读到同一个旧库存。'],
+            ['在读到库存后缓存 60 秒，再分别扣除。', '缓存延长了旧值的可见时间，不能保护更新原子性。']),
+          question('在 InnoDB RR 下，A 对非唯一索引做范围锁定读。B 向锁住的索引间隙插入。可能发生什么？',
+            '能根据索引范围和锁定读解释插入等待。',
+            'B 可能等待 A 释放间隙相关的锁。',
+            ['范围中没有现有记录就绝不可能阻塞。', '间隙锁针对索引间隙，也会影响向该间隙插入。'],
+            ['任何普通 SELECT 都会造成相同的等待。', '应先区分普通快照读和锁定读。'])),
+        lesson('mysql-logs', 'Redo、Undo 与 Binlog', 'P1', ['mysql-mvcc'],
+          '一场面试先问事务，再问崩溃恢复和主从复制依靠什么。',
+          '画出一笔事务从修改到提交的路径，分别标出回滚、崩溃恢复和复制会用到哪种日志。',
+          question('MySQL/InnoDB 需要撤销未提交修改并提供历史版本，哪类日志直接相关？',
+            '能把 Undo 与回滚和版本链关联。',
+            'Undo log。',
+            ['Redo log。', 'Redo 主要用于恢复持久化尚未完整反映的修改。'],
+            ['Binlog。', 'Binlog 记录服务器层的变更事件，常用于复制与恢复。']),
+          question('从库接收主库的变更事件，以及做基于时间点的恢复，常用哪类日志？',
+            '能区分数据库恢复和复制日志的职责。',
+            'Binlog。',
+            ['只依赖 Undo log。', 'Undo 的历史版本不能替代复制需要的变更事件。'],
+            ['只把原数据库的内存页复制过去。', '内存页并不是这里的事件传输机制。'])),
+      ] },
+      { title: '给读路径加缓存', nodes: [
+        lesson('redis-types', 'Redis 数据结构与 TTL', 'P0', ['mysql-schema'],
+          '要给订单详情做缓存，同时做可按分数排名的活动榜单。',
+          '用 String 保存订单快照并设 TTL，再用 ZSet 存榜单比较读取模式。',
+          question('需要按分数排序并取得前 10 名，优先考虑哪种 Redis 结构？',
+            '能用读写模式决定 Redis 数据结构。',
+            'ZSet，可按分数排序并直接取区间。',
+            ['普通 Set，遍历顺序就是分数顺序。', '普通集合不会按分数维护排序。'],
+            ['给所有值拼接成一个 String，读时每次全量排序。', '这样把可增量维护的排序变成重复全量工作。']),
+          question('设置 TTL 与 Redis 内存淘汰策略是什么关系？',
+            '能解释键过期和内存压力下的淘汰。',
+            'TTL 是键的到期规则。淘汰是在内存压力下依据策略选择键。',
+            ['只有内存满时 TTL 才会生效。', '到期与内存是否满是两个条件。'],
+            ['没有 TTL 的键一定不会被任何淘汰策略删除。', '某些策略会在全部键中选择淘汰对象。'])),
+        lesson('redis-cache', 'Cache Aside 与缓存异常', 'P0', ['redis-types', 'mysql-mvcc'],
+          '订单查询用 Redis 加速，刚更新后偶尔读到旧状态，热点过期还会压垮数据库。',
+          '搭一个可控 TTL 的读旁路缓存。模拟数据库写入、缓存失效和热点过期，记录一致性窗口与回源次数。',
+          question('数据库提交后删除缓存，删除操作失败。应先承认什么并处理？',
+            '能识别缓存失效失败造成的旧值窗口。',
+            '旧值可能保留到过期。记录失败并设计重试或补偿，明确一致性要求。',
+            ['数据库已经提交，Redis 会自动感知并刷新。', '独立系统之间没有自动同步。'],
+            ['直接相信缓存为订单最终状态。', '缓存可滞后，要定义权威数据源。']),
+          question('某个热点键失效时并发回源很多，先验证哪种方案有帮助？',
+            '能把热点单键回源和大量键同时过期区分开。',
+            '合并同键的并发回源，观察数据库请求是否下降。',
+            ['把所有键设置成相同的固定过期时刻。', '容易让很多键同时失效，放大负载。'],
+            ['只加一个固定次数的客户端重试。', '重试会进一步增加回源压力。'])),
+      ] },
+    ],
+  },
+  {
+    id: 'reliability', title: '可靠性与异步', label: '06', icon: '⇄',
+    goal: '从同步下单递进到异步处理，能解释失败后会发生什么。',
+    units: [
+      { title: '先保证同步业务正确', nodes: [
+        lesson('dist-idempotency', '请求幂等与去重', 'P0', ['mysql-schema', 'web-http'],
+          '用户成功提交订单，但请求响应超时。客户端只能用相同请求再试一次。',
+          '让两个并发请求使用相同幂等键，断言只创建一张订单。再验证同键不同载荷的拒绝策略。',
+          question('客户端重试创建订单，服务端应优先按什么识别同一次业务请求？',
+            '能建立稳定的幂等身份。',
+            '使用由同一逻辑请求复用的幂等键，并在持久层约束。',
+            ['每次到达都生成新订单号，然后按新订单号去重。', '重试后的身份变了，无法关联之前的结果。'],
+            ['用 IP 和同一秒钟来判断。', '不同用户和不同业务请求可能碰巧共享这些属性。']),
+          question('收到同一个幂等键，载荷却完全不同。应该如何处理？',
+            '能区分合法重试和重复键冲突。',
+            '拒绝冲突或遵守明确约定，并返回清晰错误。',
+            ['悄悄返回第一单成功，并把第二单也写进去。', '这会同时破坏幂等和接口语义。'],
+            ['每次都覆盖之前的订单。', '相同键不代表允许修改既有业务。'])),
+      ] },
+      { title: '消息队列的故障递进', nodes: [
+        lesson('mq-patterns', '为什么引入消息队列', 'P0', ['web-go-http', 'mysql-mvcc'],
+          '下单每次都等通知生成才返回，通知依赖变慢后下单的响应时间也一起上涨。',
+          '画出同步和异步两张链路图，标明在哪里确认订单成功、通知何时可见、消费者失败谁来处理。',
+          question('下单成功前，哪一种工作最适合移到异步队列？',
+            '能划分同步承诺和可延后的副作用。',
+            '将通知记录生成异步化。返回成功前确认核心订单状态。',
+            ['先返回订单成功，稍后尝试完成无任何预留的库存扣减。', '把核心承诺延后后，客户端可能看到并不存在的成功。'],
+            ['所有步骤依然在请求里逐项等待，再额外发一条消息。', '这样没有移除主请求对慢通知的等待。']),
+          question('通知消费者每秒处理 20 条，系统持续每秒发送 50 条。仅增加队列容量会怎样？',
+            '能说明队列可缓冲突发，持续速率差会留下积压。',
+            '积压增长得更久，稳态吞吐差还存在。',
+            ['消费速度自动变为每秒 50 条。', '容量不会直接提高消费者的处理能力。'],
+            ['通知延迟会和同步模式一样稳定。', '等待队列会随着积压增长。']),
+          question('从同步改成异步后，怎样解释「已下单」和「已通知」？',
+            '能区分两个状态的可见性。',
+            '订单成功可以先确认，通知状态独立且可能稍后更新。',
+            ['只要返回下单成功，就把通知也显示为已送达。', '异步副作用的进度不能从订单状态推断。'],
+            ['用户必须永远等两者成功才看到订单。', '这会把非关键步骤重新变成同步依赖。'])),
+        lesson('mq-rabbit-reliability', '发布确认、消费确认与消息丢失', 'P1', ['mq-patterns'],
+          '用 RabbitMQ 举例，生产者不知道 broker 是否接收，消费者则可能在业务写入前崩溃。',
+          '做两次失败注入。一次在发送后模拟生产者确认超时，一次在消费者写入前退出。画出每一步重试的位置。',
+          question('消费者收到消息，通知记录还没提交就退出。要降低这条工作的丢失风险，何时确认？',
+            '能把消费确认放在业务持久化之后。',
+            '业务成功持久化后再确认。未确认的消息按队列语义可重新投递。',
+            ['一收到就确认，失败写到进程内存里等重启。', '进程退出会丢失内存，已确认的消息也可能不再重投。'],
+            ['只要生产者收到确认，消费者可以跳过确认。', '发布确认和消费确认是两段独立的边界。']),
+          question('生产者确认超时，能否断定 broker 一定没有收到？',
+            '能解释发送结果未知以及安全重试的条件。',
+            '不能。可能已收到但确认丢失，使用稳定事件 ID 重试并做好消费去重。',
+            ['能，重试时换一个事件 ID 最干净。', '确认迟到或丢失时，换 ID 会让重复消息难以识别。'],
+            ['不能，但所以这条事件应该永久抛弃。', '结果未知需要可恢复策略，直接抛弃可能漏处理。']),
+          question('收到发布确认后，能给用户展示「通知已生成」吗？',
+            '能说清 broker 接收和业务完成的区别。',
+            '不能推断。通知是否生成要查消费者的业务状态。',
+            ['可以，确认包含所有消费者的处理结果。', '发布确认不代表消费者已经完成。'],
+            ['可以，只要在生产者内存里标记完成。', '该标记不能证明外部业务状态已经写入。'])),
+        lesson('mq-delivery', '重复投递与消费幂等', 'P1', ['mq-rabbit-reliability', 'dist-idempotency'],
+          '消费者已写入通知记录，发确认前崩溃。同一事件重新投递时，应只有一条业务记录。',
+          '用相同 event_id 调用消费者两次。最终只有一条通知记录，再模拟数据库提交成功、确认发送失败。',
+          question('业务记录已提交，外部确认失败后同一事件再到达，怎么处理？',
+            '能防止业务提交后重投带来重复写入。',
+            '用事件 ID 唯一约束识别已处理，并正常完成本次确认。',
+            ['依赖消费者自己内存里的 seen 集合。', '重启或实例切换会丢失进程内去重状态。'],
+            ['为重投消息生成新的 ID 再创建记录。', '同一业务事件应复用身份。']),
+          question('先落一条永久去重标记，再单独写业务记录。标记已落、业务写失败，会怎样？',
+            '能发现去重标记与业务更新之间的原子性缺口。',
+            '重试可能被误判为已完成。若同库，使用同一事务约束两者。',
+            ['重试一定可以自动覆盖标记并恢复业务。', '如果处理依赖标记，重试会被跳过。'],
+            ['改成先确认队列消息，就能帮两次写入保持一致。', '队列确认不会提供数据库事务。']),
+          question('同一事件被并发处理，仅在写之前查表是否存在就够吗？',
+            '能处理并发到达时的去重竞态。',
+            '还要有原子约束，比如唯一键或恰当的事务控制。',
+            ['够，两个消费者的查询必然一先一后。', '它们可能同时读到不存在。'],
+            ['够，给每个消费者加一个独立进程锁。', '独立进程锁无法覆盖其他消费者实例。'])),
+        lesson('mq-order', '同一业务键的消息顺序', 'P1', ['mq-delivery'],
+          '订单取消事件先到，稍后才处理创建事件。旧状态不应把已经取消的订单改回已创建。',
+          '构造版本号为 1 和 2 的两条事件，按 2→1、1→2、2→2 处理，核对最终状态。',
+          question('同一订单的取消事件版本 2 已更新成功，稍后收到创建版本 1。该怎么处理？',
+            '能用版本规则拒绝过期事件覆盖较新状态。',
+            '识别为旧版本，按照状态规则跳过。',
+            ['只按到达顺序覆盖状态。', '到达顺序可能和业务顺序不同，会把新状态回退。'],
+            ['给版本 1 重命名为 3 再写。', '改变版本掩盖了原来的因果顺序。']),
+          question('Kafka 里同一订单按 order_id 分区后，应用层仍要注意什么？',
+            '能区分分区读取顺序和业务执行顺序。',
+            '避免同一键并行处理造成完成乱序，或在写入时校验版本。',
+            ['分区内有序等于多个并行数据库更新也按顺序完成。', '并行处理、重试和回调可能改变完成顺序。'],
+            ['同一个消费者组内所有分区天然全局有序。', '分区间没有这一层的全局顺序承诺。']),
+          question('只有同一订单的状态变化相关，顺序约束最合理的范围是什么？',
+            '能从业务范围决定是否需要全局排序。',
+            '按订单键保序或做版本控制，让不同订单保持并行。',
+            ['强制所有订单在一个消费者里逐条执行。', '这是可行的约束之一，但不必要地牺牲不同订单的并发。'],
+            ['让所有事件不带订单 ID，只按接收时间排序。', '丢失关联键后无法判断同一订单的状态演进。'])),
+        lesson('mq-monitor', '消息积压与失败隔离', 'P1', ['mq-delivery'],
+          '通知延迟从几秒涨到几分钟。下游数据库变慢，同时有一条格式错误的消息不断被重试。',
+          '记录单位时间的生产、成功消费、最旧消息年龄和下游耗时。单独注入一条不可重试错误。',
+          question('积压增长，消费者主要卡在数据库，CPU 很空闲。第一步怎样做最合理？',
+            '能从速率和下游指标定位瓶颈再调整。',
+            '比较生产和成功消费速率，并查数据库时延、连接占用或慢查询。',
+            ['立即把消费者扩 10 倍。', '如果瓶颈在数据库，增加并发可能放大故障。'],
+            ['清空当前队列，并把延迟算成 0。', '会丢未处理任务，也没有解决容量问题。']),
+          question('固定格式错误的消息重试几十次仍失败，应该怎样处理？',
+            '能区分可恢复故障与永久失败。',
+            '设置有界重试，记录错误并隔离以便人工或后续修复。',
+            ['无限立即重投，直到它自然修好。', '永久错误会占满消费能力并影响其他消息。'],
+            ['把所有失败都当作成功确认，不记录。', '无法排查，也无法决定如何补偿。']),
+          question('队列深度不大，但最老消息的等待时间持续上升。应怎样判断？',
+            '能同时从队列长度与消息年龄判断积压。',
+            '检查卡住的分区、线程或重试任务。长度不大仍可能违反延迟目标。',
+            ['长度低就证明消费健康。', '队列长度与每条消息年龄是不同指标。'],
+            ['只看生产者 CPU 使用率。', '慢消费和任务卡住需要看消费者及下游。'])),
+        lesson('mq-outbox', '订单已提交，消息还没发', 'P2', ['mq-delivery', 'mysql-mvcc'],
+          '订单已经落库，服务在发送消息前崩溃。订单存在，通知工作却没有产生。',
+          '用同一个事务写 order 和 outbox 两条记录，让独立发送器补发。模拟发送成功后、标记已发送前崩溃。',
+          question('为了让已提交的订单总能找到待发送事件，哪两次写入应该放在同一事务里？',
+            '能说明 Outbox 覆盖数据库与消息发送间的故障窗口。',
+            '订单写入与本地 Outbox 事件写入。',
+            ['先发 MQ，再写订单。', '若订单写入失败，队列里会出现没有对应订单的事件。'],
+            ['先提交订单，再在第二个事务写 Outbox。', '两个事务之间崩溃仍会丢失事件记录。']),
+          question('发送器发布成功，标记已发送前崩溃。恢复后可能发生什么？',
+            '能解释 Outbox 与幂等消费者为何要配合。',
+            '同一事件可能补发，消费者仍需按事件 ID 幂等。',
+            ['Outbox 自动保证消费者只处理一次。', '数据库提交边界与发送确认的边界仍然独立。'],
+            ['订单事务会自动回滚。', '订单已提交，发送阶段的崩溃不会撤销数据库提交。'])),
+      ] },
+      { title: '保护同步链路', nodes: [
+        lesson('rel-retries', '超时预算、重试与退避', 'P1', ['go-context', 'dist-idempotency'],
+          '调用链有三层，每层默认重试三次。依赖变慢的时候，调用量比平时更大。',
+          '记录一条请求的总时限和每层重试次数。改成一个明确的重试点，观察发往依赖的总尝试次数。',
+          question('写请求超时后，要满足哪些条件才适合自动重试？',
+            '能合并评估结果未知、幂等和剩余预算。',
+            '确认有幂等机制，有剩余预算，且失败属于可重试类型。',
+            ['所有错误立即重试，因为超时说明写入一定没发生。', '超时的执行结果未知，重试可能重复写。'],
+            ['把下游超时设置得比整条请求还长。', '下游工作可能超出调用方的可用时间。']),
+          question('依赖故障时上游重试流量一起涌入，怎样限制放大？',
+            '能减少叠加重试与同步重试。',
+            '限制次数和责任层，使用有抖动的退避，并遵守总时限。',
+            ['每层都各重试三次，越快越好。', '多层重试会乘法放大流量。'],
+            ['所有请求固定同一时间再次发出。', '固定同步重试可能让流量再次同时撞到下游。'])),
+        lesson('rel-limit', '限流、熔断与降级', 'P1', ['rel-retries'],
+          '请求暴涨和下游故障是不同原因，订单接口要优先保住关键链路。',
+          '设计一次促销场景。分别触发流量超额和下游高失败率，写明响应、监控和恢复条件。',
+          question('短时允许小突发，但长期平均请求速率需要受控。哪个机制合适？',
+            '能把限流目标映射到算法行为。',
+            '令牌桶。在令牌容量内允许突发，补充速率控制长期流量。',
+            ['熔断器。只按下游失败率来控制所有突发。', '熔断基于故障状态，不能替代入口速率限制。'],
+            ['无限排队，让所有请求最终都进核心链路。', '队列和延迟要有界，过载时需快速响应。']),
+          question('推荐服务已连续失败，订单详情允许缺少推荐区。合理处理是什么？',
+            '能区分保护依赖和给用户返回可用降级结果。',
+            '对推荐调用熔断或缩短时限，订单详情返回明确的降级结果。',
+            ['重试推荐直到成功，否则整条订单详情一起失败。', '非核心依赖会拖垮核心能力。'],
+            ['缓存假的推荐结果，并记录为正常成功。', '应明确降级状态，保留观测信号。'])),
+      ] },
+    ],
+  },
+  {
+    id: 'delivery', title: '交付与项目复盘', label: '07', icon: '◇',
+    goal: '把服务跑起来，能复现一个故障并讲清设计取舍。',
+    units: [{ title: '交付一份可演示的后端项目', nodes: [
+      lesson('ops-git', 'Git 分支、提交与回退', 'P1', [],
+        '多人共用一个分支，一个有问题的提交已经发布，需要可跟踪地回退。',
+        '在临时仓库里创建两个提交，用 revert 回退坏变更，检查提交历史和文件内容。',
+        question('错误提交已经推到共享主分支，通常怎样回退最便于其他人同步？',
+          '能选择保留共享历史的回退方式。',
+          '用 revert 新建反向提交，按正常流程提交。',
+          ['在共享分支强制覆盖历史。', '会影响其他协作者基于旧历史的工作。'],
+          ['手工删掉仓库，再重新上传文件。', '无法保留变更的来龙去脉。']),
+        question('一个提交同时改业务逻辑、升级依赖和格式化全仓库。怎样提高可审查性？',
+          '能把提交拆成可以独立理解和回退的变更。',
+          '按意图拆分，把功能、依赖和纯格式改动分开。',
+          ['把提交说明写得更长就足够。', '混杂的 diff 仍然难以验证和回退。'],
+          ['把 diff 压成一行，越短越好。', '审查需要能观察真实逻辑变化。'])),
+      lesson('ops-docker', 'Docker 构建与本地部署', 'P1', ['ops-linux', 'web-go-http'],
+        '服务在开发机正常，放进容器后无法访问数据库，容器重建还丢失测试数据。',
+        '构建 Go 服务镜像，用 Compose 连接独立数据库容器。删掉并重建数据库容器，验证测试数据由卷保存。',
+        question('应用和数据库在同一个 Compose 网络内的不同容器。App 里的 localhost 指向哪里？',
+          '能按容器网络边界配置依赖地址。',
+          '应用容器自身。数据库应使用可解析的服务名及容器端口。',
+          ['宿主机和数据库容器的公共地址。', '不同容器通常有独立的网络命名空间。'],
+          ['Compose 会把 localhost 自动改写为数据库服务。', '应显式配置正确的依赖主机名。']),
+        question('镜像构建采用多阶段，常见目标是什么？',
+          '能区分构建阶段和运行阶段的依赖。',
+          '在构建阶段用工具链，在运行镜像中只保留运行所需内容。',
+          ['每次启动生产容器时重新编译全部依赖。', '构建应让运行镜像能直接启动。'],
+          ['把数据库数据直接打包进应用镜像。', '持久业务数据应有独立生命周期。'])),
+      lesson('rel-metrics', '日志、指标与链路定位', 'P1', ['web-go-http', 'ops-linux'],
+        '只有少量请求延迟突然变高，整体平均耗时变化不大。',
+        '记录 request ID、状态和耗时。模拟一次数据库慢查询，用日志和延迟分位数解释问题范围。',
+        question('平均延迟稳定，但有投诉称偶尔非常慢。应先检查什么？',
+          '能用分位数观测尾延迟，再按请求链路缩小范围。',
+          '检查 p95/p99 和慢请求链路，按接口和依赖拆分。',
+          ['只画平均延迟，再判断用户反馈不成立。', '少数慢请求可能被平均值掩盖。'],
+          ['看总请求数，稳定就表明性能稳定。', '流量稳定并不等于请求延迟稳定。']),
+        question('同一条请求跨两个服务报错，怎样最快把日志拼到一起？',
+          '能用跨层关联标识追踪单次请求。',
+          '在请求传递中保持同一个 request ID 或 trace，并按该标识查找。',
+          ['两个服务各随机生成互不关联的 ID。', '难以知道哪两条日志属于同一条调用链。'],
+          ['统一把业务载荷完整写进所有日志。', '应使用关联标识，避免多余的数据暴露。'])),
+      lesson('arch-case', '项目复盘与春招讲解', 'P0', ['go-sql', 'go-testing', 'dist-idempotency'],
+        '面试官问你的项目哪里最难，你需要拿一个具体设计和结果而非只报出组件名称。',
+        '选库存超卖、重复请求或慢 SQL。准备一张链路图、一段你写的代码、一个失败用例和一项可复现的结果。',
+        question('面试官问「为什么用条件 UPDATE 扣库存」，什么回答更能体现你的工作？',
+          '能用约束、方案、验证和边界解释设计。',
+          '说清超卖风险、条件更新与受影响行数，并给出两个并发请求的验证结果。',
+          ['只说 MySQL 性能好，大家都这么写。', '缺少故障模型和你对正确性的验证。'],
+          ['先列十个项目里用到的中间件。', '提问针对一个设计，应该回应原因、验证和取舍。']),
+        question('没有上线指标，如何给出可信的项目效果？',
+          '能用可重复的本地证据替代编造指标。',
+          '列清测试条件、操作步骤和观测结果，并说明适用范围。',
+          ['随便借用真实公司的吞吐量数字。', '你的项目结果需要可追溯到自己的证据。'],
+          ['只说自己感觉系统变快。', '没有对照和可复现步骤，难以说明影响。'])),
+    ] }],
+  },
+);
+
+const lessonSources = {
+  'go-context': ['Go 官方文档 · 取消数据库操作', 'https://go.dev/doc/database/cancel-operations'],
+  'go-gmp': ['Go 官方文档 · GC 指南', 'https://go.dev/doc/gc-guide'],
+  'go-sql': ['Go 官方文档 · 执行事务', 'https://go.dev/doc/database/execute-transactions'],
+  'mysql-nextkey': ['MySQL 8.4 · InnoDB 锁', 'https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html'],
+  'mq-rabbit-reliability': ['RabbitMQ · 发布确认与消费确认', 'https://www.rabbitmq.com/docs/confirms'],
+  'mq-delivery': ['RabbitMQ · 可靠性指南', 'https://www.rabbitmq.com/docs/reliability'],
+  'mq-outbox': ['AWS 架构指南 · Transactional Outbox', 'https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html'],
+};
+
+const lessons = curriculum.flatMap(branch => branch.units.flatMap(unit =>
+  unit.nodes.map(item => ({ ...item, branch: branch.id, unit: unit.title })),
+));
+const lessonIndex = new Map(lessons.map(item => [item.id, item]));
+</script>
+  <script>
+const legacyTitles = {
+  "go-types": "Go 类型系统与接口",
+  "go-collections": "Slice 与 Map",
+  "go-errors": "错误处理、defer 与 panic",
+  "go-channel": "Goroutine、Channel 与 select",
+  "go-context": "Context 与超时传播",
+  "go-sync": "并发同步与内存模型",
+  "go-gmp": "GMP 调度模型",
+  "go-gc": "Go GC 与内存分配",
+  "go-testing": "单元测试与基准测试",
+  "go-algorithms": "常用数据结构与复杂度",
+  "go-mod": "Go Modules 与项目结构",
+  "go-pprof": "pprof 与 trace",
+  "web-tcp": "TCP 建连、断连与可靠传输",
+  "web-udp": "UDP 与应用层协议",
+  "web-dns": "DNS 解析与缓存",
+  "web-http": "HTTP 方法、状态码与缓存",
+  "web-http2": "HTTP/1.1、HTTP/2 与 HTTP/3",
+  "web-tls": "HTTPS 与 TLS 握手",
+  "web-rest": "REST API 设计",
+  "web-go-http": "Go net/http 与中间件",
+  "web-pools": "连接池与 HTTP 超时",
+  "web-rpc": "RPC、gRPC 与 Protobuf",
+  "web-browser": "Cookie、Session 与 CORS",
+  "web-streaming": "WebSocket 与 SSE",
+  "mysql-index": "MySQL 索引与 B+ 树",
+  "mysql-explain": "MySQL EXPLAIN 与慢查询",
+  "mysql-mvcc": "MySQL 事务隔离与 MVCC",
+  "mysql-nextkey": "MySQL Next-Key Lock",
+  "mysql-logs": "MySQL Redo、Undo 与 Binlog",
+  "mysql-schema": "MySQL 表设计与迁移",
+  "mysql-deadlock": "MySQL 死锁与复制延迟",
+  "redis-types": "Redis 数据结构",
+  "redis-persistence": "Redis 持久化与高可用",
+  "redis-cache": "Redis 缓存模式与一致性",
+  "redis-expiry": "Redis 过期、淘汰与缓存异常",
+  "redis-ops": "Redis 热键、大键与批量操作",
+  "mq-patterns": "消息队列的使用模式",
+  "mq-stream": "Redis Stream 与消费者组",
+  "mq-amqp": "RabbitMQ Exchange 与路由",
+  "mq-rabbit-reliability": "RabbitMQ 确认、重试与死信",
+  "mq-kafka": "Kafka 分区、副本与消费者组",
+  "mq-offset": "Kafka Offset 与提交策略",
+  "mq-delivery": "投递语义与消费幂等",
+  "mq-order": "顺序消息与并发消费",
+  "mq-outbox": "Outbox 与事务消息",
+  "mq-monitor": "积压监控与流量控制",
+  "mq-schema": "事件契约与 Schema 演进",
+  "mq-lab": "消息队列故障演练",
+  "arch-patterns": "常用设计模式",
+  "arch-layering": "分层架构与依赖反转",
+  "arch-model": "领域模型与服务边界",
+  "arch-micro": "微服务拆分与演进",
+  "arch-discovery": "服务注册、发现与负载均衡",
+  "arch-config": "配置中心与动态配置",
+  "arch-gateway": "API 网关与反向代理",
+  "arch-auth": "认证、授权与权限模型",
+  "arch-event": "事件驱动与 CQRS",
+  "arch-api-version": "接口演进与兼容性",
+  "arch-design": "系统设计与容量估算",
+  "arch-case": "项目架构复盘",
+  "dist-cap": "CAP 与一致性模型",
+  "dist-raft": "Raft 与共识",
+  "dist-2pc": "两阶段提交与 TCC",
+  "dist-saga": "Saga 与补偿事务",
+  "dist-lock": "分布式锁与 Fencing Token",
+  "dist-id": "分布式 ID 与时钟",
+  "dist-hash": "一致性哈希与数据分片",
+  "dist-replication": "复制、Quorum 与故障切换",
+  "dist-idempotency": "幂等接口与去重",
+  "dist-reconcile": "对账与数据修复",
+  "dist-leases": "租约、选主与心跳",
+  "dist-case": "分布式订单流程演练",
+  "rel-limit": "限流算法",
+  "rel-circuit": "熔断器与半开状态",
+  "rel-fallback": "服务降级与隔离",
+  "rel-retries": "超时、重试与退避",
+  "rel-metrics": "指标、日志与链路追踪",
+  "rel-slo": "SLI、SLO 与错误预算",
+  "rel-loadtest": "压测与容量验证",
+  "rel-profiling": "延迟定位与性能剖析",
+  "rel-backpressure": "背压与过载保护",
+  "rel-rollout": "灰度发布与回滚",
+  "rel-incident": "故障排查与复盘",
+  "rel-pools": "线程池、协程池与连接池",
+  "ops-linux": "Linux 进程、文件与权限",
+  "ops-linux-net": "Linux 网络与系统排查",
+  "ops-shell": "Shell 与运维脚本",
+  "ops-git": "Git 分支与协作",
+  "ops-docker": "Docker 镜像与多阶段构建",
+  "ops-compose": "Docker Compose 与本地环境",
+  "ops-k8s-workload": "Kubernetes 工作负载",
+  "ops-k8s-network": "Kubernetes Service 与 Ingress",
+  "ops-k8s-health": "Kubernetes 探针与资源设置",
+  "ops-ci": "CI/CD 与 GitHub Actions",
+  "ops-config": "应用配置与密钥管理",
+  "ops-lab": "端到端部署演练"
+};
+</script>
+  <script>
+const learningKey = 'backend-roadmap.learning.v2';
+const legacyKey = 'backend-roadmap.learning.v1';
+const themeKey = 'backend-roadmap.theme';
+const backupFormat = 'backend-roadmap';
+const noteLimit = 50000;
+const reviewIntervals = [1, 3, 7, 14, 30];
+const legacyLevels = ['未开始', '已了解', '能复述', '会实践', '已掌握'];
+const safeId = /^[a-z][a-z0-9-]{0,74}$/;
+const maxDate = 8640000000000000;
+
+function emptyState() {
+  return { format: backupFormat, version: 2, records: {}, legacy: {} };
+}
+
+function isRecord(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function readLegacy(values) {
+  if (!isRecord(values)) throw new Error('旧版记录格式无效。');
   const result = {};
-  for (const [id, item] of Object.entries(value.records)) {
-    if (!topicIndex.has(id)) throw new Error('备份包含当前版本无法识别的知识点。');
-    if (!Number.isInteger(item?.level) || !levels[item.level] ||
-        typeof item.note !== 'string' || item.note.length > maxNoteLength) {
-      throw new Error('备份中的掌握状态或笔记格式无效。');
+  for (const [id, value] of Object.entries(values)) {
+    if (!safeId.test(id) || !isRecord(value) || !legacyLevels[value.level] ||
+        !Number.isInteger(value.level) || typeof value.note !== 'string' || value.note.length > noteLimit) {
+      throw new Error('旧版记录包含无效的掌握等级或笔记。');
     }
-    if (item.level || item.note) result[id] = { level: item.level, note: item.note };
+    if (value.level || value.note) result[id] = { level: value.level, note: value.note };
   }
   return result;
 }
 
-function backup(next) {
-  return { format: backupFormat, version: 1, records: next };
+function validateDate(value) {
+  return Number.isSafeInteger(value) && value >= 0 && value <= maxDate;
 }
 
-function readRecords() {
-  const saved = localStorage.getItem(dataKey);
-  return saved ? validateBackup(JSON.parse(saved)) : {};
-}
-
-function persist(next) {
-  records = next;
-  try {
-    localStorage.setItem(dataKey, JSON.stringify(backup(next)));
-    return true;
-  } catch {
-    return false;
+function validateBackup(value) {
+  if (value?.format !== backupFormat || !isRecord(value.records)) {
+    throw new Error('请选择此面板导出的有效 JSON 文件。');
   }
+  if (value.version === 1) return { version: 1, legacy: readLegacy(value.records) };
+  if (value.version !== 2 || !isRecord(value.legacy)) throw new Error('此备份版本无法识别。');
+  const result = emptyState();
+  result.legacy = readLegacy(value.legacy);
+  for (const [id, item] of Object.entries(value.records)) {
+    if (!lessonIndex.has(id) || !isRecord(item) ||
+        typeof item.note !== 'string' || item.note.length > noteLimit ||
+        typeof item.answer !== 'string' || item.answer.length > noteLimit ||
+        !['', 'pass', 'fail'].includes(item.outcome) ||
+        !['', 'quiz', 'self'].includes(item.method) ||
+        !Number.isSafeInteger(item.attempts) || item.attempts < 0 ||
+        !Number.isInteger(item.interval) || !reviewIntervals[item.interval] ||
+        !validateDate(item.lastAt) || !validateDate(item.dueAt) ||
+        !Array.isArray(item.feedback) || item.feedback.length > 12 ||
+        item.feedback.some(text => typeof text !== 'string' || text.length > 1000)) {
+      throw new Error('备份包含无效的节点记录。');
+    }
+    result.records[id] = {
+      note: item.note, answer: item.answer, outcome: item.outcome, method: item.method,
+      attempts: item.attempts, interval: item.interval, lastAt: item.lastAt,
+      dueAt: item.dueAt, feedback: item.feedback,
+    };
+  }
+  return result;
+}
+
+function blankRecord() {
+  return { note: '', answer: '', outcome: '', method: '', attempts: 0, interval: 0, lastAt: 0, dueAt: 0, feedback: [] };
+}
+
+function withLegacy(current, legacy) {
+  const next = { ...current, legacy: { ...current.legacy, ...legacy }, records: { ...current.records } };
+  for (const [id, old] of Object.entries(legacy)) {
+    if (lessonIndex.has(id) && old.note && !Object.hasOwn(next.records, id)) {
+      next.records[id] = { ...blankRecord(), note: old.note };
+    }
+  }
+  return next;
+}
+
+function storedState() {
+  const data = localStorage.getItem(learningKey);
+  if (data) {
+    const saved = validateBackup(JSON.parse(data));
+    if (saved.version !== 2) throw new Error('本地记录版本不符。');
+    return saved;
+  }
+  const legacy = localStorage.getItem(legacyKey);
+  return legacy ? withLegacy(emptyState(), validateBackup(JSON.parse(legacy)).legacy) : emptyState();
+}
+
+function resultRecord(previous, passed, method, feedback, answer, now = Date.now()) {
+  const review = passed && previous.outcome === 'pass' && now >= previous.dueAt;
+  const interval = review ? Math.min(reviewIntervals.length - 1, previous.interval + 1) :
+    (passed && previous.outcome === 'pass' ? previous.interval : 0);
+  const nextDate = new Date(now);
+  nextDate.setDate(nextDate.getDate() + reviewIntervals[interval]);
+  return {
+    ...previous,
+    outcome: passed ? 'pass' : 'fail',
+    method,
+    feedback,
+    answer: answer ?? previous.answer,
+    attempts: previous.attempts + 1,
+    lastAt: now,
+    dueAt: passed ? (previous.outcome === 'pass' && !review ? previous.dueAt : nextDate.getTime()) : 0,
+    interval,
+  };
+}
+
+function lessonStatus(record, now = Date.now()) {
+  if (record.outcome === 'fail') return { key: 'fail', text: '需补强' };
+  if (record.outcome === 'pass' && now >= record.dueAt) return { key: 'due', text: '待复习' };
+  if (record.outcome === 'pass') return { key: 'lit', text: '已点亮' };
+  return { key: 'new', text: '未验收' };
+}
+</script>
+  <script>
+const $ = id => document.getElementById(id);
+const priorities = { P0: '核心', P1: '进阶', P2: '专题' };
+const branches = new Map(curriculum.map(branch => [branch.id, branch]));
+const emptied = Object.freeze(blankRecord());
+const noteDrafts = new Map();
+const dateLabel = new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric', year: 'numeric' });
+const ui = {
+  view: 'tree', priority: '', query: '', open: new Set(['go']),
+  lesson: '', mode: '', feedback: null, draftAnswer: '', selected: [], checked: [], quizQuestions: [],
+};
+let backupCandidate;
+let noticeTimer;
+let state = emptyState();
+let storageUnsaved = false;
+let returnTarget;
+
+function escape(text) {
+  return String(text).replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[character]);
 }
 
 function record(id) {
-  return records[id] ?? emptyRecord;
+  return state.records[id] ?? emptied;
 }
 
-function updateRecord(id, change) {
-  let current = records;
-  try {
-    const stored = readRecords();
-    if (!hasUnstoredChanges) current = stored;
-  } catch {
-    // Keep the current session usable when the browser rejects storage.
-  }
-  const next = { ...current };
-  const updated = { ...(next[id] ?? emptyRecord), ...change };
-  if (updated.level || updated.note) next[id] = updated;
-  else delete next[id];
-  return saveRecords(next);
-}
-
-let hasUnstoredChanges = false;
-function saveRecords(next) {
-  hasUnstoredChanges = !persist(next);
-  return !hasUnstoredChanges;
-}
-
-function toast(message) {
+function notice(message) {
   const element = $('toast');
-  clearTimeout(toastTimer);
+  clearTimeout(noticeTimer);
+  element.hidden = false;
   element.textContent = message;
-  element.classList.add('visible');
   if (typeof element.showPopover === 'function' && !element.matches(':popover-open')) {
     element.setAttribute('popover', 'manual');
     element.showPopover();
   }
-  toastTimer = setTimeout(() => {
+  noticeTimer = setTimeout(() => {
     if (element.hasAttribute('popover')) element.hidePopover();
-    element.classList.remove('visible');
-  }, 3800);
+    element.hidden = true;
+  }, 4100);
 }
 
-function metrics(topics) {
-  const tally = { percent: 0, started: 0, mastered: 0 };
-  let total = 0;
-  for (const [id] of topics) {
-    const { level } = record(id);
-    total += level;
-    if (level > 0) tally.started++;
-    if (level === levels.length - 1) tally.mastered++;
+function commit(makeNext, message) {
+  let base = state;
+  if (!storageUnsaved) {
+    try { base = storedState(); } catch { /* Keep records loaded in this session. */ }
   }
-  tally.percent = topics.length ? Math.round(total * 100 / (topics.length * (levels.length - 1))) : 0;
-  return tally;
-}
-
-function updateProgress() {
-  const overall = metrics(roadmap.flatMap(domain => domain.topics));
-  $('progress-ring').style.setProperty('--angle', overall.percent * 3.6 + 'deg');
-  $('ring-value').textContent = overall.percent + '%';
-  $('overall-progress').value = overall.percent;
-  $('progress-count').textContent = '已掌握 ' + overall.mastered + ' / ' + topicIndex.size + ' 项';
-  $('progress-detail').textContent = '已开始 ' + overall.started + ' 项 · 共 ' + topicIndex.size + ' 个知识点';
-  for (const { domain } of renderedDomains) {
-    const percent = metrics(domain.topics).percent;
-    const row = $('domain-' + domain.id);
-    row.querySelector('progress').value = percent;
-    row.querySelector('.domain-percent').textContent = percent + '%';
+  state = makeNext(base);
+  try {
+    localStorage.setItem(learningKey, JSON.stringify(state));
+    storageUnsaved = false;
+    if (message) notice(message);
+  } catch {
+    storageUnsaved = true;
+    notice('已更新当前会话。浏览器未能持久保存，请导出备份。');
   }
+  renderOverview();
 }
 
-const priorityNames = { P0: '核心', P1: '重点', P2: '拓展' };
-
-function badge(priority, withName = false) {
-  const label = withName ? priority + ' ' + priorityNames[priority] : priority;
-  return '<span class="badge" data-priority="' + priority.split('/')[0] + '">' + label + '</span>';
+function updateRecord(id, change, message) {
+  commit(base => ({
+    ...base,
+    records: { ...base.records, [id]: change(base.records[id] ?? blankRecord()) },
+  }), message);
 }
 
-function icon(data) {
-  return '<span class="category-icon" data-color="' + data.color + '" aria-hidden="true">' + html(data.icon) + '</span>';
+function statusBadge(item, includeNew = true) {
+  const status = lessonStatus(record(item.id));
+  if (status.key === 'new' && !includeNew) return '';
+  return '<span class="status ' + status.key + '"><i></i>' + status.text + '</span>';
 }
 
-function levelOptions(index) {
-  return levels.map(([name], level) => '<option value="' + level + '"' +
-    (index === level ? ' selected' : '') + '>' + name + '</option>').join('');
+function priorityBadge(priority) {
+  return '<span class="priority ' + priority.toLowerCase() + '" title="' + priorities[priority] + '">' + priority + '</span>';
 }
 
-function visibleDomains() {
-  const focus = focusAreas.find(item => item.id === model.focus);
-  const words = model.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  return roadmap.filter(domain => !model.domain || domain.id === model.domain).map(domain => {
-    const topics = domain.topics.filter(topic => {
-      const [id, title, priority, description] = topic;
-      if (model.priority && priority !== model.priority) return false;
-      if (focus && !focus.matches(domain, topic)) return false;
-      const searchText = [title, description, domain.title, domain.hint, record(id).note].join(' ').toLowerCase();
-      return words.every(word => searchText.includes(word));
+function completed(list) {
+  return list.filter(item => record(item.id).outcome === 'pass').length;
+}
+
+function weaker() {
+  const failed = lessons.filter(item => record(item.id).outcome === 'fail');
+  return failed.sort((a, b) => a.priority.localeCompare(b.priority) || record(b.id).lastAt - record(a.id).lastAt);
+}
+
+function due() {
+  return lessons.filter(item => lessonStatus(record(item.id)).key === 'due')
+    .sort((a, b) => a.priority.localeCompare(b.priority) || record(a.id).dueAt - record(b.id).dueAt);
+}
+
+function nextStep() {
+  const missed = weaker()[0];
+  if (missed) return { item: missed, copy: '上次验收未通过。先处理反馈里的缺口，再重测。' };
+  const review = due()[0];
+  if (review) return { item: review, copy: '复习已到期。试着先独立作答，再看之前的笔记。' };
+  const ready = lessons.filter(item => !record(item.id).outcome && item.requires.every(id => record(id).outcome === 'pass'));
+  const first = ['P0', 'P1', 'P2'].map(priority => ready.find(item => item.priority === priority)).find(Boolean);
+  return first ? { item: first, copy: '前置已满足。读场景，做练习，然后验收。' } : null;
+}
+
+function renderProgress() {
+  const core = lessons.filter(item => item.priority === 'P0');
+  const lit = completed(lessons);
+  const percentage = Math.round(lit * 100 / lessons.length);
+  $('hero-lit').textContent = lit;
+  $('hero-total').textContent = '/ ' + lessons.length + ' 节点已点亮';
+  $('total-progress').value = percentage;
+  $('hero-percent').textContent = percentage + '%';
+  $('core-progress').textContent = '核心 ' + completed(core) + ' / ' + core.length;
+  const waiting = weaker().length + due().length;
+  $('review-badge').hidden = !waiting;
+  $('review-badge').textContent = waiting;
+  const step = nextStep();
+  $('next-title').textContent = step?.item.title ?? '检查复习计划';
+  $('next-copy').textContent = step?.copy ?? '当前节点已全部点亮。后续复习日期可在复习页查看。';
+  $('next-button').textContent = step ? '打开节点' : '查看复习';
+  $('next-button').dataset.node = step?.item.id ?? '';
+}
+
+function matches(item) {
+  if (ui.priority && item.priority !== ui.priority) return false;
+  const target = [item.title, item.unit, branches.get(item.branch).title, item.scenario, item.practice, record(item.id).note]
+    .join(' ').toLowerCase();
+  return ui.query.toLowerCase().split(/\s+/).every(word => target.includes(word));
+}
+
+function visibleBranches() {
+  return curriculum.map(branch => ({
+    ...branch,
+    units: branch.units.map(unit => ({
+      title: unit.title, nodes: unit.nodes.map(item => lessonIndex.get(item.id)).filter(matches),
+    })).filter(unit => unit.nodes.length),
+  })).filter(branch => branch.units.length);
+}
+
+function treeNode(item) {
+  const status = lessonStatus(record(item.id));
+  const requires = item.requires.length;
+  const ready = item.requires.filter(id => record(id).outcome === 'pass').length;
+  const hint = requires ? '前置 ' + ready + '/' + requires : '可直接开始';
+  return '<li><button type="button" class="node ' + status.key + '" data-open="' + item.id + '">' +
+    '<span class="node-mark" aria-hidden="true">' + (status.key === 'lit' || status.key === 'due' ? '✓' : '') + '</span>' +
+    '<span class="node-main"><strong>' + escape(item.title) + '</strong><small>' + hint + '</small></span>' +
+    statusBadge(item) + priorityBadge(item.priority) + '</button></li>';
+}
+
+function branchMarkup(branch) {
+  const all = lessons.filter(item => item.branch === branch.id);
+  const lit = completed(all);
+  return '<details class="branch" id="branch-' + branch.id + '"' + (ui.open.has(branch.id) ? ' open' : '') + '>' +
+    '<summary><span class="branch-icon" aria-hidden="true">' + branch.icon + '</span>' +
+    '<span class="branch-copy"><strong>' + escape(branch.title) + '</strong><small>' + escape(branch.goal) + '</small></span>' +
+    '<span class="branch-progress"><strong>' + lit + '<span> / ' + all.length + '</span></strong>' +
+    '<progress aria-label="' + escape(branch.title) + '分支进度" value="' + lit + '" max="' + all.length + '"></progress></span>' +
+    '<span class="chevron" aria-hidden="true"></span></summary>' +
+    '<div class="branch-body">' + branch.units.map(unit =>
+      '<section class="unit"><h3>' + escape(unit.title) + '</h3><ol>' + unit.nodes.map(treeNode).join('') + '</ol></section>',
+    ).join('') + '</div></details>';
+}
+
+function renderTree() {
+  const visible = visibleBranches();
+  const count = visible.reduce((sum, branch) => sum + branch.units.reduce((n, unit) => n + unit.nodes.length, 0), 0);
+  $('tree-count').textContent = visible.length + ' 条分支 · ' + count + ' 个节点';
+  $('tree').innerHTML = visible.length ? visible.map(branchMarkup).join('') :
+    '<p class="blank">没有找到匹配的节点。可以换一个关键词或调整优先级。</p>';
+  const allOpen = visible.length > 0 && visible.every(branch => ui.open.has(branch.id));
+  $('toggle-branches').disabled = !visible.length;
+  $('toggle-branches').textContent = allOpen ? '折叠全部' : '展开全部';
+  $('toggle-branches').setAttribute('aria-expanded', allOpen);
+  for (const button of $('priority-filter').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', button.dataset.priority === ui.priority);
+  }
+  $('branch-nav').innerHTML = curriculum.map(branch =>
+    '<button type="button" data-branch="' + branch.id + '"><span aria-hidden="true">' + branch.icon +
+    '</span><span>' + escape(branch.title) + '</span></button>',
+  ).join('');
+}
+
+function reviewGroup(title, list, empty, extra) {
+  return '<section class="review-group"><h3>' + title + ' <span>' + list.length + '</span></h3>' +
+    (list.length ? '<ul>' + list.map(item => '<li><button type="button" class="review-item" data-open="' + item.id +
+      '"><span><strong>' + escape(item.title) + '</strong><small>' + escape(extra(item)) + '</small></span>' +
+      statusBadge(item) + priorityBadge(item.priority) + '</button></li>').join('') + '</ul>' :
+    '<p class="muted">' + empty + '</p>') + '</section>';
+}
+
+function renderReview() {
+  const future = lessons.filter(item => lessonStatus(record(item.id)).key === 'lit')
+    .sort((a, b) => record(a.id).dueAt - record(b.id).dueAt);
+  $('review-list').innerHTML =
+    reviewGroup('待补强', weaker(), '当前没有待补强的节点。', item => record(item.id).feedback[0] ?? item.practice) +
+    reviewGroup('已到期', due(), '通过验收后，节点会在次日进入复习。', item => dateLabel.format(record(item.id).dueAt) + ' 到期') +
+    reviewGroup('已安排', future, '点亮节点后，下一次复习时间会显示在这里。', item => dateLabel.format(record(item.id).dueAt) + ' 复习');
+}
+
+function renderOverview() {
+  renderProgress();
+  renderTree();
+  if (ui.view === 'review') renderReview();
+  if ($('data-dialog').open) renderLegacy();
+}
+
+function switchView(view) {
+  ui.view = view;
+  $('tree-view').hidden = view !== 'tree';
+  $('review-view').hidden = view !== 'review';
+  $('tree-tab').classList.toggle('active', view === 'tree');
+  $('tree-tab').setAttribute('aria-pressed', view === 'tree');
+  $('review-tab').classList.toggle('active', view === 'review');
+  $('review-tab').setAttribute('aria-pressed', view === 'review');
+  if (view === 'review') renderReview();
+}
+
+function mix(array, n) {
+  const offset = ((n % array.length) + array.length) % array.length;
+  const order = Array.from({ length: array.length }, (_, index) => array[(index + offset) % array.length]);
+  if (Math.floor(n / array.length) % 2) order.reverse();
+  return order;
+}
+
+function assignedQuestions(item) {
+  const attempt = record(item.id).attempts;
+  const count = Math.min(2, item.questions.length);
+  return mix(item.questions, attempt).slice(0, count);
+}
+
+function prerequisitePanel(item) {
+  if (!item.requires.length) return '<p class="muted">可直接开始。通过验收后计入分支进度。</p>';
+  return '<h3>建议先掌握</h3><div class="prerequisites">' + item.requires.map(id => {
+    const dependency = lessonIndex.get(id);
+    const status = lessonStatus(record(id));
+    return '<button type="button" class="button" data-open="' + id + '"><span aria-hidden="true">' +
+      (record(id).outcome === 'pass' ? '✓' : '○') + '</span> ' + escape(dependency.title) +
+      '<span class="sr-only">，' + status.text + '</span></button>';
+  }).join('') + '</div>';
+}
+
+function successors(item) {
+  return lessons.filter(next => next.requires.includes(item.id));
+}
+
+function feedbackPanel() {
+  const result = ui.feedback;
+  if (!result) return '';
+  const passed = result.passed;
+  const current = lessonIndex.get(ui.lesson);
+  const next = successors(current).find(item => item.branch === current.branch &&
+    record(item.id).outcome !== 'pass' && item.requires.every(id => record(id).outcome === 'pass'));
+  const continueButton = next ? '<button class="button accent" type="button" data-open="' +
+    next.id + '">继续学习：' + escape(next.title) + '</button>' : '';
+  return '<section id="assessment-feedback" tabindex="-1" class="feedback ' + (passed ? 'success' : 'error') + '">' +
+    '<h3>' + (passed ? '验收通过 · 节点已点亮' : '待补强') + '</h3>' +
+    (passed ? '<p>下一次复习安排在 ' + dateLabel.format(record(ui.lesson).dueAt) + '。</p>' :
+      '<ul>' + result.notes.map(note => '<li>' + escape(note) + '</li>').join('') + '</ul>' +
+      '<p><strong>现在练</strong> ' + escape(lessonIndex.get(ui.lesson).practice) + '</p>') +
+    '<div class="actions">' + (passed ? continueButton + '<button class="button" type="button" data-close>返回</button>' :
+      '<button class="button accent" type="button" data-mode="' + result.mode + '">重新验收</button>') + '</div></section>';
+}
+
+function previousPanel(item) {
+  const entry = record(item.id);
+  if (!entry.outcome || ui.feedback) return '';
+  const mode = entry.method === 'self' ? '自述自评' : '场景题';
+  const head = '<div class="previous">' + statusBadge(item) + '<span>上次验收 · ' + mode + ' · ' + dateLabel.format(entry.lastAt) + '</span></div>';
+  return head + (entry.outcome === 'fail' ?
+    '<div class="feedback error"><ul>' + entry.feedback.map(note => '<li>' + escape(note) + '</li>').join('') + '</ul></div>' :
+    '<p class="muted">下次复习于 ' + dateLabel.format(entry.dueAt) + ' 到期。</p>');
+}
+
+function quizForm(item) {
+  const attempt = record(item.id).attempts;
+  return '<form class="assessment" id="quiz-form"><p class="muted">全部答对即可点亮。提交后查看薄弱环节和练习。</p>' +
+    ui.quizQuestions.map((quiz, number) =>
+      '<fieldset><legend>' + (number + 1) + ' · ' + escape(quiz.prompt) + '</legend>' +
+      mix(quiz.options.map((option, index) => ({ ...option, index })), attempt + number + Number(item.id.charCodeAt(0)))
+        .map(option => '<label class="option"><input type="radio" name="q' + number + '" value="' + option.index + '"' +
+          (ui.selected[number] === option.index ? ' checked' : '') + ' required><span>' + escape(option.text) + '</span></label>').join('') +
+      '</fieldset>',
+    ).join('') + '<div class="actions"><button type="submit" class="button accent">提交答案</button></div></form>';
+}
+
+function selfForm(item) {
+  return '<form class="assessment" id="self-form">' +
+    '<p class="muted">先独立讲一遍或写下来，再展开评分表逐项核对。这种记录会标为自述自评。</p>' +
+    '<label class="field" for="self-answer">我的解释或实验结果</label>' +
+    '<textarea id="self-answer" rows="5" maxlength="' + noteLimit + '" required placeholder="说明你的判断、原因和验证办法">' +
+    escape(ui.draftAnswer) + '</textarea><details class="rubric" id="rubric"><summary>展开评分标准</summary>' +
+    item.questions.map((quiz, index) => '<label class="option"><input type="checkbox" name="check-' + index + '"' +
+      (ui.checked[index] ? ' checked' : '') + '><span>' + escape(quiz.checks) + '</span></label>').join('') +
+    '</details><div class="actions"><button type="submit" class="button accent">按评分表提交</button></div></form>';
+}
+
+function renderLesson() {
+  const item = lessonIndex.get(ui.lesson);
+  const source = lessonSources[item.id];
+  $('lesson-path').textContent = branches.get(item.branch).title + ' / ' + item.unit;
+  $('lesson-title').textContent = item.title;
+  const introduction = '<section class="lesson-scenario"><div>' + priorityBadge(item.priority) +
+    '<span>场景与目标</span></div><p>' + escape(item.scenario) + '</p></section>';
+  const relations = '<section class="lesson-relations">' + prerequisitePanel(item) + '</section>';
+  const options = '<section class="lesson-section"><h3>节点验收</h3>' + previousPanel(item) +
+    '<div class="modes actions"><button class="button' + (ui.mode === 'quiz' ? ' accent' : '') +
+    '" type="button" data-mode="quiz" aria-pressed="' + (ui.mode === 'quiz') + '">做场景题</button>' +
+    '<button class="button' + (ui.mode === 'self' ? ' accent' : '') +
+    '" type="button" data-mode="self" aria-pressed="' + (ui.mode === 'self') + '">自述自评</button></div></section>';
+  const activity = ui.feedback ? feedbackPanel() :
+    ui.mode === 'quiz' ? quizForm(item) : ui.mode === 'self' ? selfForm(item) : '';
+  const practice = '<details class="lesson-details"><summary>练习与参考</summary><p>' + escape(item.practice) + '</p>' +
+    '<ul>' + item.questions.map(quiz => '<li>' + escape(quiz.checks) + '</li>').join('') + '</ul>' +
+    (source ? '<a href="' + source[1] + '" target="_blank" rel="noopener noreferrer">' + escape(source[0]) + '</a>' : '') + '</details>';
+  const draft = noteDrafts.get(item.id) ?? record(item.id).note;
+  const notes = '<details class="lesson-details" id="note-panel"><summary>学习笔记</summary><label class="sr-only" for="lesson-note">学习笔记</label>' +
+    '<textarea id="lesson-note" rows="5" maxlength="' + noteLimit + '" placeholder="记录原理、实验结果或自己的理解">' + escape(draft) +
+    '</textarea><div class="actions"><button type="button" class="button" id="save-note">保存笔记</button></div></details>';
+  const linked = successors(item);
+  const follow = linked.length ? '<details class="lesson-details"><summary>后续节点</summary><div class="prerequisites actions">' +
+    linked.map(next => '<button type="button" class="button" data-open="' + next.id + '">' + escape(next.title) + '</button>').join('') +
+    '</div></details>' : '';
+  $('lesson-content').innerHTML = introduction + relations + options + activity + practice + notes + follow;
+}
+
+function openLesson(id) {
+  if (!lessonIndex.has(id)) return;
+  const dialog = $('lesson-dialog');
+  if (!dialog.open) returnTarget = document.activeElement;
+  ui.lesson = id;
+  ui.mode = '';
+  ui.feedback = null;
+  ui.draftAnswer = '';
+  ui.selected = [];
+  ui.checked = [];
+  ui.quizQuestions = [];
+  renderLesson();
+  if (!dialog.open) dialog.showModal();
+  $('lesson-content').scrollTop = 0;
+}
+
+function setMode(mode) {
+  ui.mode = mode;
+  ui.feedback = null;
+  ui.selected = [];
+  ui.checked = [];
+  ui.draftAnswer = '';
+  ui.quizQuestions = mode === 'quiz' ? assignedQuestions(lessonIndex.get(ui.lesson)) : [];
+  renderLesson();
+  const target = mode === 'quiz' ? $('quiz-form') : $('self-form');
+  target.querySelector('input, textarea').focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'nearest' });
+}
+
+function submitAssessment(event) {
+  const form = event.target;
+  if (!['quiz-form', 'self-form'].includes(form.id)) return;
+  event.preventDefault();
+  const item = lessonIndex.get(ui.lesson);
+  const mode = form.id === 'quiz-form' ? 'quiz' : 'self';
+  const values = new FormData(form);
+  let feedback = [];
+  let answer;
+  if (mode === 'quiz') {
+    feedback = ui.quizQuestions.flatMap((quiz, index) => {
+      const result = quiz.options[Number(values.get('q' + index))];
+      return result.correct ? [] : [result.feedback];
     });
-    return { domain, topics };
-  }).filter(group => group.topics.length);
-}
-
-function topicMarkup([id, title, priority, description]) {
-  const entry = record(id);
-  return '<li class="topic" data-topic="' + id + '">' +
-    '<div><h3>' + html(title) + badge(priority) + '</h3><p>' + html(description) + '</p></div>' +
-    '<div class="topic-actions"><select data-level="' + id + '" aria-label="' + html(title) + ' 的掌握状态">' +
-    levelOptions(entry.level) + '</select><button class="button' + (entry.note.trim() ? ' note-has-content' : '') +
-    '" data-note="' + id + '" type="button" aria-label="打开 ' + html(title) + ' 的学习笔记">' +
-    (entry.note.trim() ? '查看笔记' : '笔记') + '</button></div></li>';
-}
-
-function domainMarkup({ domain, topics }) {
-  const priorities = [...new Set(domain.topics.map(topic => topic[2]))].join('/');
-  return '<details class="domain" id="domain-' + domain.id + '"' + (model.expanded.has(domain.id) ? ' open' : '') + '>' +
-    '<summary>' + icon(domain) + '<span class="domain-text"><strong>' + html(domain.title) + '</strong><small>' +
-    html(domain.hint) + ' · ' + topics.length + ' 项</small></span>' + badge(priorities) +
-    '<span class="domain-progress"><progress max="100" value="0" aria-label="' + html(domain.title) +
-    '掌握进度"></progress><span class="domain-percent"></span></span><span class="chevron" aria-hidden="true"></span></summary>' +
-    '<ul class="topic-list">' + topics.map(topicMarkup).join('') + '</ul></details>';
-}
-
-function renderDomains() {
-  renderedDomains = visibleDomains();
-  $('domain-count').textContent = String(renderedDomains.length).padStart(2, '0');
-  const count = renderedDomains.reduce((sum, group) => sum + group.topics.length, 0);
-  const scope = focusAreas.find(item => item.id === model.focus)?.name ?? roadmap.find(item => item.id === model.domain)?.title;
-  $('results-summary').textContent = (scope ? scope + ' · ' : '') + count + ' 个知识点';
-  $('clear-scope').hidden = !scope;
-  $('domain-list').innerHTML = renderedDomains.length ? renderedDomains.map(domainMarkup).join('') :
-    '<p class="empty">没有匹配的知识点。可调整关键词或切换筛选条件。</p>';
-  for (const button of document.querySelectorAll('#priority-filters button')) {
-    button.setAttribute('aria-pressed', String(button.dataset.priority === model.priority));
+  } else {
+    answer = $('self-answer').value.trim();
+    if (!answer) {
+      $('self-answer').setCustomValidity('请先写下你的判断或实验结果。');
+      $('self-answer').reportValidity();
+      return;
+    }
+    if (!$('rubric').open) {
+      $('rubric').open = true;
+      $('rubric').querySelector('summary').focus();
+      notice('请展开评分表逐项核对，再提交自评。');
+      return;
+    }
+    feedback = item.questions.flatMap((quiz, index) =>
+      values.has('check-' + index) ? [] : ['需要补上：' + quiz.checks],
+    );
   }
-  for (const button of document.querySelectorAll('[data-focus]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.focus === model.focus));
-  }
-  for (const link of document.querySelectorAll('.side-link')) {
-    const active = link.dataset.domain === model.domain || (link.hasAttribute('data-all') && !scope);
-    link.classList.toggle('active', active);
-    if (active) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
-  updateProgress();
-  syncExpandButton();
+  const passed = !feedback.length;
+  updateRecord(item.id, previous => resultRecord(previous, passed, mode, feedback, answer));
+  ui.feedback = { passed, mode, notes: feedback };
+  renderLesson();
+  $('assessment-feedback').focus({ preventScroll: true });
+  $('assessment-feedback').scrollIntoView({ block: 'nearest' });
 }
 
-function syncExpandButton() {
-  const allOpen = renderedDomains.length > 0 && renderedDomains.every(({ domain }) => model.expanded.has(domain.id));
-  const button = $('toggle-domains');
-  button.disabled = !renderedDomains.length;
-  button.textContent = allOpen ? '全部折叠' : '全部展开';
-  button.setAttribute('aria-expanded', String(allOpen));
+function renderLegacy() {
+  const entries = Object.entries(state.legacy);
+  $('legacy-panel').hidden = !entries.length;
+  $('legacy-count').textContent = entries.length + ' 项';
+  $('legacy-list').innerHTML = entries.map(([id, value]) =>
+    '<details><summary>' + escape(legacyTitles[id] ?? id) + ' · ' + legacyLevels[value.level] + '</summary>' +
+    (value.note ? '<p class="archived-note">' + escape(value.note) + '</p>' : '<p class="muted">该记录只包含掌握状态。</p>') + '</details>',
+  ).join('');
 }
-
-function openMatches() {
-  model.expanded = new Set(visibleDomains().map(({ domain }) => domain.id));
-}
-
-function filterByScope(domain, focus) {
-  model.domain = domain;
-  model.focus = focus;
-  model.priority = '';
-  model.query = '';
-  $('search').value = '';
-  if (domain || focus) openMatches();
-  else model.expanded.clear();
-  renderDomains();
-}
-
-$('domain-nav').innerHTML = roadmap.map(domain =>
-  '<a class="side-link" href="#library" data-domain="' + domain.id +
-  '"><span class="nav-icon" aria-hidden="true">' + html(domain.icon) + '</span>' + html(domain.short) + '</a>',
-).join('');
-
-$('focus-grid').innerHTML = focusAreas.map(area =>
-  '<button class="focus-tile" type="button" data-focus="' + area.id + '" aria-pressed="false">' +
-  '<span class="focus-topline">' + icon(area) + badge(area.priority, true) + '</span>' +
-  '<strong class="focus-name">' + html(area.name) + '</strong><span class="focus-caption">' + html(area.text) + '</span></button>',
-).join('');
-
-$('level-list').innerHTML = levels.map(([name, description], index) =>
-  '<li><strong>' + html(name) + ' · ' + index * 25 + '%</strong><small>' + html(description) + '</small></li>',
-).join('');
-
-document.addEventListener('click', event => {
-  const scopeLink = event.target.closest('[data-domain], [data-all]');
-  if (scopeLink) {
-    filterByScope(scopeLink.dataset.domain ?? '', '');
-  }
-  const focusButton = event.target.closest('[data-focus]');
-  if (focusButton) {
-    const scope = model.focus === focusButton.dataset.focus ? '' : focusButton.dataset.focus;
-    filterByScope('', scope);
-    $('library').scrollIntoView();
-  }
-  const closeButton = event.target.closest('[data-close]');
-  if (closeButton) closeButton.closest('dialog').close();
-});
-
-$('clear-scope').addEventListener('click', () => {
-  model.domain = '';
-  model.focus = '';
-  if (model.query || model.priority) openMatches();
-  renderDomains();
-});
-
-$('priority-filters').addEventListener('click', event => {
-  const filter = event.target.closest('button[data-priority]');
-  if (!filter) return;
-  model.priority = filter.dataset.priority;
-  if (model.priority || model.query || model.domain || model.focus) openMatches();
-  else model.expanded.clear();
-  renderDomains();
-});
-
-$('search').addEventListener('input', event => {
-  model.query = event.target.value.trim();
-  if (model.query || model.priority || model.domain || model.focus) openMatches();
-  else model.expanded.clear();
-  renderDomains();
-});
-
-document.addEventListener('keydown', event => {
-  const editingField = event.target.closest('input, textarea, select, [contenteditable]');
-  if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey ||
-      editingField || document.querySelector('dialog[open]')) return;
-  event.preventDefault();
-  $('search').focus();
-});
-
-$('toggle-domains').addEventListener('click', () => {
-  const open = $('toggle-domains').getAttribute('aria-expanded') === 'false';
-  model.expanded = new Set(open ? renderedDomains.map(({ domain }) => domain.id) : []);
-  for (const details of $('domain-list').querySelectorAll('.domain')) details.open = open;
-  syncExpandButton();
-});
-
-$('domain-list').addEventListener('toggle', event => {
-  const details = event.target;
-  if (!details.isConnected || !details.matches('.domain')) return;
-  const id = details.id.slice('domain-'.length);
-  if (details.open) model.expanded.add(id);
-  else model.expanded.delete(id);
-  syncExpandButton();
-}, true);
-
-$('domain-list').addEventListener('change', event => {
-  const id = event.target.dataset.level;
-  if (!id) return;
-  const saved = updateRecord(id, { level: Number(event.target.value) });
-  updateProgress();
-  if (!saved) toast('掌握状态已更新。浏览器存储不可用，请导出备份。');
-});
-
-$('domain-list').addEventListener('click', event => {
-  const button = event.target.closest('[data-note]');
-  if (!button) return;
-  editingId = button.dataset.note;
-  const { topic, domain } = topicIndex.get(editingId);
-  const entry = record(editingId);
-  $('note-domain').textContent = domain.title + ' · ' + topic[2];
-  $('note-heading').textContent = topic[1];
-  $('note-description').textContent = topic[3];
-  $('note-level').innerHTML = levelOptions(entry.level);
-  $('note-text').value = entry.note;
-  $('note-dialog').showModal();
-});
-
-$('insert-template').addEventListener('click', () => {
-  const input = $('note-text');
-  const template = '## 原理\n\n## 实验与结果\n\n## 面试问题\n\n## 我的理解\n';
-  const insertion = (input.value && !input.value.endsWith('\n\n') ? '\n\n' : '') + template;
-  if (input.value.length + insertion.length > maxNoteLength) {
-    toast('笔记已接近长度上限，无法插入模板。');
-    return;
-  }
-  input.value += insertion;
-  input.focus();
-  const afterHeading = input.value.length - template.length + '## 原理\n'.length;
-  input.setSelectionRange(afterHeading, afterHeading);
-});
-
-$('note-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const saved = updateRecord(editingId, {
-    level: Number($('note-level').value),
-    note: $('note-text').value,
-  });
-  $('note-dialog').close();
-  renderDomains();
-  const target = document.querySelector('[data-note="' + editingId + '"]');
-  (target ?? $('search')).focus({ preventScroll: true });
-  toast(saved ? '学习笔记已保存' : '笔记已更新。浏览器存储不可用，请导出备份。');
-});
-
-$('level-help').addEventListener('click', () => $('help-dialog').showModal());
 
 function syncTheme() {
   const dark = document.documentElement.dataset.theme === 'dark';
-  const button = $('theme-button');
-  button.querySelector('span').textContent = dark ? '☀' : '☾';
-  button.setAttribute('aria-label', dark ? '切换到浅色主题' : '切换到深色主题');
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#10121f' : '#f5f6fa';
+  $('theme-button').textContent = dark ? '☀' : '☾';
+  $('theme-button').setAttribute('aria-label', dark ? '切换到浅色主题' : '切换到深色主题');
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#171e1b' : '#f3f5f1';
 }
+
+function setFilter() {
+  ui.open = ui.query || ui.priority ? new Set(visibleBranches().map(branch => branch.id)) : new Set(['go']);
+  renderTree();
+}
+
+$('tree-tab').addEventListener('click', () => switchView('tree'));
+$('review-tab').addEventListener('click', () => switchView('review'));
+$('brand').addEventListener('click', () => switchView('tree'));
+$('next-button').addEventListener('click', event => event.target.dataset.node ?
+  openLesson(event.target.dataset.node) : switchView('review'),
+);
+
+document.addEventListener('click', event => {
+  const open = event.target.closest('[data-open]');
+  if (open) openLesson(open.dataset.open);
+  const mode = event.target.closest('[data-mode]');
+  if (mode && (mode.dataset.mode !== ui.mode || ui.feedback)) setMode(mode.dataset.mode);
+  const close = event.target.closest('[data-close]');
+  if (close) close.closest('dialog').close();
+  const branchButton = event.target.closest('[data-branch]');
+  if (branchButton) {
+    const id = branchButton.dataset.branch;
+    ui.priority = '';
+    ui.query = '';
+    $('search').value = '';
+    ui.open.add(id);
+    renderTree();
+    const branch = $('branch-' + id);
+    branch.querySelector('summary').focus({ preventScroll: true });
+    branch.scrollIntoView({ block: 'start' });
+  }
+});
+
+$('tree').addEventListener('toggle', event => {
+  const details = event.target;
+  if (!details.isConnected || !details.matches('.branch')) return;
+  const id = details.id.slice('branch-'.length);
+  if (details.open) ui.open.add(id);
+  else ui.open.delete(id);
+  const all = visibleBranches().every(branch => ui.open.has(branch.id));
+  $('toggle-branches').setAttribute('aria-expanded', all);
+  $('toggle-branches').textContent = all ? '折叠全部' : '展开全部';
+}, true);
+
+$('toggle-branches').addEventListener('click', event => {
+  const expanded = event.target.getAttribute('aria-expanded') === 'true';
+  for (const branch of $('tree').querySelectorAll('.branch')) branch.open = !expanded;
+  event.target.setAttribute('aria-expanded', !expanded);
+  event.target.textContent = expanded ? '展开全部' : '折叠全部';
+});
+
+$('priority-filter').addEventListener('click', event => {
+  const button = event.target.closest('[data-priority]');
+  if (!button) return;
+  ui.priority = button.dataset.priority;
+  setFilter();
+});
+$('search').addEventListener('input', event => { ui.query = event.target.value.trim(); setFilter(); });
+
+$('lesson-dialog').addEventListener('submit', submitAssessment);
+$('lesson-dialog').addEventListener('input', event => {
+  const input = event.target;
+  if (input.id === 'lesson-note') noteDrafts.set(ui.lesson, input.value);
+  else if (input.id === 'self-answer') {
+    input.setCustomValidity('');
+    ui.draftAnswer = input.value;
+  } else if (input.name?.startsWith('check-')) ui.checked[Number(input.name.slice(6))] = input.checked;
+  else if (input.type === 'radio') ui.selected[Number(input.name.slice(1))] = Number(input.value);
+});
+
+$('lesson-dialog').addEventListener('click', event => {
+  if (!event.target.closest('#save-note')) return;
+  const id = ui.lesson;
+  const note = $('lesson-note').value;
+  updateRecord(id, previous => ({ ...previous, note }), '笔记已保存');
+  noteDrafts.delete(id);
+});
+$('lesson-dialog').addEventListener('close', () => {
+  const fallback = document.querySelector('#tree [data-open="' + ui.lesson + '"], #review-list [data-open="' + ui.lesson + '"]');
+  (returnTarget?.isConnected ? returnTarget : fallback)?.focus({ preventScroll: true });
+});
 
 $('theme-button').addEventListener('click', () => {
   const root = document.documentElement;
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  try {
-    localStorage.setItem(themeKey, root.dataset.theme);
-  } catch {
-    toast('主题已切换。浏览器存储不可用。');
-  }
+  try { localStorage.setItem(themeKey, root.dataset.theme); } catch { /* Theme works for the session. */ }
   syncTheme();
 });
 
+$('data-button').addEventListener('click', () => { renderLegacy(); $('data-dialog').showModal(); });
+$('import-button').addEventListener('click', () => $('import-file').click());
+
+function clearImport() {
+  backupCandidate = undefined;
+  $('import-preview').hidden = true;
+}
+
+$('data-dialog').addEventListener('close', clearImport);
+$('cancel-import').addEventListener('click', clearImport);
+$('import-file').addEventListener('change', async event => {
+  const input = event.target;
+  const file = input.files[0];
+  input.value = '';
+  if (!file) return;
+  clearImport();
+  try {
+    if (file.size > 60_000_000) throw new Error('备份文件过大。');
+    const candidate = validateBackup(JSON.parse(await file.text()));
+    if (!$('data-dialog').open) return;
+    backupCandidate = candidate;
+    $('import-summary').textContent = candidate.version === 1 ?
+      '发现 ' + Object.keys(candidate.legacy).length + ' 条旧版记录。保留现有验收和笔记，将旧记录合并到存档。' :
+      '备份包含 ' + Object.keys(candidate.records).length + ' 条节点记录。确认后会替换此浏览器的学习数据。';
+    $('import-preview').hidden = false;
+  } catch (error) {
+    notice(error instanceof SyntaxError ? '文件不是有效的 JSON。' : error.message);
+  }
+});
+
+$('confirm-import').addEventListener('click', () => {
+  const candidate = backupCandidate;
+  if (!candidate) return;
+  if (candidate.version === 2) noteDrafts.clear();
+  commit(current => candidate.version === 1 ? withLegacy(current, candidate.legacy) : candidate, '学习数据已导入');
+  clearImport();
+  $('import-button').focus();
+});
+
 $('export-button').addEventListener('click', () => {
-  const snapshot = { ...backup(records), exportedAt: new Date().toISOString() };
+  const snapshot = { ...state, exportedAt: new Date().toISOString() };
   const blob = new Blob([JSON.stringify(snapshot, null, 2) + '\n'], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -1017,59 +1835,23 @@ $('export-button').addEventListener('click', () => {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
-  toast('已生成 JSON 备份');
-});
-
-$('import-button').addEventListener('click', () => $('import-file').click());
-$('import-file').addEventListener('change', async event => {
-  const input = event.target;
-  const file = input.files[0];
-  input.value = '';
-  if (!file) return;
-
-  try {
-    if (file.size > topicIndex.size * maxNoteLength * 6 + 50000) throw new Error('文件超出备份大小上限。');
-    const value = JSON.parse(await file.text());
-    pendingImport = validateBackup(value);
-    $('import-description').textContent = '备份含 ' + Object.keys(pendingImport).length +
-      ' 条学习记录。恢复会替换此浏览器现有的全部掌握状态和笔记。';
-    $('import-dialog').showModal();
-  } catch (error) {
-    toast(error instanceof SyntaxError ? '文件不是有效的 JSON。' : error.message || '无法读取此文件。');
-  }
-});
-
-$('import-dialog').addEventListener('close', () => { pendingImport = undefined; });
-$('confirm-import').addEventListener('click', () => {
-  if (!pendingImport) return;
-  const saved = saveRecords(pendingImport);
-  $('import-dialog').close();
-  renderDomains();
-  toast(saved ? '已从 JSON 恢复学习记录' : '记录已恢复。浏览器存储不可用，请保留备份。');
+  notice('已导出 JSON 备份');
 });
 
 window.addEventListener('storage', event => {
-  if ((event.key === dataKey || event.key === null) && !hasUnstoredChanges) {
-    try {
-      records = readRecords();
-      renderDomains();
-    } catch {
-      toast('另一个页面的学习记录无法读取。');
-    }
+  if ((event.key === learningKey || event.key === null) && !storageUnsaved) {
+    try { state = storedState(); renderOverview(); } catch { notice('无法读取另一个页面的学习记录。'); }
   }
   if (event.key === themeKey || event.key === null) {
     document.documentElement.dataset.theme = event.newValue === 'dark' ? 'dark' : 'light';
     syncTheme();
   }
 });
+window.addEventListener('focus', () => { if (!$('lesson-dialog').open && !$('data-dialog').open) renderOverview(); });
 
-try {
-  records = readRecords();
-} catch {
-  toast('无法读取本地学习记录。可使用 JSON 备份恢复。');
-}
+try { state = storedState(); } catch { notice('无法读取学习记录。可以从数据菜单恢复备份。'); }
 syncTheme();
-renderDomains();
+renderOverview();
 </script>
 </body>
 </html>
